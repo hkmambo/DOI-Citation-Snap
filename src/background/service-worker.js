@@ -1,0 +1,141 @@
+/* service-worker.js —— MV3 事件驱动后台
+ * 无持久后台页；只在 install / 命令 / 右键 / 消息事件中被唤醒。
+ * 不使用 importScripts 加载远程代码，也不把主要逻辑放在 offscreen 文档中。
+ */
+'use strict';
+
+// 直接复用 manifest 中声明式 content_scripts 的 js 顺序，避免两处清单漂移
+var CONTENT_FILES = (chrome.runtime.getManifest().content_scripts || [])[0].js.slice();
+
+var OFFSCREEN_URL = 'src/offscreen/clipboard.html';
+var CROSSREF_ORIGIN = 'https://api.crossref.org/*';
+
+/* ---------- 注入与提取 ---------- */
+async function ensureExtractor(tabId) {
+  try {
+    var pong = await chrome.tabs.sendMessage(tabId, { type: 'DC_PING' });
+    if (pong && pong.ok) return;
+  } catch (e) { /* 尚未注入 */ }
+  // activeTab（用户手势）或 host_permissions 提供临时/持久的注入权限
+  await chrome.scripting.executeScript({
+    target: { tabId: tabId },
+    files: CONTENT_FILES,
+    world: 'ISOLATED',
+    injectImmediately: true
+  });
+}
+
+async function getPayload(tabId) {
+  await ensureExtractor(tabId);
+  var res = await chrome.tabs.sendMessage(tabId, { type: 'DC_EXTRACT' });
+  if (!res || !res.ok) throw new Error((res && res.error) || '页面未返回解析结果');
+  return res.payload;
+}
+
+/* ---------- 剪贴板：离屏文档（兼容 Chrome 116+；Chrome 157+ 可直接在 SW 调用 navigator.clipboard.writeText） ---------- */
+async function ensureOffscreen() {
+  var url = chrome.runtime.getURL(OFFSCREEN_URL);
+  var contexts = await chrome.runtime.getContexts({
+    contextTypes: ['OFFSCREEN_DOCUMENT'],
+    documentUrls: [url]
+  });
+  if (contexts && contexts.length) return;
+  await chrome.offscreen.createDocument({
+    url: OFFSCREEN_URL,
+    reasons: ['CLIPBOARD'],
+    justification: '在快捷键或右键菜单触发时，把 DOI / 引文文本写入系统剪贴板'
+  });
+}
+
+async function copyText(text) {
+  await ensureOffscreen();
+  return chrome.runtime.sendMessage({ type: 'DC_COPY', text: text });
+}
+
+function setBadge(tabId, text) {
+  try {
+    chrome.action.setBadgeText({ tabId: tabId, text: text });
+    chrome.action.setBadgeBackgroundColor({ tabId: tabId, color: text === '!' ? '#D93025' : '#1A73E8' });
+  } catch (e) { /* 徽章属于增强反馈，失败不影响复制 */ }
+}
+
+async function copyFromTab(tabId, kind) {
+  var payload = await getPayload(tabId);
+  var text = kind === 'doi' ? payload.copies.doi : payload.copies.citation;
+  if (!text) { setBadge(tabId, '!'); return; }
+  try {
+    var r = await copyText(text);
+    setBadge(tabId, r && r.ok ? '✓' : '!');
+  } catch (e) {
+    setBadge(tabId, '!');
+    return;
+  }
+  setTimeout(function () {
+    try { chrome.action.setBadgeText({ tabId: tabId, text: '' }); } catch (e2) {}
+  }, 1800);
+}
+
+/* ---------- 可选：Crossref 元数据补全（仅在用户开启并授予可选主机权限后） ---------- */
+async function enrichFromCrossref(doi) {
+  var granted = await chrome.permissions.contains({ origins: [CROSSREF_ORIGIN] });
+  if (!granted) throw new Error('Crossref 主机权限尚未授予');
+  var res = await fetch('https://api.crossref.org/works/' + encodeURIComponent(doi), {
+    headers: { Accept: 'application/json' }
+  });
+  if (!res.ok) throw new Error('Crossref HTTP ' + res.status);
+  var json = await res.json();
+  var m = json.message || {};
+  var fields = {};
+  if (m.title && m.title[0]) fields.title = m.title[0];
+  if (Array.isArray(m.author)) {
+    fields.authors = m.author.map(function (a) {
+      return [a.family, a.given].filter(Boolean).join(', ');
+    }).filter(Boolean);
+  }
+  if (m['container-title'] && m['container-title'][0]) fields.journal = m['container-title'][0];
+  var dp = m.issued && m.issued['date-parts'] && m.issued['date-parts'][0];
+  if (dp && dp[0]) fields.year = String(dp[0]);
+  if (m.volume) fields.volume = String(m.volume);
+  if (m.issue) fields.issue = String(m.issue);
+  if (m.page) fields.pages = String(m.page).replace(/-/g, '–');
+  if (m.DOI) fields.doi = String(m.DOI);
+  if (m.URL) fields.url = String(m.URL);
+  return fields;
+}
+
+/* ---------- 事件注册 ---------- */
+chrome.runtime.onInstalled.addListener(function () {
+  chrome.contextMenus.removeAll(function () {
+    chrome.contextMenus.create({ id: 'dc-copy-doi', title: '复制本页论文 DOI', contexts: ['page'] });
+    chrome.contextMenus.create({ id: 'dc-copy-citation', title: '复制本页论文引文', contexts: ['page'] });
+  });
+});
+
+chrome.commands.onCommand.addListener(function (command) {
+  var kind = command === 'copy-doi' ? 'doi' : (command === 'copy-citation' ? 'citation' : null);
+  if (!kind) return;
+  chrome.tabs.query({ active: true, currentWindow: true }).then(function (tabs) {
+    if (tabs && tabs[0]) return copyFromTab(tabs[0].id, kind);
+  }).catch(function (e) { console.warn('[CitationSnap] command failed:', e); });
+});
+
+chrome.contextMenus.onClicked.addListener(function (info, tab) {
+  if (!tab || tab.id == null) return;
+  var kind = info.menuItemId === 'dc-copy-doi' ? 'doi' : 'citation';
+  copyFromTab(tab.id, kind).catch(function (e) { console.warn('[CitationSnap] menu failed:', e); });
+});
+
+chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
+  if (!msg || typeof msg !== 'object') return;
+  if (msg.type === 'DC_BADGE') {
+    var tabId = sender && sender.tab && sender.tab.id;
+    if (tabId != null) setBadge(tabId, msg.found ? 'DOI' : '');
+    return;
+  }
+  if (msg.type === 'DC_ENRICH') {
+    enrichFromCrossref(msg.doi)
+      .then(function (fields) { sendResponse({ ok: true, fields: fields }); })
+      .catch(function (e) { sendResponse({ ok: false, error: String((e && e.message) || e) }); });
+    return true; // 异步 sendResponse
+  }
+});

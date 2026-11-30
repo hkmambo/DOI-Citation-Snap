@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Citation Snap · clipboard helper</title>
+  <style>
+    textarea { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
+  </style>
+</head>
+<body>
+  <!-- 离屏文档提供 DOM / document.execCommand('copy')，供 service worker 写入剪贴板 -->
+  <textarea id="text" aria-hidden="true"></textarea>
+  <script src="clipboard.js"></script>
+</body>
+</html>

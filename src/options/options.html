@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>DOI 引文速取 · 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hdr">
+      <div class="logo">DOI</div>
+      <div>
+        <h1>设置与站点规则</h1>
+        <p>Citation Snap · Manifest V3 · 所有数据仅保存在 Chrome 同步存储中</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>基本设置</h2>
+      <div class="form-grid">
+        <label for="format">默认引文格式</label>
+        <select id="format"></select>
+
+        <label for="authorNameOrder">无逗号作者名处理</label>
+        <div class="control">
+          <select id="authorNameOrder">
+            <option value="auto">保留原样（推荐）</option>
+            <option value="last-first">按「姓 名」拆分为「姓, 名」</option>
+          </select>
+          <small>仅影响 citation_author 等未提供「姓, 名」格式的来源。</small>
+        </div>
+
+        <label for="etAl">GB/T 7714 省略后缀</label>
+        <div class="control">
+          <input id="etAl" type="text" maxlength="12" placeholder="等 或 et al">
+          <small>作者超过 3 位时，取前 3 位并追加该后缀。</small>
+        </div>
+
+        <label for="autoBadge">自动徽章</label>
+        <div class="control">
+          <label class="check"><input id="autoBadge" type="checkbox"> 在白名单站点识别到 DOI 时于工具栏显示 DOI 徽章</label>
+          <small>只读取当前页面 DOM，不记录浏览历史。</small>
+        </div>
+
+        <label for="crossref">Crossref 补全（可选）</label>
+        <div class="control">
+          <label class="check"><input id="crossref" type="checkbox"> 缺失字段时向 Crossref 查询补全</label>
+          <small>首次开启会请求可选主机权限 https://api.crossref.org/*；仅发送 DOI，不发送页面内容。</small>
+        </div>
+      </div>
+      <p class="quota" id="quota">同步存储占用：计算中…</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>引文样式（导入 CSL）</h2>
+        <div class="actions">
+          <button id="btnImportCsl" class="btn primary-sm">＋ 导入 .csl</button>
+          <button id="btnClearCsl" class="btn danger-sm">清空全部</button>
+        </div>
+      </div>
+      <p class="hint">从 Zotero Style Repository（<code>https://www.zotero.org/styles</code>）或 CSL 官方样式仓库下载<b>独立样式</b>后导入，可一次选多个文件。文件作为纯文本保存在本机 <code>chrome.storage.local</code>，不跨设备同步、不联网、绝不作为脚本执行；「导出配置」会一并备份。</p>
+      <table class="rules styles">
+        <thead><tr><th>样式名称</th><th>ID</th><th>大小</th><th>已知差异</th><th>操作</th></tr></thead>
+        <tbody id="stylesBody"></tbody>
+      </table>
+      <p class="hint" id="cslEmpty" hidden>尚未导入任何 CSL 样式。弹窗与设置页的「默认引文格式」会自动列出已导入的样式。</p>
+      <div id="stylePreviewWrap" class="editor" hidden>
+        <div class="editor-head"><strong id="stylePreviewTitle">示例预览</strong><button id="btnClosePreview" class="btn">关闭</button></div>
+        <pre id="stylePreviewText" class="example"></pre>
+      </div>
+      <p class="hint"><b>渲染范围</b>：只生成一条「参考文献条目」；序号固定为 1。不支持排序、同名消歧、ibid、文内引用、页码范围压缩，斜体/粗体/上下标等富文本在纯文本里被忽略；依赖样式（dependent style，仅含元数据）会被拒绝。逐条样式的差异见上表。</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>站点规则</h2>
+        <div class="actions">
+          <button id="btnAdd" class="btn primary-sm">＋ 新增</button>
+          <button id="btnImport" class="btn">导入</button>
+          <button id="btnExport" class="btn">导出</button>
+          <button id="btnReset" class="btn danger-sm">恢复内置默认</button>
+        </div>
+      </div>
+      <p class="hint">规则按 priority 降序匹配；同一主机仅应用优先级最高的一条。所有字段均回落到通用解析层。</p>
+      <table class="rules">
+        <thead>
+          <tr><th>ID</th><th>名称</th><th>主机</th><th>优先级</th><th>状态</th><th>来源</th><th>操作</th></tr>
+        </thead>
+        <tbody id="rulesBody"></tbody>
+      </table>
+
+      <div id="editor" class="editor" hidden>
+        <div class="editor-head"><strong id="editorTitle">编辑规则</strong><button id="btnCancel" class="btn">取消</button></div>
+        <textarea id="ruleJson" spellcheck="false" aria-label="规则 JSON"></textarea>
+        <pre id="ruleError" class="error" hidden></pre>
+        <div class="editor-foot">
+          <button id="btnSave" class="btn primary-sm">校验并保存</button>
+          <span class="tiny">单条规则 ≤ 约 8KB（storage.sync QUOTA_BYTES_PER_ITEM）</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>规则格式说明</h2>
+      <p class="hint">每条规则以 <code>rule.&lt;id&gt;</code> 单独存入 <code>chrome.storage.sync</code>，跨设备同步。<code>selectors</code> 的键必须取自引文字段白名单；值为 CSS 选择器数组，命中第一组有值的选择器即停止。<code>host</code> 支持 <code>nature.com</code>（含子域）、<code>*.springer.com</code>、<code>link.*.org</code>、<code>*</code>。</p>
+      <pre class="example">{
+  "id": "my-journal",
+  "label": "示例期刊",
+  "host": "journal.example.org",
+  "priority": 95,
+  "enabled": true,
+  "selectors": {
+    "title":   ["h1.article-title", "meta[name='citation_title']"],
+    "authors": ["ul.authors li", "meta[name='citation_author']"],
+    "journal": ["meta[name='citation_journal_title']"],
+    "year":    ["meta[name='citation_publication_date']"],
+    "volume":  ["meta[name='citation_volume']"],
+    "issue":   ["meta[name='citation_issue']"],
+    "pages":   ["meta[name='citation_pagination']"],
+    "doi":     ["a[href*='doi.org']", "meta[name='citation_doi']"]
+  }
+}</pre>
+      <p class="hint">可用字段：<code>doi, title, authors, journal, year, volume, issue, pages, url, pmid</code>。内置规则的 CSS 选择器为启发式示例（<code>verified:false</code>），出版社改版后请按当前 DOM 调整。</p>
+    </section>
+
+    <p id="status" class="status" hidden></p>
+    <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    <input id="cslFileInput" type="file" accept=".csl,.xml,text/xml,application/xml" multiple hidden>
+  </div>
+
+  <script src="../content/00-namespace.js"></script>
+  <script src="../content/10-model.js"></script>
+  <script src="../content/20-normalize.js"></script>
+  <script src="../content/40-parsers.js"></script>
+  <script src="../content/50-site-rules.js"></script>
+  <script src="../content/60-formats.js"></script>
+  <script src="../content/65-csl.js"></script>
+  <script src="../content/70-extractor.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

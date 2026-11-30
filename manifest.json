@@ -1,0 +1,109 @@
+{
+  "manifest_version": 3,
+  "name": "DOI 引文速取 · Citation Snap",
+  "short_name": "CitationSnap",
+  "version": "1.1.0",
+  "description": "一键提取期刊论文 DOI 与引文元数据，复制规范化引文；内置 13 种格式含 Nature/Science/Cell/ACS/Angewandte，支持导入 CSL 样式与站点规则。",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "action": {
+    "default_title": "提取并复制 DOI / 引文",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "contextMenus",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "*://*.nature.com/*",
+    "*://*.science.org/*",
+    "*://*.sciencemag.org/*",
+    "*://*.cell.com/*",
+    "*://*.acs.org/*",
+    "*://*.springer.com/*",
+    "*://*.biomedcentral.com/*",
+    "*://*.wiley.com/*",
+    "*://*.sciencedirect.com/*",
+    "*://*.elsevier.com/*",
+    "*://*.rsc.org/*",
+    "*://*.pnas.org/*"
+  ],
+  "optional_host_permissions": [
+    "https://api.crossref.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.nature.com/*",
+        "*://*.science.org/*",
+        "*://*.sciencemag.org/*",
+        "*://*.cell.com/*",
+        "*://*.acs.org/*",
+        "*://*.springer.com/*",
+        "*://*.biomedcentral.com/*",
+        "*://*.wiley.com/*",
+        "*://*.sciencedirect.com/*",
+        "*://*.elsevier.com/*",
+        "*://*.rsc.org/*",
+        "*://*.pnas.org/*"
+      ],
+      "js": [
+        "src/content/00-namespace.js",
+        "src/content/10-model.js",
+        "src/content/20-normalize.js",
+        "src/content/30-readers.js",
+        "src/content/40-parsers.js",
+        "src/content/50-site-rules.js",
+        "src/content/60-formats.js",
+        "src/content/65-csl.js",
+        "src/content/70-extractor.js",
+        "src/shared/storage.js",
+        "src/content/90-bridge.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    }
+  ],
+  "commands": {
+    "copy-doi": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "复制当前论文 DOI"
+    },
+    "copy-citation": {
+      "suggested_key": {
+        "default": "Alt+Shift+C",
+        "mac": "Alt+Shift+C"
+      },
+      "description": "复制当前论文规范化引文"
+    }
+  }
+}

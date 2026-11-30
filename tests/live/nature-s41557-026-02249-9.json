@@ -1,0 +1,2417 @@
+{
+ "_source": {
+  "note": "由真实页面 HTML 生成的结构化快照；domValues 按 nature 内置规则近似模拟，text 截断至 60000 字符。",
+  "generator": "scripts/build_live_fixture.py",
+  "textTruncated": false
+ },
+ "url": "https://www.nature.com/articles/s41557-026-02249-9",
+ "documentTitle": "Deep reduction in electrosynthesis | Nature Chemistry",
+ "metaList": [
+  {
+   "key": "",
+   "name": "",
+   "property": "",
+   "itemprop": "",
+   "content": "IE=edge",
+   "scheme": ""
+  },
+  {
+   "key": "applicable-device",
+   "name": "applicable-device",
+   "property": "",
+   "itemprop": "",
+   "content": "pc,mobile",
+   "scheme": ""
+  },
+  {
+   "key": "viewport",
+   "name": "viewport",
+   "property": "",
+   "itemprop": "",
+   "content": "width=device-width,initial-scale=1.0,maximum-scale=5,user-scalable=yes",
+   "scheme": ""
+  },
+  {
+   "key": "360-site-verification",
+   "name": "360-site-verification",
+   "property": "",
+   "itemprop": "",
+   "content": "5a2dc4ab3fcb9b0393241ffbbb490480",
+   "scheme": ""
+  },
+  {
+   "key": "msapplication-tilecolor",
+   "name": "msapplication-TileColor",
+   "property": "",
+   "itemprop": "",
+   "content": "#000000",
+   "scheme": ""
+  },
+  {
+   "key": "msapplication-config",
+   "name": "msapplication-config",
+   "property": "",
+   "itemprop": "",
+   "content": "/oscar-static/browserconfig.xml",
+   "scheme": ""
+  },
+  {
+   "key": "theme-color",
+   "name": "theme-color",
+   "property": "",
+   "itemprop": "",
+   "content": "#000000",
+   "scheme": ""
+  },
+  {
+   "key": "application-name",
+   "name": "application-name",
+   "property": "",
+   "itemprop": "",
+   "content": "Nature",
+   "scheme": ""
+  },
+  {
+   "key": "access",
+   "name": "access",
+   "property": "",
+   "itemprop": "",
+   "content": "No",
+   "scheme": ""
+  },
+  {
+   "key": "journal_id",
+   "name": "journal_id",
+   "property": "",
+   "itemprop": "",
+   "content": "41557",
+   "scheme": ""
+  },
+  {
+   "key": "dc.title",
+   "name": "dc.title",
+   "property": "",
+   "itemprop": "",
+   "content": "Deep reduction in electrosynthesis",
+   "scheme": ""
+  },
+  {
+   "key": "dc.source",
+   "name": "dc.source",
+   "property": "",
+   "itemprop": "",
+   "content": "Nature Chemistry 2026 18:10",
+   "scheme": ""
+  },
+  {
+   "key": "dc.format",
+   "name": "dc.format",
+   "property": "",
+   "itemprop": "",
+   "content": "text/html",
+   "scheme": ""
+  },
+  {
+   "key": "dc.publisher",
+   "name": "dc.publisher",
+   "property": "",
+   "itemprop": "",
+   "content": "Nature Publishing Group",
+   "scheme": ""
+  },
+  {
+   "key": "dc.date",
+   "name": "dc.date",
+   "property": "",
+   "itemprop": "",
+   "content": "2026-09-28",
+   "scheme": ""
+  },
+  {
+   "key": "dc.type",
+   "name": "dc.type",
+   "property": "",
+   "itemprop": "",
+   "content": "ReviewPaper",
+   "scheme": ""
+  },
+  {
+   "key": "dc.language",
+   "name": "dc.language",
+   "property": "",
+   "itemprop": "",
+   "content": "En",
+   "scheme": ""
+  },
+  {
+   "key": "dc.copyright",
+   "name": "dc.copyright",
+   "property": "",
+   "itemprop": "",
+   "content": "2026 Springer Nature Limited",
+   "scheme": ""
+  },
+  {
+   "key": "dc.rights",
+   "name": "dc.rights",
+   "property": "",
+   "itemprop": "",
+   "content": "2026 Springer Nature Limited",
+   "scheme": ""
+  },
+  {
+   "key": "dc.rightsagent",
+   "name": "dc.rightsAgent",
+   "property": "",
+   "itemprop": "",
+   "content": "journalpermissions@springernature.com",
+   "scheme": ""
+  },
+  {
+   "key": "dc.description",
+   "name": "dc.description",
+   "property": "",
+   "itemprop": "",
+   "content": "Electrochemical reduction is solidifying its role as an increasingly important and practical alternative to the use of conventional stoichiometric chemical reductants. Not only can this technique be sustainable, safe and scalable, but it provides a facile approach to accessing deep reduction potentials (approximately &lt;–2.5 V versus Fc+/Fc) that may be inaccessible using common reductants or accessible only using highly reactive and potentially unsafe reagents. Hence, over recent years substantial efforts have been made to develop electrochemical deep reduction to enable safer access to new areas of chemical space. While hazardous reagents have been replaced and novel transformations have been invented, the technique also comes with its challenges. In this review, we provide context to the issues that can arise when applying very reducing potentials and offer examples of mitigating strategies by describing selected transformations that are enabled or improved by deep electrochemical reduction. Deep electrochemical reduction offers a safe and sustainable route to reduction potentials beyond the reach of many conventional reagents. In this Review, the authors detail how these conditions can enable new reactivity and transformations, and strategies to mitigate the challenges of extreme reducing environments.",
+   "scheme": ""
+  },
+  {
+   "key": "prism.issn",
+   "name": "prism.issn",
+   "property": "",
+   "itemprop": "",
+   "content": "1755-4349",
+   "scheme": ""
+  },
+  {
+   "key": "prism.publicationname",
+   "name": "prism.publicationName",
+   "property": "",
+   "itemprop": "",
+   "content": "Nature Chemistry",
+   "scheme": ""
+  },
+  {
+   "key": "prism.publicationdate",
+   "name": "prism.publicationDate",
+   "property": "",
+   "itemprop": "",
+   "content": "2026-09-28",
+   "scheme": ""
+  },
+  {
+   "key": "prism.volume",
+   "name": "prism.volume",
+   "property": "",
+   "itemprop": "",
+   "content": "18",
+   "scheme": ""
+  },
+  {
+   "key": "prism.number",
+   "name": "prism.number",
+   "property": "",
+   "itemprop": "",
+   "content": "10",
+   "scheme": ""
+  },
+  {
+   "key": "prism.section",
+   "name": "prism.section",
+   "property": "",
+   "itemprop": "",
+   "content": "ReviewPaper",
+   "scheme": ""
+  },
+  {
+   "key": "prism.startingpage",
+   "name": "prism.startingPage",
+   "property": "",
+   "itemprop": "",
+   "content": "1694",
+   "scheme": ""
+  },
+  {
+   "key": "prism.endingpage",
+   "name": "prism.endingPage",
+   "property": "",
+   "itemprop": "",
+   "content": "1707",
+   "scheme": ""
+  },
+  {
+   "key": "prism.copyright",
+   "name": "prism.copyright",
+   "property": "",
+   "itemprop": "",
+   "content": "2026 Springer Nature Limited",
+   "scheme": ""
+  },
+  {
+   "key": "prism.rightsagent",
+   "name": "prism.rightsAgent",
+   "property": "",
+   "itemprop": "",
+   "content": "journalpermissions@springernature.com",
+   "scheme": ""
+  },
+  {
+   "key": "prism.url",
+   "name": "prism.url",
+   "property": "",
+   "itemprop": "",
+   "content": "https://www.nature.com/articles/s41557-026-02249-9",
+   "scheme": ""
+  },
+  {
+   "key": "prism.doi",
+   "name": "prism.doi",
+   "property": "",
+   "itemprop": "",
+   "content": "doi:10.1038/s41557-026-02249-9",
+   "scheme": ""
+  },
+  {
+   "key": "citation_pdf_url",
+   "name": "citation_pdf_url",
+   "property": "",
+   "itemprop": "",
+   "content": "https://www.nature.com/articles/s41557-026-02249-9.pdf",
+   "scheme": ""
+  },
+  {
+   "key": "citation_fulltext_html_url",
+   "name": "citation_fulltext_html_url",
+   "property": "",
+   "itemprop": "",
+   "content": "https://www.nature.com/articles/s41557-026-02249-9",
+   "scheme": ""
+  },
+  {
+   "key": "citation_journal_title",
+   "name": "citation_journal_title",
+   "property": "",
+   "itemprop": "",
+   "content": "Nature Chemistry",
+   "scheme": ""
+  },
+  {
+   "key": "citation_journal_abbrev",
+   "name": "citation_journal_abbrev",
+   "property": "",
+   "itemprop": "",
+   "content": "Nat. Chem.",
+   "scheme": ""
+  },
+  {
+   "key": "citation_publisher",
+   "name": "citation_publisher",
+   "property": "",
+   "itemprop": "",
+   "content": "Nature Publishing Group",
+   "scheme": ""
+  },
+  {
+   "key": "citation_issn",
+   "name": "citation_issn",
+   "property": "",
+   "itemprop": "",
+   "content": "1755-4349",
+   "scheme": ""
+  },
+  {
+   "key": "citation_title",
+   "name": "citation_title",
+   "property": "",
+   "itemprop": "",
+   "content": "Deep reduction in electrosynthesis",
+   "scheme": ""
+  },
+  {
+   "key": "citation_volume",
+   "name": "citation_volume",
+   "property": "",
+   "itemprop": "",
+   "content": "18",
+   "scheme": ""
+  },
+  {
+   "key": "citation_issue",
+   "name": "citation_issue",
+   "property": "",
+   "itemprop": "",
+   "content": "10",
+   "scheme": ""
+  },
+  {
+   "key": "citation_publication_date",
+   "name": "citation_publication_date",
+   "property": "",
+   "itemprop": "",
+   "content": "2026/10",
+   "scheme": ""
+  },
+  {
+   "key": "citation_online_date",
+   "name": "citation_online_date",
+   "property": "",
+   "itemprop": "",
+   "content": "2026/09/28",
+   "scheme": ""
+  },
+  {
+   "key": "citation_firstpage",
+   "name": "citation_firstpage",
+   "property": "",
+   "itemprop": "",
+   "content": "1694",
+   "scheme": ""
+  },
+  {
+   "key": "citation_lastpage",
+   "name": "citation_lastpage",
+   "property": "",
+   "itemprop": "",
+   "content": "1707",
+   "scheme": ""
+  },
+  {
+   "key": "citation_article_type",
+   "name": "citation_article_type",
+   "property": "",
+   "itemprop": "",
+   "content": "Review Article",
+   "scheme": ""
+  },
+  {
+   "key": "citation_language",
+   "name": "citation_language",
+   "property": "",
+   "itemprop": "",
+   "content": "en",
+   "scheme": ""
+  },
+  {
+   "key": "dc.identifier",
+   "name": "dc.identifier",
+   "property": "",
+   "itemprop": "",
+   "content": "doi:10.1038/s41557-026-02249-9",
+   "scheme": ""
+  },
+  {
+   "key": "doi",
+   "name": "DOI",
+   "property": "",
+   "itemprop": "",
+   "content": "10.1038/s41557-026-02249-9",
+   "scheme": ""
+  },
+  {
+   "key": "size",
+   "name": "size",
+   "property": "",
+   "itemprop": "",
+   "content": "289064",
+   "scheme": ""
+  },
+  {
+   "key": "citation_doi",
+   "name": "citation_doi",
+   "property": "",
+   "itemprop": "",
+   "content": "10.1038/s41557-026-02249-9",
+   "scheme": ""
+  },
+  {
+   "key": "citation_springer_api_url",
+   "name": "citation_springer_api_url",
+   "property": "",
+   "itemprop": "",
+   "content": "http://api.springer.com/xmldata/jats?q=doi:10.1038/s41557-026-02249-9&api_key=",
+   "scheme": ""
+  },
+  {
+   "key": "description",
+   "name": "description",
+   "property": "",
+   "itemprop": "",
+   "content": "Electrochemical reduction is solidifying its role as an increasingly important and practical alternative to the use of conventional stoichiometric chemical reductants. Not only can this technique be sustainable, safe and scalable, but it provides a facile approach to accessing deep reduction potentials (approximately &lt;–2.5 V versus Fc+/Fc) that may be inaccessible using common reductants or accessible only using highly reactive and potentially unsafe reagents. Hence, over recent years substantial efforts have been made to develop electrochemical deep reduction to enable safer access to new areas of chemical space. While hazardous reagents have been replaced and novel transformations have been invented, the technique also comes with its challenges. In this review, we provide context to the issues that can arise when applying very reducing potentials and offer examples of mitigating strategies by describing selected transformations that are enabled or improved by deep electrochemical reduction. Deep electrochemical reduction offers a safe and sustainable route to reduction potentials beyond the reach of many conventional reagents. In this Review, the authors detail how these conditions can enable new reactivity and transformations, and strategies to mitigate the challenges of extreme reducing environments.",
+   "scheme": ""
+  },
+  {
+   "key": "dc.creator",
+   "name": "dc.creator",
+   "property": "",
+   "itemprop": "",
+   "content": "Avanthay, Mickaël E.",
+   "scheme": ""
+  },
+  {
+   "key": "dc.creator",
+   "name": "dc.creator",
+   "property": "",
+   "itemprop": "",
+   "content": "Box, John R.",
+   "scheme": ""
+  },
+  {
+   "key": "dc.creator",
+   "name": "dc.creator",
+   "property": "",
+   "itemprop": "",
+   "content": "Lennox, Alastair J. J.",
+   "scheme": ""
+  },
+  {
+   "key": "dc.subject",
+   "name": "dc.subject",
+   "property": "",
+   "itemprop": "",
+   "content": "Synthetic chemistry methodology",
+   "scheme": ""
+  },
+  {
+   "key": "dc.subject",
+   "name": "dc.subject",
+   "property": "",
+   "itemprop": "",
+   "content": "Electrochemistry",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Chem. Rev.; citation_title=Electrochemical late-stage functionalization; citation_author=Y Wang; citation_volume=123; citation_publication_date=2023; citation_pages=11269-11335; citation_doi=10.1021/acs.chemrev.3c00158; citation_id=CR1",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=ChemElectroChem; citation_title=Organic electrosynthesis: applications in complex molecule synthesis; citation_author=A Shatskiy, H Lundberg, MD Kärkäs; citation_volume=6; citation_publication_date=2019; citation_pages=4067-4092; citation_doi=10.1002/celc.201900435; citation_id=CR2",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Acc. Chem. Res.; citation_title=Catalyzing electrosynthesis: a homogeneous electrocatalytic approach to reaction discovery; citation_author=JC Siu, N Fu, S Lin; citation_volume=53; citation_publication_date=2020; citation_pages=547-560; citation_doi=10.1021/acs.accounts.9b00529; citation_id=CR3",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Chem. Rev.; citation_title=Synthetic organic electrochemical methods since 2000: on the verge of a renaissance; citation_author=M Yan, Y Kawamata, PS Baran; citation_volume=117; citation_publication_date=2017; citation_pages=13230-13319; citation_doi=10.1021/acs.chemrev.7b00397; citation_id=CR4",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Nat. Rev. Chem.; citation_title=A practical guide to electrosynthesis; citation_author=MC Leech, K Lam; citation_volume=6; citation_publication_date=2022; citation_pages=275-286; citation_doi=10.1038/s41570-022-00372-y; citation_id=CR5",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Acc. Chem. Res.; citation_title=A survival guide for the ‘electro-curious’; citation_author=C Kingston; citation_volume=53; citation_publication_date=2020; citation_pages=72-83; citation_doi=10.1021/acs.accounts.9b00539; citation_id=CR6",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=Electrode materials in modern organic electrochemistry; citation_author=DM Heard, AJJ Lennox; citation_volume=59; citation_publication_date=2020; citation_pages=18866-18884; citation_doi=10.1002/anie.202005745; citation_id=CR7",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Nat. Commun.; citation_title=Is electrosynthesis always green and advantageous compared to traditional methods?; citation_author=Y Yuan, A Lei; citation_volume=11; citation_publication_date=2020; citation_doi=10.1038/s41467-020-14322-z; citation_id=CR8",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Curr. Opin. Electrochem.; citation_title=Application of pulsed electrolysis in organic electrosynthesis; citation_author=AP Atkins, AJJ Lennox; citation_volume=44; citation_publication_date=2024; citation_pages=101441; citation_doi=10.1016/j.coelec.2024.101441; citation_id=CR9",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Curr. Opin. Electrochem.; citation_title=The ‘ex-cell’ approach to organic electrosynthesis; citation_author=SB Coppock, AJJ Lennox; citation_volume=35; citation_publication_date=2022; citation_pages=101069; citation_doi=10.1016/j.coelec.2022.101069; citation_id=CR10",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "Steckhan, E. Electrochemistry, 3. Organic electrochemistry. In Ullmann’s Encyclopedia of Industrial Chemistry Vol. 58 \n                  https://doi.org/10.1002/14356007.o09_o04\n                  \n                 (Wiley, 2011).",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Org. Process Res. Dev.; citation_title=Overview of recent scale-ups in organic electrosynthesis (2000–2023); citation_author=D Lehnherr, L Chen; citation_volume=28; citation_publication_date=2024; citation_pages=338-366; citation_doi=10.1021/acs.oprd.3c00340; citation_id=CR12",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Adv. Synth. Catal.; citation_title=Recent advances in the electrochemical reduction of substrates involving N−O bonds; citation_author=T Wirtanen, E Rodrigo, SR Waldvogel; citation_volume=362; citation_publication_date=2020; citation_pages=2088-2101; citation_doi=10.1002/adsc.202000349; citation_id=CR13",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=ACS Cent. Sci.; citation_title=New redox strategies in organic synthesis by means of electrochemistry and photochemistry; citation_author=J Liu, L Lu, D Wood, S Lin; citation_volume=6; citation_publication_date=2020; citation_pages=1317-1340; citation_doi=10.1021/acscentsci.0c00549; citation_id=CR14",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Chem. Soc. Rev.; citation_title=Electrocatalysis as an enabling technology for organic synthesis; citation_author=LFT Novaes; citation_volume=50; citation_publication_date=2021; citation_pages=7941-8002; citation_doi=10.1039/D1CS00223F; citation_id=CR15",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=ACS Energy Lett; citation_title=Electrochemical routes for the valorization of biomass-derived feedstocks: from chemistry to application; citation_author=FWS Lucas; citation_volume=6; citation_publication_date=2021; citation_pages=1205-1270; citation_doi=10.1021/acsenergylett.0c02692; citation_id=CR16",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Acc. Chem. Res.; citation_title=Electroreductive cross-coupling reactions: carboxylation, deuteration, and alkylation; citation_author=P Li, Y Wang, H Zhao, Y Qiu; citation_volume=58; citation_publication_date=2025; citation_pages=113-129; citation_doi=10.1021/acs.accounts.4c00652; citation_id=CR17",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Aldrichimica Acta; citation_title=Reductive electrosynthesis: a new dawn; citation_author=SH Park; citation_volume=54; citation_publication_date=2021; citation_pages=17-24; citation_id=CR18",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Isr. J. Chem.; citation_title=Recent advances in electrochemical reductive transformation of C−C and C−O multiple bonds; citation_author=A Halder, K Mahanty, D Maiti, S Sarkar; citation_volume=64; citation_publication_date=2024; citation_doi=10.1002/ijch.202300102; citation_id=CR19",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Synthesis; citation_title=Recent developments in the electroreductive functionalization of carbon–halogen bonds; citation_author=K Mahanty, A Halder, D Maiti, S Sarkar; citation_volume=55; citation_publication_date=2023; citation_pages=400-416; citation_doi=10.1055/a-1944-9494; citation_id=CR20",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Org. Biomol. Chem.; citation_title=Electrosynthetic C–F bond cleavage; citation_author=JL Röckl, EL Robertson, H Lundberg; citation_volume=20; citation_publication_date=2022; citation_pages=6707-6720; citation_doi=10.1039/D2OB01080A; citation_id=CR21",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Acc. Chem. Res.; citation_title=Recent advances in electrochemical carboxylation with CO2; citation_author=G-Q Sun, L-L Liao, C-K Ran, J-H Ye, D-G Yu; citation_volume=57; citation_publication_date=2024; citation_pages=2728-2745; citation_doi=10.1021/acs.accounts.4c00417; citation_id=CR22",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Green Chem. Eng.; citation_title=Recent advances in electrochemical carboxylation reactions using carbon dioxide; citation_author=X-F Liu, K Zhang, L Tao, X-B Lu, W-Z Zhang; citation_volume=3; citation_publication_date=2022; citation_pages=125-137; citation_doi=10.1016/j.gce.2021.12.001; citation_id=CR23",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Chem. Rev.; citation_title=Chemical redox agents for organometallic chemistry; citation_author=NG Connelly, WE Geiger; citation_volume=96; citation_publication_date=1996; citation_pages=877-910; citation_doi=10.1021/cr940053x; citation_id=CR24",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Nat. Chem.; citation_title=Zinc and manganese redox potentials in organic solvents and their influence on nickel-catalysed cross-electrophile coupling; citation_author=Z-M Su, R Deng, SS Stahl; citation_volume=16; citation_publication_date=2024; citation_pages=2036-2043; citation_doi=10.1038/s41557-024-01627-5; citation_id=CR25",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=Synthetic photoelectrochemistry; citation_author=JP Barham, B König; citation_volume=59; citation_publication_date=2020; citation_pages=11732-11747; citation_doi=10.1002/anie.201913767; citation_id=CR26",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Potent reductants via electron-primed photoredox catalysis: unlocking aryl chlorides for radical coupling; citation_author=NGW Cowper, CP Chernowsky, OP Williams, ZK Wickens; citation_volume=142; citation_publication_date=2020; citation_pages=2093-2099; citation_doi=10.1021/jacs.9b12328; citation_id=CR27",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Selective deoxygenative electroreduction of amides; citation_author=Y Hua, E Luo, J Liu; citation_volume=148; citation_publication_date=2026; citation_pages=14634-14643; citation_doi=10.1021/jacs.6c03357; citation_id=CR28",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Phys. Chem. B; citation_title=The decamethylferrocenium/decamethylferrocene redox couple: a superior redox standard to the ferrocenium/ferrocene redox couple for studying solvent effects on the thermodynamics of electron transfer; citation_author=I Noviandri; citation_volume=103; citation_publication_date=1999; citation_pages=6713-6722; citation_doi=10.1021/jp991381+; citation_id=CR29",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Correlating substrate reactivity at electrified interfaces with the electrolyte structure in synthetically relevant organic solvent/water mixtures; citation_author=F Dorchies; citation_volume=146; citation_publication_date=2024; citation_pages=17495-17507; citation_doi=10.1021/jacs.4c05538; citation_id=CR30",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Inorganica Chim. Acta; citation_title=Conversion constants for redox potentials measured versus different reference electrodes in acetonitrile solutions at 25 °C; citation_author=VV Pavlishchuk, AW Addison; citation_volume=298; citation_publication_date=2000; citation_pages=97-102; citation_doi=10.1016/S0020-1693(99)00407-7; citation_id=CR31",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Energy Environ. Sci.; citation_title=Nonaqueous redox-flow batteries: organic solvents, supporting electrolytes, and redox pairs; citation_author=K Gong, Q Fang, S Gu, SFY Li, Y Yan; citation_volume=8; citation_publication_date=2015; citation_pages=3515-3530; citation_doi=10.1039/C5EE02341F; citation_id=CR32",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Org. Chem. Front.; citation_title=Catalysis by electrons and holes: formal potential scales and preparative organic electrochemistry; citation_author=OR Luca, JL Gustafson, SM Maddox, AQ Fenwick, DC Smith; citation_volume=2; citation_publication_date=2015; citation_pages=823-848; citation_doi=10.1039/C5QO00075K; citation_id=CR33",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Electrolyte-guided selectivity unlocks pathway control in electrochemical olefin functionalization; citation_author=D Gordon-Levitan; citation_volume=148; citation_publication_date=2026; citation_pages=14866-14876; citation_doi=10.1021/jacs.5c20366; citation_id=CR34",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Electrochim. Acta; citation_title=Electrochemical reduction of halogenated aromatic compounds at metal cathodes in acetonitrile; citation_author=S Neukermans; citation_volume=332; citation_publication_date=2020; citation_doi=10.1016/j.electacta.2019.135484; citation_id=CR35",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Nat. Commun.; citation_title=Electrochemical synthesis of biaryls by reductive extrusion from N,N′-diarylureas; citation_author=E Stammers, CD Parsons, J Clayden, AJJ Lennox; citation_volume=14; citation_publication_date=2023; citation_doi=10.1038/s41467-023-40237-6; citation_id=CR36",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Chem. Rev.; citation_title=Cathodic corrosion of metal electrodes—how to prevent it in electroorganic synthesis; citation_author=T Wirtanen, T Prenzel, JP Tessonnier, SR Waldvogel; citation_volume=121; citation_publication_date=2021; citation_pages=10241-10270; citation_doi=10.1021/acs.chemrev.1c00148; citation_id=CR37",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Org. Chem.; citation_title=Reductive cyclization of o-(3-butenyl)fluorobenzene at mercury and lead cathodes; citation_author=DM Loffredo, JE Swartz, E Kariv-Miller; citation_volume=54; citation_publication_date=1989; citation_pages=5953-5957; citation_doi=10.1021/jo00286a030; citation_id=CR38",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "Berthelot, J., Jubault, M. & Simonet, J. Tetra-alkylammonium–graphite lamellar compounds: a new class of reducing reagents in organic chemistry. J. Chem. Soc., Chem. Commun. 759–760 \n                  https://doi.org/10.1039/C39820000759\n                  \n                 (1982).",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Electroanal. Chem.; citation_title=On the cathodic behaviour of tetraalkylammonium cations at a platinum electrode; citation_author=J Simonet, Y Astier, C Dano; citation_volume=451; citation_publication_date=1998; citation_pages=5-9; citation_doi=10.1016/S0022-0728(98)00090-4; citation_id=CR40",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=Counter electrode reactions—important stumbling blocks on the way to a working electro-organic synthesis; citation_author=M Klein, SR Waldvogel; citation_volume=61; citation_publication_date=2022; citation_pages=e202204140; citation_doi=10.1002/anie.202204140; citation_id=CR41",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Nature; citation_title=Quinone-mediated hydrogen anode for non-aqueous reductive electrosynthesis; citation_author=J Twilton; citation_volume=623; citation_publication_date=2023; citation_pages=71-76; citation_doi=10.1038/s41586-023-06534-2; citation_id=CR42",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Chem. Soc. Rev.; citation_title=A guide to organic electroreduction using sacrificial anodes; citation_author=Y Li, L Wen, W Guo; citation_volume=52; citation_publication_date=2023; citation_pages=1168-1188; citation_doi=10.1039/D3CS00009E; citation_id=CR43",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Non-innocent role of sacrificial anodes in electrochemical nickel-catalyzed C(sp2)–C(sp3) cross-electrophile coupling; citation_author=L Cardinale, GL Beutner, CY Bemis, DJ Weix, SS Stahl; citation_volume=146; citation_publication_date=2024; citation_pages=32249-32254; citation_doi=10.1021/jacs.4c10979; citation_id=CR44",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Synthesis; citation_title=Selective electrosynthesis of (trimethylsilyldifluoro)methylbenzene, a PhCF2− precursor; conditions for a molar scale preparation without HMPA; citation_author=P Clavel; citation_volume=1999; citation_publication_date=1999; citation_pages=829-834; citation_doi=10.1055/s-1999-3485; citation_id=CR45",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Fluor. Chem.; citation_title=Selective electrochemical synthesis and reactivity of functional benzylic fluorosilylsynthons; citation_author=P Clavel; citation_volume=107; citation_publication_date=2001; citation_pages=301-310; citation_doi=10.1016/S0022-1139(00)00373-0; citation_id=CR46",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Nature; citation_title=Electrochemically driven cross-electrophile coupling of alkyl halides; citation_author=W Zhang; citation_volume=604; citation_publication_date=2022; citation_pages=292-297; citation_doi=10.1038/s41586-022-04540-4; citation_id=CR47",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Three-component cross-electrophile coupling: regioselective electrochemical dialkylation of alkenes; citation_author=L Lu; citation_volume=145; citation_publication_date=2023; citation_pages=22298-22304; citation_doi=10.1021/jacs.3c06794; citation_id=CR48",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=JACS Au; citation_title=Improving the Mg sacrificial anode in tetrahydrofuran for synthetic electrochemistry by tailoring electrolyte composition; citation_author=W Zhang; citation_volume=3; citation_publication_date=2023; citation_pages=2280-2290; citation_doi=10.1021/jacsau.3c00305; citation_id=CR49",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=Scalable and selective electrochemical hydrogenation of polycyclic arenes; citation_author=H Li; citation_volume=63; citation_publication_date=2024; citation_doi=10.1002/anie.202407392; citation_id=CR50",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed; citation_title=Metal-free electrochemical carboxylation of organic halides in the presence of catalytic amounts of an organomediator; citation_author=Y Wang; citation_volume=61; citation_publication_date=2022; citation_pages=e202210201; citation_doi=10.1002/anie.202210201; citation_id=CR51",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=Electrochemical hydrogenation with gaseous ammonia; citation_author=J Li, L He, X Liu, X Cheng, G Li; citation_volume=58; citation_publication_date=2019; citation_pages=1759-1763; citation_doi=10.1002/anie.201813464; citation_id=CR52",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Org. Chem.; citation_title=Electrochemical cleavage of aryl ethers promoted by sodium borohydride; citation_author=W-B Wu, J-M Huang; citation_volume=79; citation_publication_date=2014; citation_pages=10189-10195; citation_doi=10.1021/jo5018537; citation_id=CR53",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=ChemElectroChem; citation_title=Electroreductive deoxygenative C−H and C−C bond formation from non-derivatized alcohols fueled by anodic borohydride oxidation; citation_author=P Villo; citation_volume=10; citation_publication_date=2023; citation_doi=10.1002/celc.202300420; citation_id=CR54",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=Borohydride oxidation as counter reaction in reductive electrosynthesis; citation_author=J Kuzmin; citation_volume=64; citation_publication_date=2025; citation_doi=10.1002/anie.202501653; citation_id=CR55",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=JACS Au; citation_title=Bromide-mediated silane oxidation: a practical counter-electrode process for nonaqueous deep reductive electrosynthesis; citation_author=ME Avanthay; citation_volume=4; citation_publication_date=2024; citation_pages=2220-2227; citation_doi=10.1021/jacsau.4c00186; citation_id=CR56",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=Electronically ambivalent hydrodefluorination of aryl-CF3 groups enabled by electrochemical deep-reduction on a Ni cathode; citation_author=JR Box, ME Avanthay, DL Poole, AJJ Lennox; citation_volume=62; citation_publication_date=2023; citation_pages=e202218195; citation_doi=10.1002/anie.202218195; citation_id=CR57",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Org. Chem.; citation_title=‘How should I think about voltage? What is overpotential?’: establishing an organic chemistry intuition for electrochemistry; citation_author=JE Nutting, JB Gerken, AG Stamoulis, DL Bruns, SS Stahl; citation_volume=86; citation_publication_date=2021; citation_pages=15875-15885; citation_doi=10.1021/acs.joc.1c01520; citation_id=CR58",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Electroreduction of aromatic carboxylic derivatives to aldehydes; citation_author=Y-J Chen; citation_volume=147; citation_publication_date=2025; citation_pages=43737-43744; citation_doi=10.1021/jacs.5c14069; citation_id=CR59",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Electrochemical reduction of stereoisomeric geminal dihalonorbornanes; citation_author=AJ Fry, RG Reed; citation_volume=94; citation_publication_date=1972; citation_pages=8475-8484; citation_doi=10.1021/ja00779a029; citation_id=CR60",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Org. Chem.; citation_title=A stereoselective electroreductive cyclization pathway to the isolactarane-type sesquiterpene 1-sterpurene; citation_author=L Moëns, MM Baizer, RD Little; citation_volume=51; citation_publication_date=1986; citation_pages=4497-4498; citation_doi=10.1021/jo00373a037; citation_id=CR61",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Org. Chem.; citation_title=Electroreductive cyclization. Ketones and aldehydes tethered to α,β-unsaturated esters (nitriles). Fundamental investigations; citation_author=R Daniel Little; citation_volume=53; citation_publication_date=1988; citation_pages=2287-2294; citation_doi=10.1021/jo00245a029; citation_id=CR62",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Org. Chem.; citation_title=A general mechanistic scheme for intramolecular electrochemical hydrocyclizations. mechanism of the electroreductive cyclization of ω-keto-α,β-unsaturated esters; citation_author=AJ Fry, RD Little, J Leonetti; citation_volume=59; citation_publication_date=1994; citation_pages=5017-5026; citation_doi=10.1021/jo00096a054; citation_id=CR63",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Org. Chem.; citation_title=Electroorganic chemistry. 140. Electroreductively promoted intra- and intermolecular couplings of ketones with nitriles; citation_author=T Shono, N Kise, T Fujimoto, N Tominaga, H Morita; citation_volume=57; citation_publication_date=1992; citation_pages=7175-7187; citation_doi=10.1021/jo00052a036; citation_id=CR64",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Org. Chem.; citation_title=Removal of N-arylsulfonyl groups from hydroxy-α-amino acids; citation_author=RC Roemmele, H Rapoport; citation_volume=53; citation_publication_date=1988; citation_pages=2367-2371; citation_doi=10.1021/jo00245a049; citation_id=CR65",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Eur. J. Org. Chem.; citation_title=Mild electrochemical deprotection of N-phenylsulfonyl N-substituted amines derived from (R)-phenylglycinol; citation_author=V Coeffard, C Thobie-Gautier, I Beaudet, E Grognec, J Quintard; citation_volume=2008; citation_publication_date=2008; citation_pages=383-391; citation_doi=10.1002/ejoc.200700709; citation_id=CR66",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Nat. Chem.; citation_title=Dearomative syn-1,4-hydroalkylation and C(sp2)−H alkylation of arenes controlled by chemoselective electrolysis; citation_author=C Wan; citation_volume=18; citation_publication_date=2026; citation_pages=386-397; citation_doi=10.1038/s41557-025-02001-9; citation_id=CR67",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Tetrahedron Lett; citation_title=Electrochemical reduction of complex sulfonamides: a cathodic synthesis of aza and aza-oxa ligands; citation_author=R Kossaï, J Simonet, G Jeminet; citation_volume=20; citation_publication_date=1979; citation_pages=1059-1062; citation_doi=10.1016/S0040-4039(01)87191-4; citation_id=CR68",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Electrochim. Acta; citation_title=Direct electrochemical detosylation of tetratosylcyclen to cyclen with carbon cathodes; citation_author=O Scialdone; citation_volume=51; citation_publication_date=2005; citation_pages=598-604; citation_doi=10.1016/j.electacta.2005.05.019; citation_id=CR69",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Electroanal. Chem.; citation_title=Electrochemical reduction of tetraalkylammonium tetrafluoroborates at carbon cathodes in dimethylformamide; citation_author=CE Dahm, DG Peters; citation_volume=402; citation_publication_date=1996; citation_pages=91-96; citation_doi=10.1016/0022-0728(95)04209-1; citation_id=CR70",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Org. Chem.; citation_title=Electroorganic chemistry. 134. Facile electroreduction of methyl esters and N,N-dimethylamides of aliphatic carboxylic acids to primary alcohols; citation_author=T Shono, H Masuda, H Murase, M Shimomura, S Kashimura; citation_volume=57; citation_publication_date=1992; citation_pages=1061-1063; citation_doi=10.1021/jo00030a003; citation_id=CR71",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Electrochim. Acta; citation_title=Electroreduction of aromatics using magnesium electrodes in aprotic solvents containing alcoholic proton donors; citation_author=M Ishifune; citation_volume=48; citation_publication_date=2003; citation_pages=2405-2409; citation_doi=10.1016/S0013-4686(03)00259-7; citation_id=CR72",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Green Chem; citation_title=Electrochemical reduction of benzoic acid esters using water as a H/D source; citation_author=L Zhang, M Li, Y Yang, X Cheng, Q-L Zhou; citation_volume=26; citation_publication_date=2024; citation_pages=2059-2066; citation_doi=10.1039/D3GC03832G; citation_id=CR73",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Preparation and isolation of Δ1,4-bicyclo[2.2.0]hexene; citation_author=J Casanova, J Bragin, FD Cottrell; citation_volume=100; citation_publication_date=1978; citation_pages=2264-2265; citation_doi=10.1021/ja00475a065; citation_id=CR74",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "Lam, K. & Markó, I. E. Organic electrosynthesis using toluates as simple and versatile radical precursors. Chem. Commun. 95–97 \n                  https://doi.org/10.1039/b813545b\n                  \n                 (2009).",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Org. Lett.; citation_title=Chemoselective chemical and electrochemical deprotections of aromatic esters; citation_author=K Lam, IE Markó; citation_volume=11; citation_publication_date=2009; citation_pages=2752-2755; citation_doi=10.1021/ol900828x; citation_id=CR76",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Tetrahedron Lett; citation_title=Electrochemical hydrodefluorination of fluoroaromatic compounds; citation_author=W-B Wu, M-L Li, J-M Huang; citation_volume=56; citation_publication_date=2015; citation_pages=1520-1523; citation_doi=10.1016/j.tetlet.2015.02.022; citation_id=CR77",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=A bifunctional organic photocatalyst for efficient single-electron and energy transfer activation; citation_author=S Mallik; citation_volume=64; citation_publication_date=2025; citation_pages=e202509770; citation_doi=10.1002/anie.202509770; citation_id=CR78",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Chem. Sci.; citation_title=Direct electrochemical hydrodefluorination of trifluoromethylketones enabled by non-protic conditions; citation_author=JR Box, AP Atkins, AJJ Lennox; citation_volume=12; citation_publication_date=2021; citation_pages=10252-10258; citation_doi=10.1039/D1SC01574E; citation_id=CR79",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Science; citation_title=Scalable and safe synthetic organic electroreduction inspired by Li-ion battery chemistry; citation_author=BK Peters; citation_volume=363; citation_publication_date=2019; citation_pages=838-845; citation_doi=10.1126/science.aav5606; citation_id=CR80",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Synthesis; citation_title=Electroreduction of triphenylphosphine oxide to triphenylphosphine in the presence of chlorotrimethylsilane; citation_author=H Kawakubo; citation_volume=2011; citation_publication_date=2011; citation_pages=4091-4098; citation_doi=10.1055/s-0031-1289612; citation_id=CR81",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Tetrahedron; citation_title=The role of naked fluoride ion as base or catalyst in organic synthesis; citation_author=A Hameed, RD Alharthy, J Iqbal, P Langer; citation_volume=72; citation_publication_date=2016; citation_pages=2763-2812; citation_doi=10.1016/j.tet.2016.03.102; citation_id=CR82",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed; citation_title=Organoboron reagent-controlled selective (deutero)hydrodefluorination; citation_author=Z Shen; citation_volume=62; citation_publication_date=2023; citation_pages=e202217244; citation_doi=10.1002/anie.202217244; citation_id=CR83",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Direct and scalable electroreduction of triphenylphosphine oxide to triphenylphosphine; citation_author=S Manabe, CM Wong, CS Sevov; citation_volume=142; citation_publication_date=2020; citation_pages=3024-3031; citation_doi=10.1021/jacs.9b12112; citation_id=CR84",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Green Chem.; citation_title=Scalable electrochemical reduction of sulfoxides to sulfides; citation_author=Z Kong, C Pan, M Li, L Wen, W Guo; citation_volume=23; citation_publication_date=2021; citation_pages=2773-2777; citation_doi=10.1039/D1GC00591J; citation_id=CR85",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Electroreductive cleavage of C(sp3)–N bonds in saturated N-carbonyl heterocycles; citation_author=R Buscemi; citation_volume=148; citation_publication_date=2026; citation_pages=11925-11938; citation_doi=10.1021/jacs.5c21454; citation_id=CR86",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed; citation_title=An electrochemical strategy to synthesize disilanes and oligosilanes from chlorosilanes; citation_author=W Guan; citation_volume=62; citation_publication_date=2023; citation_pages=e202303592; citation_doi=10.1002/anie.202303592; citation_id=CR87",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Organometallics; citation_title=Electrochemical trimethylsilylation of o-dichlorobenzene: a selective route to silylated cyclo-C6 synthons; citation_author=D Deffieux, M Bordeau, C Biran, J Dunogues; citation_volume=13; citation_publication_date=1994; citation_pages=2415-2422; citation_doi=10.1021/om00018a039; citation_id=CR88",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Organomet. Chem.; citation_title=L’électrosynthèse, une voie simple d’accès aux di- et polysilanes; citation_author=C Biran, M Bordeau, P Pons, M-P Léger, J Dunoguès; citation_volume=382; citation_publication_date=1990; citation_pages=C17-C20; citation_doi=10.1016/0022-328X(90)80224-N; citation_id=CR89",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=An electroreductive approach to radical silylation via the activation of strong Si–Cl Bond; citation_author=L Lu, JC Siu, Y Lai, S Lin; citation_volume=142; citation_publication_date=2020; citation_pages=21272-21278; citation_doi=10.1021/jacs.0c10899; citation_id=CR90",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=Deoxygenative functionalization of alcohols and carbonyl compounds via electrochemical reduction; citation_author=AJ Ressler, JI Martinez Alvarado, R Hariharan, W Guan, S Lin; citation_volume=64; citation_publication_date=2025; citation_pages=e202510069; citation_doi=10.1002/anie.202510069; citation_id=CR91",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=Electrochemical deoxygenative silylation of alcohols; citation_author=P Villo; citation_volume=64; citation_publication_date=2025; citation_doi=10.1002/anie.202508697; citation_id=CR92",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed.; citation_title=Harnessing electrochemistry for direct deoxygenative silylation of alcohols and ketones; citation_author=Y Zheng, Y Wu, L Su, P Xiong, H Xu; citation_volume=64; citation_publication_date=2025; citation_doi=10.1002/anie.202509411; citation_id=CR93",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Electrochemical synthesis of isolated fluoride reagents from PFAS; citation_author=F Dorchies, LP Ward, IP Richards, M Elsherbini, AJJ Lennox; citation_volume=148; citation_publication_date=2026; citation_pages=12255-12263; citation_doi=10.1021/jacs.6c01373; citation_id=CR94",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Electrochemically driven deoxygenative borylation of alcohols and carbonyl compounds; citation_author=W Guan, Y Chang, S Lin; citation_volume=145; citation_publication_date=2023; citation_pages=16966-16972; citation_doi=10.1021/jacs.3c03418; citation_id=CR95",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=ACS Cent. Sci.; citation_title=Regioselective electrochemical borylation of oxygenated allylic electrophiles: method development and synthetic applications; citation_author=W-CC Lee, P-L Lagueux-Tremblay, Z Jia, S Lin; citation_volume=11; citation_publication_date=2025; citation_pages=1959-1968; citation_doi=10.1021/acscentsci.5c01074; citation_id=CR96",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Nat. Commun.; citation_title=Electrochemical desulfurative borylation of thiols, disulfides, thioethers and thioacetals; citation_author=J Kuzmin, C Margarita, J Winter, H Lundberg; citation_volume=17; citation_publication_date=2026; citation_doi=10.1038/s41467-025-67363-7; citation_id=CR97",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Synlett; citation_title=Experimental and calculated electrochemical potentials of common organic molecules for applications to single-electron redox chemistry; citation_author=HG Roth, NA Romero, DA Nicewicz; citation_volume=27; citation_publication_date=2016; citation_pages=714-723; citation_id=CR98",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Org. Chem.; citation_title=Electroreductive acylation of aromatic ketones with acylimidazoles; citation_author=N Kise, S Agui, S Morimoto, N Ueda; citation_volume=70; citation_publication_date=2005; citation_pages=9407-9410; citation_doi=10.1021/jo051498w; citation_id=CR99",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Electrochemistry; citation_title=One-pot vicinal and geminal double carboalkoxylation with N-carboalkoxy-imidazole by electroreduction of aromatic vinyl and imine derivatives; citation_author=I Nishiguchi; citation_volume=74; citation_publication_date=2006; citation_pages=680-684; citation_doi=10.5796/electrochemistry.74.680; citation_id=CR100",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Electrochemistry; citation_title=Stereoselective synthesis of spiro-lactones possessing cyclopropane rings through electroreductive cross coupling of styrene derivatives with diphenyl succinate or glutarate; citation_author=PS Kendrekar, Y Yamamoto, A Dhiman, H Maekawa, I Nishiguchi; citation_volume=75; citation_publication_date=2007; citation_pages=813-818; citation_doi=10.5796/electrochemistry.75.813; citation_id=CR101",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Russ. J. Org. Chem.; citation_title=Electrochemical carboxylation with CO2 (a review); citation_author=YH Budnikova; citation_volume=60; citation_publication_date=2024; citation_pages=2055-2085; citation_doi=10.1134/S1070428024110010; citation_id=CR102",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "Saboureau, C., Troupel, M., Sibille, S. & Périchon, J. Electroreductive coupling of trifluoromethylarenes with electrophiles: synthetic applications. J. Chem. Soc., Chem. Commun. 1138–1139 \n                  https://doi.org/10.1039/C39890001138\n                  \n                 (1989).",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Green Chem.; citation_title=A selective and mild electrochemical defluorinative carboxylation for late-stage C(sp3)–F bond functionalization; citation_author=S Mondal, S Sarkar, JW Wang, MW Meanwell; citation_volume=25; citation_publication_date=2023; citation_pages=9075-9079; citation_doi=10.1039/D3GC03387B; citation_id=CR104",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Synlett; citation_title=Electrochemical carboxylation of α,α-difluorotoluene derivatives and its application to the synthesis of α-fluorinated nonsteroidal anti-inflammatory drugs; citation_author=Y Yamauchi, T Fukuhara, S Hara, H Senboku; citation_volume=2008; citation_publication_date=2008; citation_pages=428-442; citation_id=CR105",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Synlett; citation_title=Efficient electrochemical dicarboxylation of phenyl-substituted alkenes: synthesis of 1-phenylalkane-1,2-dicarboxylic acids; citation_author=H Senboku, H Komatsu, Y Fujimura, M Tokuda; citation_volume=2001; citation_publication_date=2001; citation_pages=418-420; citation_doi=10.1055/s-2001-11417; citation_id=CR106",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Angew. Chem. Int. Ed; citation_title=Selective electrosynthetic hydrocarboxylation of α,β-unsaturated esters with carbon dioxide; citation_author=AM Sheta; citation_volume=60; citation_publication_date=2021; citation_pages=21832-21837; citation_doi=10.1002/anie.202105490; citation_id=CR107",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Tetrahedron; citation_title=Electrochemical carboxylation of benzylic carbonates: alternative method for efficient synthesis of arylacetic acids; citation_author=M Ohkoshi, J Michinishi, S Hara, H Senboku; citation_volume=66; citation_publication_date=2010; citation_pages=7732-7737; citation_doi=10.1016/j.tet.2010.07.067; citation_id=CR108",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Tetrahedron Lett; citation_title=Electrochemical direct carboxylation of benzyl alcohols having an electron-withdrawing group on the phenyl ring: one-step formation of phenylacetic acids from benzyl alcohols under mild conditions; citation_author=H Senboku, K Yoneda, S Hara; citation_volume=56; citation_publication_date=2015; citation_pages=6772-6776; citation_doi=10.1016/j.tetlet.2015.10.068; citation_id=CR109",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Nature; citation_title=Electrochemical reactor dictates site selectivity in N-heteroarene carboxylations; citation_author=GQ Sun; citation_volume=615; citation_publication_date=2023; citation_pages=67-72; citation_doi=10.1038/s41586-022-05667-0; citation_id=CR110",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Am. Chem. Soc.; citation_title=Can single-electron transfer break an aromatic carbon−heteroatom bond in one step? A novel example of transition between stepwise and concerted mechanisms in the reduction of aromatic iodides; citation_author=L Pause, M Robert, J-M Savéant; citation_volume=121; citation_publication_date=1999; citation_pages=7158-7159; citation_doi=10.1021/ja991365q; citation_id=CR111",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=J. Electroanal. Chem. Interfacial Electrochem.; citation_title=Characterization of electrochemical reactions hidden in the background discharge the redox catalyzed reduction of fluorobenzene; citation_author=CP Andrieux, C Blocman, JM Savéant; citation_volume=105; citation_publication_date=1979; citation_pages=413-417; citation_doi=10.1016/S0022-0728(79)80139-4; citation_id=CR112",
+   "scheme": ""
+  },
+  {
+   "key": "citation_reference",
+   "name": "citation_reference",
+   "property": "",
+   "itemprop": "",
+   "content": "citation_journal_title=Tetrahedron Lett.; citation_title=Some cathodic organic syntheses involving carbon dioxide; citation_author=DA Tyssee, JH Wagenknecht, MM Baizer, JL Chruma; citation_volume=13; citation_publication_date=1972; citation_pages=4809-4812; citation_doi=10.1016/S0040-4039(01)94435-1; citation_id=CR113",
+   "scheme": ""
+  },
+  {
+   "key": "citation_author",
+   "name": "citation_author",
+   "property": "",
+   "itemprop": "",
+   "content": "Avanthay, Mickaël E.",
+   "scheme": ""
+  },
+  {
+   "key": "citation_author_institution",
+   "name": "citation_author_institution",
+   "property": "",
+   "itemprop": "",
+   "content": "School of Chemistry, University of Bristol, Bristol, UK",
+   "scheme": ""
+  },
+  {
+   "key": "citation_author",
+   "name": "citation_author",
+   "property": "",
+   "itemprop": "",
+   "content": "Box, John R.",
+   "scheme": ""
+  },
+  {
+   "key": "citation_author_institution",
+   "name": "citation_author_institution",
+   "property": "",
+   "itemprop": "",
+   "content": "School of Chemistry, University of Bristol, Bristol, UK",
+   "scheme": ""
+  },
+  {
+   "key": "citation_author",
+   "name": "citation_author",
+   "property": "",
+   "itemprop": "",
+   "content": "Lennox, Alastair J. J.",
+   "scheme": ""
+  },
+  {
+   "key": "citation_author_institution",
+   "name": "citation_author_institution",
+   "property": "",
+   "itemprop": "",
+   "content": "School of Chemistry, University of Bristol, Bristol, UK",
+   "scheme": ""
+  },
+  {
+   "key": "access_endpoint",
+   "name": "access_endpoint",
+   "property": "",
+   "itemprop": "",
+   "content": "https://www.nature.com/platform/readcube-access",
+   "scheme": ""
+  },
+  {
+   "key": "twitter:site",
+   "name": "twitter:site",
+   "property": "",
+   "itemprop": "",
+   "content": "@NatureChemistry",
+   "scheme": ""
+  },
+  {
+   "key": "twitter:card",
+   "name": "twitter:card",
+   "property": "",
+   "itemprop": "",
+   "content": "summary_large_image",
+   "scheme": ""
+  },
+  {
+   "key": "twitter:image:alt",
+   "name": "twitter:image:alt",
+   "property": "",
+   "itemprop": "",
+   "content": "Content cover image",
+   "scheme": ""
+  },
+  {
+   "key": "twitter:title",
+   "name": "twitter:title",
+   "property": "",
+   "itemprop": "",
+   "content": "Deep reduction in electrosynthesis",
+   "scheme": ""
+  },
+  {
+   "key": "twitter:description",
+   "name": "twitter:description",
+   "property": "",
+   "itemprop": "",
+   "content": "Nature Chemistry - Deep electrochemical reduction offers a safe and sustainable route to reduction potentials beyond the reach of many conventional reagents. In this Review, the authors detail how...",
+   "scheme": ""
+  },
+  {
+   "key": "twitter:image",
+   "name": "twitter:image",
+   "property": "",
+   "itemprop": "",
+   "content": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41557-026-02249-9/MediaObjects/41557_2026_2249_Figa_HTML.png",
+   "scheme": ""
+  },
+  {
+   "key": "og:url",
+   "name": "",
+   "property": "og:url",
+   "itemprop": "",
+   "content": "https://www.nature.com/articles/s41557-026-02249-9",
+   "scheme": ""
+  },
+  {
+   "key": "og:type",
+   "name": "",
+   "property": "og:type",
+   "itemprop": "",
+   "content": "article",
+   "scheme": ""
+  },
+  {
+   "key": "og:site_name",
+   "name": "",
+   "property": "og:site_name",
+   "itemprop": "",
+   "content": "Nature",
+   "scheme": ""
+  },
+  {
+   "key": "og:title",
+   "name": "",
+   "property": "og:title",
+   "itemprop": "",
+   "content": "Deep reduction in electrosynthesis - Nature Chemistry",
+   "scheme": ""
+  },
+  {
+   "key": "og:description",
+   "name": "",
+   "property": "og:description",
+   "itemprop": "",
+   "content": "Deep electrochemical reduction offers a safe and sustainable route to reduction potentials beyond the reach of many conventional reagents. In this Review, the authors detail how these conditions can enable new reactivity and transformations, and strategies to mitigate the challenges of extreme reducing environments.",
+   "scheme": ""
+  },
+  {
+   "key": "og:image",
+   "name": "",
+   "property": "og:image",
+   "itemprop": "",
+   "content": "https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs41557-026-02249-9/MediaObjects/41557_2026_2249_Figa_HTML.png",
+   "scheme": ""
+  },
+  {
+   "key": "position",
+   "name": "",
+   "property": "",
+   "itemprop": "position",
+   "content": "1",
+   "scheme": ""
+  },
+  {
+   "key": "position",
+   "name": "",
+   "property": "",
+   "itemprop": "position",
+   "content": "2",
+   "scheme": ""
+  },
+  {
+   "key": "position",
+   "name": "",
+   "property": "",
+   "itemprop": "position",
+   "content": "3",
+   "scheme": ""
+  },
+  {
+   "key": "position",
+   "name": "",
+   "property": "",
+   "itemprop": "position",
+   "content": "4",
+   "scheme": ""
+  },
+  {
+   "key": "publisher",
+   "name": "",
+   "property": "",
+   "itemprop": "publisher",
+   "content": "Springer Nature",
+   "scheme": ""
+  }
+ ],
+ "jsonLd": [
+  {
+   "mainEntity": {
+    "headline": "Deep reduction in electrosynthesis",
+    "description": "Electrochemical reduction is solidifying its role as an increasingly important and practical alternative to the use of conventional stoichiometric chemical reductants. Not only can this technique be sustainable, safe and scalable, but it provides a facile approach to accessing deep reduction potentials (approximately <–2.5 V versus Fc+/Fc) that may be inaccessible using common reductants or accessible only using highly reactive and potentially unsafe reagents. Hence, over recent years substantial efforts have been made to develop electrochemical deep reduction to enable safer access to new areas of chemical space. While hazardous reagents have been replaced and novel transformations have been invented, the technique also comes with its challenges. In this review, we provide context to the issues that can arise when applying very reducing potentials and offer examples of mitigating strategies by describing selected transformations that are enabled or improved by deep electrochemical reduction. Deep electrochemical reduction offers a safe and sustainable route to reduction potentials beyond the reach of many conventional reagents. In this Review, the authors detail how these conditions can enable new reactivity and transformations, and strategies to mitigate the challenges of extreme reducing environments.",
+    "datePublished": "2026-09-28T00:00:00Z",
+    "dateModified": "2026-09-28T00:00:00Z",
+    "pageStart": "1694",
+    "pageEnd": "1707",
+    "sameAs": "https://doi.org/10.1038/s41557-026-02249-9",
+    "keywords": [
+     "Synthetic chemistry methodology",
+     "Electrochemistry",
+     "Chemistry/Food Science",
+     "general",
+     "Analytical Chemistry",
+     "Organic Chemistry",
+     "Physical Chemistry",
+     "Inorganic Chemistry",
+     "Biochemistry"
+    ],
+    "image": [
+     "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41557-026-02249-9/MediaObjects/41557_2026_2249_Figa_HTML.png",
+     "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41557-026-02249-9/MediaObjects/41557_2026_2249_Fig1_HTML.png",
+     "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41557-026-02249-9/MediaObjects/41557_2026_2249_Fig2_HTML.png",
+     "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41557-026-02249-9/MediaObjects/41557_2026_2249_Fig3_HTML.png",
+     "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41557-026-02249-9/MediaObjects/41557_2026_2249_Fig4_HTML.png",
+     "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41557-026-02249-9/MediaObjects/41557_2026_2249_Fig5_HTML.png",
+     "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41557-026-02249-9/MediaObjects/41557_2026_2249_Fig6_HTML.png",
+     "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41557-026-02249-9/MediaObjects/41557_2026_2249_Fig7_HTML.png"
+    ],
+    "isPartOf": {
+     "name": "Nature Chemistry",
+     "issn": [
+      "1755-4349",
+      "1755-4330"
+     ],
+     "volumeNumber": "18",
+     "@type": [
+      "Periodical",
+      "PublicationVolume"
+     ]
+    },
+    "publisher": {
+     "name": "Nature Publishing Group UK",
+     "logo": {
+      "url": "https://www.springernature.com/app-sn/public/images/logo-springernature.png",
+      "@type": "ImageObject"
+     },
+     "@type": "Organization"
+    },
+    "author": [
+     {
+      "name": "Mickaël E. Avanthay",
+      "url": "http://orcid.org/0000-0001-9710-2182",
+      "affiliation": [
+       {
+        "name": "University of Bristol",
+        "address": {
+         "name": "School of Chemistry, University of Bristol, Bristol, UK",
+         "@type": "PostalAddress"
+        },
+        "@type": "Organization"
+       }
+      ],
+      "@type": "Person"
+     },
+     {
+      "name": "John R. Box",
+      "url": "http://orcid.org/0000-0002-2166-8283",
+      "affiliation": [
+       {
+        "name": "University of Bristol",
+        "address": {
+         "name": "School of Chemistry, University of Bristol, Bristol, UK",
+         "@type": "PostalAddress"
+        },
+        "@type": "Organization"
+       }
+      ],
+      "@type": "Person"
+     },
+     {
+      "name": "Alastair J. J. Lennox",
+      "url": "http://orcid.org/0000-0003-2019-7421",
+      "affiliation": [
+       {
+        "name": "University of Bristol",
+        "address": {
+         "name": "School of Chemistry, University of Bristol, Bristol, UK",
+         "@type": "PostalAddress"
+        },
+        "@type": "Organization"
+       }
+      ],
+      "email": "a.lennox@bristol.ac.uk",
+      "@type": "Person"
+     }
+    ],
+    "isAccessibleForFree": false,
+    "hasPart": {
+     "@type": "WebPageElement",
+     "isAccessibleForFree": false,
+     "cssSelector": ".main-content"
+    },
+    "@type": "ScholarlyArticle"
+   },
+   "@context": "https://schema.org",
+   "@type": "WebPage"
+  }
+ ],
+ "itemprops": {},
+ "anchors": [
+  {
+   "href": "#content",
+   "text": "Skip to main content"
+  },
+  {
+   "href": "//pubads.g.doubleclick.net/gampad/jump?iu=/285/nchem.nature.com/article&sz=728x90&c=1187216228&t=pos%3Dtop%26type%3Darticle%26artid%3Ds41557-026-02249-9%26doi%3D10.1038/s41557-026-02249-9%26subjmeta%3D161,403,638,639,933%26kwrd%3DSynthetic+chemistry+methodology,Electrochemistry",
+   "text": ""
+  },
+  {
+   "href": "/nchem",
+   "text": ""
+  },
+  {
+   "href": "https://www.nature.com/siteindex",
+   "text": "View all journals"
+  },
+  {
+   "href": "/saved-research",
+   "text": "Saved research"
+  },
+  {
+   "href": "#search-menu",
+   "text": "Search"
+  },
+  {
+   "href": "https://my-profile.springernature.com",
+   "text": "Account"
+  },
+  {
+   "href": "https://idp.nature.com/auth/personal/springernature?client_id=grover&redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41557-026-02249-9",
+   "text": "Log in"
+  },
+  {
+   "href": "#explore",
+   "text": "Content Explore content"
+  },
+  {
+   "href": "#about-the-journal",
+   "text": "About the journal"
+  },
+  {
+   "href": "#publish-with-us",
+   "text": "Publish with us"
+  },
+  {
+   "href": "/nchem/subscribe",
+   "text": "Subscribe"
+  },
+  {
+   "href": "https://journal-alerts.springernature.com/subscribe?journal_id=41557",
+   "text": "Sign up for alerts"
+  },
+  {
+   "href": "https://www.nature.com/nchem.rss",
+   "text": "RSS feed"
+  },
+  {
+   "href": "/",
+   "text": "nature"
+  },
+  {
+   "href": "/nchem",
+   "text": "nature chemistry"
+  },
+  {
+   "href": "/nchem/articles?type=review-article",
+   "text": "review articles"
+  },
+  {
+   "href": "#auth-Micka_l_E_-Avanthay-Aff1",
+   "text": "Mickaël E. Avanthay"
+  },
+  {
+   "href": "https://orcid.org/0000-0001-9710-2182",
+   "text": "ORCID: orcid.org/0000-0001-9710-2182"
+  },
+  {
+   "href": "#Aff1",
+   "text": "1"
+  },
+  {
+   "href": "#auth-John_R_-Box-Aff1",
+   "text": "John R. Box"
+  },
+  {
+   "href": "https://orcid.org/0000-0002-2166-8283",
+   "text": "ORCID: orcid.org/0000-0002-2166-8283"
+  },
+  {
+   "href": "#Aff1",
+   "text": "1"
+  },
+  {
+   "href": "#auth-Alastair_J__J_-Lennox-Aff1",
+   "text": "Alastair J. J. Lennox"
+  },
+  {
+   "href": "https://orcid.org/0000-0003-2019-7421",
+   "text": "ORCID: orcid.org/0000-0003-2019-7421"
+  },
+  {
+   "href": "#Aff1",
+   "text": "1"
+  },
+  {
+   "href": "/nchem",
+   "text": "Nature Chemistry"
+  },
+  {
+   "href": "#citeas",
+   "text": "Cite this article"
+  },
+  {
+   "href": "/saved-research",
+   "text": "View saved research"
+  },
+  {
+   "href": "/articles/s41557-026-02249-9/metrics",
+   "text": "Metrics details"
+  },
+  {
+   "href": "https://wayf.springernature.com?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41557-026-02249-9",
+   "text": "access via your institution"
+  },
+  {
+   "href": "https://wayf.springernature.com?redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41557-026-02249-9",
+   "text": "Access through your institution"
+  },
+  {
+   "href": "https://idp.nature.com/auth/personal/springernature?client_id=grover&redirect_uri=https%3A%2F%2Fwww.nature.com%2Farticles%2Fs41557-026-02249-9",
+   "text": "Log in"
+  },
+  {
+   "href": "https://www.springernature.com/gp/librarians/licensing/license-options",
+   "text": "Learn about institutional subscriptions"
+  },
+  {
+   "href": "https://support.nature.com/en/support/home",
+   "text": "Read our FAQs"
+  },
+  {
+   "href": "https://www.springernature.com/gp/contact",
+   "text": "Contact customer support"
+  },
+  {
+   "href": "https://www.nature.com/articles/s41570-022-00372-y?fromPaywallRec=true",
+   "text": "A practical guide to electrosynthesis"
+  },
+  {
+   "href": "https://www.nature.com/articles/s41467-023-42224-3?fromPaywallRec=true",
+   "text": "Unveiling the spatially confined oxidation processes in reactive electrochemical membranes"
+  },
+  {
+   "href": "https://www.nature.com/articles/s41467-022-32182-7?fromPaywallRec=true",
+   "text": "Thermodynamics of organic electrochemical transistors"
+  },
+  {
+   "href": "/subjects/electrochemistry",
+   "text": "Electrochemistry"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facs.chemrev.3c00158",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fcelc.201900435",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facs.accounts.9b00529",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facs.chemrev.7b00397",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1038%2Fs41570-022-00372-y",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facs.accounts.9b00539",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202005745",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1038%2Fs41467-020-14322-z",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2Fj.coelec.2024.101441",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2Fj.coelec.2022.101069",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002/14356007.o09_o04",
+   "text": "https://doi.org/10.1002/14356007.o09_o04"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facs.oprd.3c00340",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fadsc.202000349",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facscentsci.0c00549",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039%2FD1CS00223F",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facsenergylett.0c02692",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facs.accounts.4c00652",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fijch.202300102",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1055%2Fa-1944-9494",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039%2FD2OB01080A",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facs.accounts.4c00417",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2Fj.gce.2021.12.001",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fcr940053x",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1038%2Fs41557-024-01627-5",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.201913767",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.9b12328",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.6c03357",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjp991381%2B",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.4c05538",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2FS0020-1693%2899%2900407-7",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039%2FC5EE02341F",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039%2FC5QO00075K",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.5c20366",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2Fj.electacta.2019.135484",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1038%2Fs41467-023-40237-6",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facs.chemrev.1c00148",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjo00286a030",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039/C39820000759",
+   "text": "https://doi.org/10.1039/C39820000759"
+  },
+  {
+   "href": "https://doi.org/10.1016%2FS0022-0728%2898%2900090-4",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202204140",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1038%2Fs41586-023-06534-2",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039%2FD3CS00009E",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.4c10979",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1055%2Fs-1999-3485",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2FS0022-1139%2800%2900373-0",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1038%2Fs41586-022-04540-4",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.3c06794",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacsau.3c00305",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202407392",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202210201",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.201813464",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjo5018537",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fcelc.202300420",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202501653",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacsau.4c00186",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202218195",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facs.joc.1c01520",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.5c14069",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fja00779a029",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjo00373a037",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjo00245a029",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjo00096a054",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjo00052a036",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjo00245a049",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fejoc.200700709",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1038%2Fs41557-025-02001-9",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2FS0040-4039%2801%2987191-4",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2Fj.electacta.2005.05.019",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2F0022-0728%2895%2904209-1",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjo00030a003",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2FS0013-4686%2803%2900259-7",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039%2FD3GC03832G",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fja00475a065",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039/b813545b",
+   "text": "https://doi.org/10.1039/b813545b"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fol900828x",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2Fj.tetlet.2015.02.022",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202509770",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039%2FD1SC01574E",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1126%2Fscience.aav5606",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1055%2Fs-0031-1289612",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2Fj.tet.2016.03.102",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202217244",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.9b12112",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039%2FD1GC00591J",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.5c21454",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202303592",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fom00018a039",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2F0022-328X%2890%2980224-N",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.0c10899",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202510069",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202508697",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202509411",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.6c01373",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjacs.3c03418",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Facscentsci.5c01074",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1038%2Fs41467-025-67363-7",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fjo051498w",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.5796%2Felectrochemistry.74.680",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.5796%2Felectrochemistry.75.813",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1134%2FS1070428024110010",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1039/C39890001138",
+   "text": "https://doi.org/10.1039/C39890001138"
+  },
+  {
+   "href": "https://doi.org/10.1039%2FD3GC03387B",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1055%2Fs-2001-11417",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1002%2Fanie.202105490",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2Fj.tet.2010.07.067",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2Fj.tetlet.2015.10.068",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1038%2Fs41586-022-05667-0",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1021%2Fja991365q",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2FS0022-0728%2879%2980139-4",
+   "text": "Article"
+  },
+  {
+   "href": "https://doi.org/10.1016%2FS0040-4039%2801%2994435-1",
+   "text": "Article"
+  }
+ ],
+ "text": "Skip to main content Thank you for visiting nature.com. You are using a browser version with limited support for CSS. To obtain the best experience, we recommend you use a more up to date browser (or turn off compatibility mode in Internet Explorer). In the meantime, to ensure continued support, we are displaying the site without styles and JavaScript. Advertisement View all journals Saved research Search Account Log in Content Explore content About the journal Publish with us Subscribe Sign up for alerts RSS feed nature nature chemistry review articles article Review Article Published: 28 September 2026 Deep reduction in electrosynthesis Mickaël E. Avanthay ORCID: orcid.org/0000-0001-9710-2182 1 , John R. Box ORCID: orcid.org/0000-0002-2166-8283 1 & Alastair J. J. Lennox ORCID: orcid.org/0000-0003-2019-7421 1 Nature Chemistry volume 18 , pages 1694–1707 ( 2026 ) Cite this article Save article View saved research 4710 Accesses 1 Altmetric Metrics details Abstract Electrochemical reduction is solidifying its role as an increasingly important and practical alternative to the use of conventional stoichiometric chemical reductants. Not only can this technique be sustainable, safe and scalable, but it provides a facile approach to accessing deep reduction potentials (approximately <–2.5 V versus Fc + /Fc) that may be inaccessible using common reductants or accessible only using highly reactive and potentially unsafe reagents. Hence, over recent years substantial efforts have been made to develop electrochemical deep reduction to enable safer access to new areas of chemical space. While hazardous reagents have been replaced and novel transformations have been invented, the technique also comes with its challenges. In this review, we provide context to the issues that can arise when applying very reducing potentials and offer examples of mitigating strategies by describing selected transformations that are enabled or improved by deep electrochemical reduction. This is a preview of subscription content, access via your institution Access options Access through your institution Additional access options: Log in Learn about institutional subscriptions Read our FAQs Contact customer support Fig. 1: An introduction to electrochemical deep reduction. Fig. 2: Counter-electrode processes in deep reduction reactions. Fig. 3: Lewis acids in deep reduction reactions. Fig. 4: Enabling the use of proton sources in deep reduction reactions. Fig. 5: Aprotic additives used as proton sources in deep reduction to prevent the HER. Fig. 6: Commonly used reductively stable electrophiles. Fig. 7: CO 2 as a carboxylation reagent in electrochemical deep reduction reactions. Similar content being viewed by others A practical guide to electrosynthesis Article 21 March 2022 Unveiling the spatially confined oxidation processes in reactive electrochemical membranes Article Open access 18 October 2023 Thermodynamics of organic electrochemical transistors Article Open access 03 August 2022 Explore related subjects Discover the latest articles and news in related subjects. Electrochemistry Synthetic chemistry methodology Electrochemical Synthesis Techniques in Organic Chemistry References Wang, Y. et al. Electrochemical late-stage functionalization. Chem. Rev. 123 , 11269–11335 (2023). Article CAS PubMed PubMed Central Google Scholar Shatskiy, A., Lundberg, H. & Kärkäs, M. D. Organic electrosynthesis: applications in complex molecule synthesis. ChemElectroChem 6 , 4067–4092 (2019). Article CAS Google Scholar Siu, J. C., Fu, N. & Lin, S. Catalyzing electrosynthesis: a homogeneous electrocatalytic approach to reaction discovery. Acc. Chem. Res. 53 , 547–560 (2020). Article CAS PubMed PubMed Central Google Scholar Yan, M., Kawamata, Y. & Baran, P. S. Synthetic organic electrochemical methods since 2000: on the verge of a renaissance. Chem. Rev. 117 , 13230–13319 (2017). Article CAS PubMed PubMed Central Google Scholar Leech, M. C. & Lam, K. A practical guide to electrosynthesis. Nat. Rev. Chem. 6 , 275–286 (2022). Article PubMed Google Scholar Kingston, C. et al. A survival guide for the ‘electro-curious’. Acc. Chem. Res. 53 , 72–83 (2020). Article CAS PubMed Google Scholar Heard, D. M. & Lennox, A. J. J. Electrode materials in modern organic electrochemistry. Angew. Chem. Int. Ed. 59 , 18866–18884 (2020). Article CAS Google Scholar Yuan, Y. & Lei, A. Is electrosynthesis always green and advantageous compared to traditional methods? Nat. Commun. 11 , 802 (2020). Article CAS PubMed PubMed Central Google Scholar Atkins, A. P. & Lennox, A. J. J. Application of pulsed electrolysis in organic electrosynthesis. Curr. Opin. Electrochem. 44 , 101441 (2024). Article CAS Google Scholar Coppock, S. B. & Lennox, A. J. J. The ‘ex-cell’ approach to organic electrosynthesis. Curr. Opin. Electrochem. 35 , 101069 (2022). Article CAS Google Scholar Steckhan, E. Electrochemistry, 3. Organic electrochemistry. In Ullmann’s Encyclopedia of Industrial Chemistry Vol. 58 https://doi.org/10.1002/14356007.o09_o04 (Wiley, 2011). Lehnherr, D. & Chen, L. Overview of recent scale-ups in organic electrosynthesis (2000–2023). Org. Process Res. Dev. 28 , 338–366 (2024). Article CAS Google Scholar Wirtanen, T., Rodrigo, E. & Waldvogel, S. R. Recent advances in the electrochemical reduction of substrates involving N−O bonds. Adv. Synth. Catal. 362 , 2088–2101 (2020). Article Google Scholar Liu, J., Lu, L., Wood, D. & Lin, S. New redox strategies in organic synthesis by means of electrochemistry and photochemistry. ACS Cent. Sci. 6 , 1317–1340 (2020). Article CAS PubMed PubMed Central Google Scholar Novaes, L. F. T. et al. Electrocatalysis as an enabling technology for organic synthesis. Chem. Soc. Rev. 50 , 7941–8002 (2021). Article CAS PubMed PubMed Central Google Scholar Lucas, F. W. S. et al. Electrochemical routes for the valorization of biomass-derived feedstocks: from chemistry to application. ACS Energy Lett 6 , 1205–1270 (2021). Article CAS Google Scholar Li, P., Wang, Y., Zhao, H. & Qiu, Y. Electroreductive cross-coupling reactions: carboxylation, deuteration, and alkylation. Acc. Chem. Res. 58 , 113–129 (2025). Article PubMed Google Scholar Park, S. H. et al. Reductive electrosynthesis: a new dawn. Aldrichimica Acta 54 , 17–24 (2021). CAS Google Scholar Halder, A., Mahanty, K., Maiti, D. & De Sarkar, S. Recent advances in electrochemical reductive transformation of C−C and C−O multiple bonds. Isr. J. Chem. 64 , e202300102 (2024). Article CAS Google Scholar Mahanty, K., Halder, A., Maiti, D. & De Sarkar, S. Recent developments in the electroreductive functionalization of carbon–halogen bonds. Synthesis 55 , 400–416 (2023). Article CAS Google Scholar Röckl, J. L., Robertson, E. L. & Lundberg, H. Electrosynthetic C–F bond cleavage. Org. Biomol. Chem. 20 , 6707–6720 (2022). Article PubMed Google Scholar Sun, G.-Q., Liao, L.-L., Ran, C.-K., Ye, J.-H. & Yu, D.-G. Recent advances in electrochemical carboxylation with CO 2 . Acc. Chem. Res. 57 , 2728–2745 (2024). Article CAS PubMed Google Scholar Liu, X.-F., Zhang, K., Tao, L., Lu, X.-B. & Zhang, W.-Z. Recent advances in electrochemical carboxylation reactions using carbon dioxide. Green Chem. Eng. 3 , 125–137 (2022). Article CAS Google Scholar Connelly, N. G. & Geiger, W. E. Chemical redox agents for organometallic chemistry. Chem. Rev. 96 , 877–910 (1996). Article CAS PubMed Google Scholar Su, Z.-M., Deng, R. & Stahl, S. S. Zinc and manganese redox potentials in organic solvents and their influence on nickel-catalysed cross-electrophile coupling. Nat. Chem. 16 , 2036–2043 (2024). Article CAS PubMed PubMed Central Google Scholar Barham, J. P. & König, B. Synthetic photoelectrochemistry. Angew. Chem. Int. Ed. 59 , 11732–11747 (2020). Article CAS Google Scholar Cowper, N. G. W., Chernowsky, C. P., Williams, O. P. & Wickens, Z. K. Potent reductants via electron-primed photoredox catalysis: unlocking aryl chlorides for radical coupling. J. Am. Chem. Soc. 142 , 2093–2099 (2020). Article CAS PubMed PubMed Central Google Scholar Hua, Y., Luo, E. & Liu, J. Selective deoxygenative electroreduction of amides. J. Am. Chem. Soc. 148 , 14634–14643 (2026). Article CAS PubMed Google Scholar Noviandri, I. et al. The decamethylferrocenium/decamethylferrocene redox couple: a superior redox standard to the ferrocenium/ferrocene redox couple for studying solvent effects on the thermodynamics of electron transfer. J. Phys. Chem. B 103 , 6713–6722 (1999). Article CAS Google Scholar Dorchies, F. et al. Correlating substrate reactivity at electrified interfaces with the electrolyte structure in synthetically relevant organic solvent/water mixtures. J. Am. Chem. Soc. 146 , 17495–17507 (2024). Article CAS PubMed Google Scholar Pavlishchuk, V. V. & Addison, A. W. Conversion constants for redox potentials measured versus different reference electrodes in acetonitrile solutions at 25 °C. Inorganica Chim. Acta 298 , 97–102 (2000). Article CAS Google Scholar Gong, K., Fang, Q., Gu, S., Li, S. F. Y. & Yan, Y. Nonaqueous redox-flow batteries: organic solvents, supporting electrolytes, and redox pairs. Energy Environ. Sci. 8 , 3515–3530 (2015). Article Google Scholar Luca, O. R., Gustafson, J. L., Maddox, S. M., Fenwick, A. Q. & Smith, D. C. Catalysis by electrons and holes: formal potential scales and preparative organic electrochemistry. Org. Chem. Front. 2 , 823–848 (2015). Article CAS Google Scholar Gordon-Levitan, D. et al. Electrolyte-guided selectivity unlocks pathway control in electrochemical olefin functionalization. J. Am. Chem. Soc. 148 , 14866–14876 (2026). Article CAS PubMed PubMed Central Google Scholar Neukermans, S. et al. Electrochemical reduction of halogenated aromatic compounds at metal cathodes in acetonitrile. Electrochim. Acta 332 , 135484 (2020). Article CAS Google Scholar Stammers, E., Parsons, C. D., Clayden, J. & Lennox, A. J. J. Electrochemical synthesis of biaryls by reductive extrusion from N , N ′-diarylureas. Nat. Commun. 14 , 4561 (2023). Article CAS PubMed PubMed Central Google Scholar Wirtanen, T., Prenzel, T., Tessonnier, J. P. & Waldvogel, S. R. Cathodic corrosion of metal electrodes—how to prevent it in electroorganic synthesis. Chem. Rev. 121 , 10241–10270 (2021). Article CAS PubMed PubMed Central Google Scholar Loffredo, D. M., Swartz, J. E. & Kariv-Miller, E. Reductive cyclization of o -(3-butenyl)fluorobenzene at mercury and lead cathodes. J. Org. Chem. 54 , 5953–5957 (1989). Article CAS Google Scholar Berthelot, J., Jubault, M. & Simonet, J. Tetra-alkylammonium–graphite lamellar compounds: a new class of reducing reagents in organic chemistry. J. Chem. Soc., Chem. Commun . 759–760 https://doi.org/10.1039/C39820000759 (1982). Simonet, J., Astier, Y. & Dano, C. On the cathodic behaviour of tetraalkylammonium cations at a platinum electrode. J. Electroanal. Chem. 451 , 5–9 (1998). Article CAS Google Scholar Klein, M. & Waldvogel, S. R. Counter electrode reactions—important stumbling blocks on the way to a working electro-organic synthesis. Angew. Chem. Int. Ed. 61 , e202204140 (2022). Article CAS Google Scholar Twilton, J. et al. Quinone-mediated hydrogen anode for non-aqueous reductive electrosynthesis. Nature 623 , 71–76 (2023). Article CAS PubMed PubMed Central Google Scholar Li, Y., Wen, L. & Guo, W. A guide to organic electroreduction using sacrificial anodes. Chem. Soc. Rev. 52 , 1168–1188 (2023). Article CAS PubMed Google Scholar Cardinale, L., Beutner, G. L., Bemis, C. Y., Weix, D. J. & Stahl, S. S. Non-innocent role of sacrificial anodes in electrochemical nickel-catalyzed C( sp 2 )–C( sp 3 ) cross-electrophile coupling. J. Am. Chem. Soc. 146 , 32249–32254 (2024). Article CAS PubMed PubMed Central Google Scholar Clavel, P. et al. Selective electrosynthesis of (trimethylsilyldifluoro)methylbenzene, a PhCF 2 − precursor; conditions for a molar scale preparation without HMPA. Synthesis 1999 , 829–834 (1999). Article Google Scholar Clavel, P. et al. Selective electrochemical synthesis and reactivity of functional benzylic fluorosilylsynthons. J. Fluor. Chem. 107 , 301–310 (2001). Article CAS Google Scholar Zhang, W. et al. Electrochemically driven cross-electrophile coupling of alkyl halides. Nature 604 , 292–297 (2022). Article CAS PubMed PubMed Central Google Scholar Lu, L. et al. Three-component cross-electrophile coupling: regioselective electrochemical dialkylation of alkenes. J. Am. Chem. Soc. 145 , 22298–22304 (2023). Article CAS PubMed PubMed Central Google Scholar Zhang, W. et al. Improving the Mg sacrificial anode in tetrahydrofuran for synthetic electrochemistry by tailoring electrolyte composition. JACS Au 3 , 2280–2290 (2023). Article CAS PubMed PubMed Central Google Scholar Li, H. et al. Scalable and selective electrochemical hydrogenation of polycyclic arenes. Angew. Chem. Int. Ed. 63 , e202407392 (2024). Article CAS Google Scholar Wang, Y. et al. Metal-free electrochemical carboxylation of organic halides in the presence of catalytic amounts of an organomediator. Angew. Chem. Int. Ed 61 , e202210201 (2022). Article CAS Google Scholar Li, J., He, L., Liu, X., Cheng, X. & Li, G. Electrochemical hydrogenation with gaseous ammonia. Angew. Chem. Int. Ed. 58 , 1759–1763 (2019). Article CAS Google Scholar Wu, W.-B. & Huang, J.-M. Electrochemical cleavage of aryl ethers promoted by sodium borohydride. J. Org. Chem. 79 , 10189–10195 (2014). Article CAS PubMed Google Scholar Villo, P. et al. Electroreductive deoxygenative C−H and C−C bond formation from non-derivatized alcohols fueled by anodic borohydride oxidation. ChemElectroChem 10 , e202300420 (2023). Article CAS Google Scholar Kuzmin, J. et al. Borohydride oxidation as counter reaction in reductive electrosynthesis. Angew. Chem. Int. Ed. 64 , e202501653 (2025). Article CAS Google Scholar Avanthay, M. E. et al. Bromide-mediated silane oxidation: a practical counter-electrode process for nonaqueous deep reductive electrosynthesis. JACS Au 4 , 2220–2227 (2024). Article CAS PubMed PubMed Central Google Scholar Box, J. R., Avanthay, M. E., Poole, D. L. & Lennox, A. J. J. Electronically ambivalent hydrodefluorination of aryl-CF 3 groups enabled by electrochemical deep-reduction on a Ni cathode. Angew. Chem. Int. Ed. 62 , e202218195 (2023). Article CAS Google Scholar Nutting, J. E., Gerken, J. B., Stamoulis, A. G., Bruns, D. L. & Stahl, S. S. ‘How should I think about voltage? What is overpotential?’: establishing an organic chemistry intuition for electrochemistry. J. Org. Chem. 86 , 15875–15885 (2021). Article CAS PubMed PubMed Central Google Scholar Chen, Y.-J. et al. Electroreduction of aromatic carboxylic derivatives to aldehydes. J. Am. Chem. Soc. 147 , 43737–43744 (2025). Article CAS PubMed Google Scholar Fry, A. J. & Reed, R. G. Electrochemical reduction of stereoisomeric geminal dihalonorbornanes. J. Am. Chem. Soc. 94 , 8475–8484 (1972). Article CAS Google Scholar Moëns, L., Baizer, M. M. & Little, R. D. A stereoselective electroreductive cyclization pathway to the isolactarane-type sesquiterpene 1-sterpurene. J. Org. Chem. 51 , 4497–4498 (1986). Article Google Scholar Daniel Little, R. et al. Electroreductive cyclization. Ketones and aldehydes tethered to α,β-unsaturated esters (nitriles). Fundamental investigations. J. Org. Chem. 53 , 2287–2294 (1988). Article Google Scholar Fry, A. J., Little, R. D. & Leonetti, J. A general mechanistic scheme for intramolecular electrochemical hydrocyclizations. mechanism of the electroreductive cyclization of ω-keto-α,β-unsaturated esters. J. Org. Chem. 59 , 5017–5026 (1994). Article CAS Google Scholar Shono, T., Kise, N., Fujimoto, T., Tominaga, N. & Morita, H. Electroorganic chemistry. 140. Electroreductively promoted intra- and intermolecular couplings of ketones with nitriles. J. Org. Chem. 57 , 7175–7187 (1992). Article CAS Google Scholar Roemmele, R. C. & Rapoport, H. Removal of N -arylsulfonyl groups from hydroxy-α-amino acids. J. Org. Chem. 53 , 2367–2371 (1988). Article CAS Google Scholar Coeffard, V., Thobie-Gautier, C., Beaudet, I., Le Grognec, E. & Quintard, J. Mild electrochemical deprotection of N -phenylsulfonyl N-substituted amines derived from ( R )-phenylglycinol. Eur. J. Org. Chem. 2008 , 383–391 (2008). Article Google Scholar Wan, C. et al. Dearomative syn-1,4-hydroalkylation and C( sp 2 )−H alkylation of arenes controlled by chemoselective electrolysis. Nat. Chem. 18 , 386–397 (2026). Article CAS PubMed Google Scholar Kossaï, R., Simonet, J. & Jeminet, G. Electrochemical reduction of complex sulfonamides: a cathodic synthesis of aza and aza-oxa ligands. Tetrahedron Lett 20 , 1059–1062 (1979). Article Google Scholar Scialdone, O. et al. Direct electrochemical detosylation of tetratosylcyclen to cyclen with carbon cathodes. Electrochim. Acta 51 , 598–604 (2005). Article CAS Google Scholar Dahm, C. E. & Peters, D. G. Electrochemical reduction of tetraalkylammonium tetrafluoroborates at carbon cathodes in dimethylformamide. J. Electroanal. Chem. 402 , 91–96 (1996). Article Google Scholar Shono, T., Masuda, H., Murase, H., Shimomura, M. & Kashimura, S. Electroorganic chemistry. 134. Facile electroreduction of methyl esters and N , N -dimethylamides of aliphatic carboxylic acids to primary alcohols. J. Org. Chem. 57 , 1061–1063 (1992). Article CAS Google Scholar Ishifune, M. et al. Electroreduction of aromatics using magnesium electrodes in aprotic solvents containing alcoholic proton donors. Electrochim. Acta 48 , 2405–2409 (2003). Article CAS Google Scholar Zhang, L., Li, M., Yang, Y., Cheng, X. & Zhou, Q.-L. Electrochemical reduction of benzoic acid esters using water as a H/D source. Green Chem 26 , 2059–2066 (2024). Article CAS Google Scholar Casanova, J., Bragin, J. & Cottrell, F. D. Preparation and isolation of Δ 1,4 -bicyclo[2.2.0]hexene. J. Am. Chem. Soc. 100 , 2264–2265 (1978). Article CAS Google Scholar Lam, K. & Markó, I. E. Organic electrosynthesis using toluates as simple and versatile radical precursors. Chem. Commun . 95–97 https://doi.org/10.1039/b813545b (2009). Lam, K. & Markó, I. E. Chemoselective chemical and electrochemical deprotections of aromatic esters. Org. Lett. 11 , 2752–2755 (2009). Article CAS PubMed Google Scholar Wu, W.-B., Li, M.-L. & Huang, J.-M. Electrochemical hydrodefluorination of fluoroaromatic compounds. Tetrahedron Lett 56 , 1520–1523 (2015). Article CAS Google Scholar Mallik, S. et al. A bifunctional organic photocatalyst for efficient single-electron and energy transfer activation. Angew. Chem. Int. Ed. 64 , e202509770 (2025). Article CAS Google Scholar Box, J. R., Atkins, A. P. & Lennox, A. J. J. Direct electrochemical hydrodefluorination of trifluoromethylketones enabled by non-protic conditions. Chem. Sci. 12 , 10252–10258 (2021). Article CAS PubMed PubMed Central Google Scholar Peters, B. K. et al. Scalable and safe synthetic organic electroreduction inspired by Li-ion battery chemistry. Science 363 , 838–845 (2019). Article CAS PubMed PubMed Central Google Scholar Kawakubo, H. et al. Electroreduction of triphenylphosphine oxide to triphenylphosphine in the presence of chlorotrimethylsilane. Synthesis 2011 , 4091–4098 (2011). Article Google Scholar Hameed, A., Alharthy, R. D., Iqbal, J. & Langer, P. The role of naked fluoride ion as base or catalyst in organic synthesis. Tetrahedron 72 , 2763–2812 (2016). Article CAS Google Scholar Shen, Z. et al. Organoboron reagent-controlled selective (deutero)hydrodefluorination. Angew. Chem. Int. Ed 62 , e202217244 (2023). Article CAS Google Scholar Manabe, S., Wong, C. M. & Sevov, C. S. Direct and scalable electroreduction of triphenylphosphine oxide to triphenylphosphine. J. Am. Chem. Soc. 142 , 3024–3031 (2020). Article CAS PubMed Google Scholar Kong, Z., Pan, C., Li, M., Wen, L. & Guo, W. Scalable electrochemical reduction of sulfoxides to sulfides. Green Chem. 23 , 2773–2777 (2021). Article CAS Google Scholar Buscemi, R. et al. Electroreductive cleavage of C( sp 3 )–N bonds in saturated N -carbonyl heterocycles. J. Am. Chem. Soc. 148 , 11925–11938 (2026). Article CAS PubMed Google Scholar Guan, W. et al. An electrochemical strategy to synthesize disilanes and oligosilanes from chlorosilanes. Angew. Chem. Int. Ed 62 , e202303592 (2023). Article CAS Google Scholar Deffieux, D., Bordeau, M., Biran, C. & Dunogues, J. Electrochemical trimethylsilylation of o -dichlorobenzene: a selective route to silylated cyclo-C6 synthons. Organometallics 13 , 2415–2422 (1994). Article CAS Google Scholar Biran, C., Bordeau, M., Pons, P., Léger, M.-P. & Dunoguès, J. L’électrosynthèse, une voie simple d’accès aux di- et polysilanes. J. Organomet. Chem. 382 , C17–C20 (1990). Article CAS Google Scholar Lu, L., Siu, J. C., Lai, Y. & Lin, S. An electroreductive approach to radical silylation via the activation of strong Si–Cl Bond. J. Am. Chem. Soc. 142 , 21272–21278 (2020). Article CAS PubMed PubMed Central Google Scholar Ressler, A. J., Martinez Alvarado, J. I., Hariharan, R., Guan, W. & Lin, S. Deoxygenative functionalization of alcohols and carbonyl compounds via electrochemical reduction. Angew. Chem. Int. Ed. 64 , e202510069 (2025). Article CAS Google Scholar Villo, P. et al. Electrochemical deoxygenative silylation of alcohols. Angew. Chem. Int. Ed. 64 , e202508697 (2025). Article CAS Google Scholar Zheng, Y., Wu, Y., Su, L., Xiong, P. & Xu, H. Harnessing electrochemistry for direct deoxygenative silylation of alcohols and ketones. Angew. Chem. Int. Ed. 64 , e202509411 (2025). Article CAS Google Scholar Dorchies, F., Ward, L. P., Richards, I. P., Elsherbini, M. & Lennox, A. J. J. Electrochemical synthesis of isolated fluoride reagents from PFAS. J. Am. Chem. Soc. 148 , 12255–12263 (2026). Article CAS PubMed PubMed Central Google Scholar Guan, W., Chang, Y. & Lin, S. Electrochemically driven deoxygenative borylation of alcohols and carbonyl compounds. J. Am. Chem. Soc. 145 , 16966–16972 (2023). Article CAS PubMed PubMed Central Google Scholar Lee, W.-C. C., Lagueux-Tremblay, P.-L., Jia, Z. & Lin, S. Regioselective electrochemical borylation of oxygenated allylic electrophiles: method development and synthetic applications. ACS Cent. Sci. 11 , 1959–1968 (2025). Article CAS PubMed PubMed Central Google Scholar Kuzmin, J., Margarita, C., Winter, J. & Lundberg, H. Electrochemical desulfurative borylation of thiols, disulfides, thioethers and thioacetals. Nat. Commun. 17 , 632 (2026). Article CAS PubMed PubMed Central Google Scholar Roth, H. G., Romero, N. A. & Nicewicz, D. A. Experimental and calculated electrochemical potentials of common organic molecules for applications to single-electron redox chemistry. Synlett 27 , 714–723 (2016). CAS Google Scholar Kise, N., Agui, S., Morimoto, S. & Ueda, N. Electroreductive acylation of aromatic ketones with acylimidazoles. J. Org. Chem. 70 , 9407–9410 (2005). Article CAS PubMed Google Scholar Nishiguchi, I. et al. One-pot vicinal and geminal double carboalkoxylation with N -carboalkoxy-imidazole by electroreduction of aromatic vinyl and imine derivatives. Electrochemistry 74 , 680–684 (2006). Article CAS Google Scholar Kendrekar, P. S., Yamamoto, Y., Dhiman, A., Maekawa, H. & Nishiguchi, I. Stereoselective synthesis of spiro-lactones possessing cyclopropane rings through electroreductive cross coupling of styrene derivatives with diphenyl succinate or glutarate. Electrochemistry 75 , 813–818 (2007). Article CAS Google Scholar Budnikova, Y. H. Electrochemical carboxylation with CO 2 (a review). Russ. J. Org. Chem. 60 , 2055–2085 (2024). Article CAS Google Scholar Saboureau, C., Troupel, M., Sibille, S. & Périchon, J. Electroreductive coupling of trifluoromethylarenes with electrophiles: synthetic applications. J. Chem. Soc., Chem. Commun . 1138–1139 https://doi.org/10.1039/C39890001138 (1989). Mondal, S., Sarkar, S., Wang, J. W. & Meanwell, M. W. A selective and mild electrochemical defluorinative carboxylation for late-stage C( sp 3 )–F bond functionalization. Green Chem. 25 , 9075–9079 (2023). Article CAS Google Scholar Yamauchi, Y., Fukuhara, T., Hara, S. & Senboku, H. Electrochemical carboxylation of α,α-difluorotoluene derivatives and its application to the synthesis of α-fluorinated nonsteroidal anti-inflammatory drugs. Synlett 2008 , 428–442 (2008). Google Scholar Senboku, H., Komatsu, H., Fujimura, Y. & Tokuda, M. Efficient electrochemical dicarboxylation of phenyl-substituted alkenes: synthesis of 1-phenylalkane-1,2-dicarboxylic acids. Synlett 2001 , 418–420 (2001). Article Google Scholar Sheta, A. M. et al. Selective electrosynthetic hydrocarboxylation of α,β-unsaturated esters with carbon dioxide. Angew. Chem. Int. Ed 60 , 21832–21837 (2021). Article CAS Google Scholar Ohkoshi, M., Michinishi, J., Hara, S. & Senboku, H. Electrochemical carboxylation of benzylic carbonates: alternative method for efficient synthesis of arylacetic acids. Tetrahedron 66 , 7732–7737 (2010). Article CAS Google Scholar Senboku, H., Yoneda, K. & Hara, S. Electrochemical direct carboxylation of benzyl alcohols having an electron-withdrawing group on the phenyl ring: one-step formation of phenylacetic acids from benzyl alcohols under mild conditions. Tetrahedron Lett 56 , 6772–6776 (2015). Article CAS Google Scholar Sun, G. Q. et al. Electrochemical reactor dictates site selectivity in N-heteroarene carboxylations. Nature 615 , 67–72 (2023). Article CAS PubMed PubMed Central Google Scholar Pause, L., Robert, M. & Savéant, J.-M. Can single-electron transfer break an aromatic carbon−heteroatom bond in one step? A novel example of transition between stepwise and concerted mechanisms in the reduction of aromatic iodides. J. Am. Chem. Soc. 121 , 7158–7159 (1999). Article CAS Google Scholar Andrieux, C. P., Blocman, C. & Savéant, J. M. Characterization of electrochemical reactions hidden in the background discharge the redox catalyzed reduction of fluorobenzene. J. Electroanal. Chem. Interfacial Electrochem. 105 , 413–417 (1979). Article CAS Google Scholar Tyssee, D. A., Wagenknecht, J. H., Baizer, M. M. & Chruma, J. L. Some cathodic organic syntheses involving carbon dioxide. Tetrahedron Lett. 13 , 4809–4812 (1972). Article Google Scholar Download references Acknowledgements We acknowledge the Royal Society (University Research Fellowship and Enhancement awards to A.J.J.L.), the European Research Council (949821) and GlaxoSmithKline for funding. Author information Authors and Affiliations School of Chemistry, University of Bristol, Bristol, UK Mickaël E. Avanthay, John R. Box & Alastair J. J. Lennox Authors Mickaël E. Avanthay View author publications Search author on: PubMed Google Scholar John R. Box View author publications Search author on: PubMed Google Scholar Alastair J. J. Lennox View author publications Search author on: PubMed Google Scholar Contributions Conceptualization and direction: A.J.J.L. Literature research and collation: M.E.A. and J.R.B. Original draft writing: M.E.A. and J.R.B. Review and editing: A.J.J.L. and M.E.A. Funding acquisition and supervision: A.J.J.L. Corresponding author Correspondence to Alastair J. J. Lennox . Ethics declarations Competing interests The authors declare no competing interests. Peer review Peer review information Nature Chemistry thanks Suman De Sarkar and the other, anonymous, reviewer(s) for their contribution to the peer review of this work. Additional information Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations. Rights and permissions Springer Nature or its licensor (e.g. a society or other partner) holds exclusive rights to this article under a publishing agreement with the author(s) or other rightsholder(s); author self-archiving of the accepted manuscript version of this article is solely governed by the terms of such publishing agreement and applicable law. Reprints and permissions About this article Cite this article Avanthay, M.E., Box, J.R. & Lennox, A.J.J. Deep reduction in electrosynthesis. Nat. Chem. 18 , 1694–1707 (2026). https://doi.org/10.1038/s41557-026-02249-9 Download citation Received : 20 February 2026 Accepted : 13 August 2026 Published : 28 September 2026 Version of record : 28 September 2026 Issue date : October 2026 DOI : https://doi.org/10.1038/s41557-026-02249-9 Share this article Anyone you share the following link with will be able to read this content: Get shareable link Sorry, a shareable link is not currently available for this article. Copy shareable link to clipboard Provided by the Springer Nature SharedIt content-sharing initiative Access through your institution Buy or subscribe Advertisement Explore content Research articles Reviews & Analysis News & Comment Current issue Collections Follow us on Facebook Follow us on X Subscribe Sign up for alerts RSS feed About the journal Aims & Scope Journal Information Editors Journal Metrics Research Cross-Journal Editorial Team Reviews Cross-Journal Editorial Team Our publishing models Editorial Values Statement Editorial Policies Content Types Web Feeds Contact Publish with us Submission Guidelines For Reviewers Language editing services Open access funding Submit manuscript Search Search articles by subject, keyword or author Show results from All journals This journal Search Advanced search Quick links Explore articles by subject Find a job Guide to authors Editorial policies Nature Chemistry ( Nat. Chem. ) ISSN 1755-4349 (online) ISSN 1755-4330 (print) nature.com footer links About Nature Portfolio About us Press releases Press office Contact us Discover content Journals A-Z Articles by subject protocols.io Nature Index Publishing policies Nature portfolio policies Open access Author & Researcher services Reprints & permissions Research data Language editing Scientific editing Nature Masterclasses Research Solutions Libraries & institutions Librarian service & tools Librarian portal Open research Recommend to library Advertising & partnerships Advertising Partnerships & Services Media kits Branded content Professional development Nature Awards Nature Careers Nature Conferences Regional websites Nature Africa Nature China Nature India Nature Japan Nature Middle East Privacy Policy Use of cookies Your privacy choices/Manage cookies Legal notice Accessibility statement Terms & Conditions Your US state privacy rights © 2026 Springer Nature Limited Close banner Close Sign up for the Nature Briefing newsletter — what matters in science, free to your inbox daily. Email address Sign up I agree my information will be processed in accordance with the Nature and Springer Nature Limited Privacy Policy . Close banner Close Get the most important science stories of the day, free in your inbox. Sign up for Nature Briefing",
+ "domValues": {
+  "doi": [
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "https://doi.org/10.1002/14356007.o09_o04",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "https://doi.org/10.1039/C39820000759",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "https://doi.org/10.1039/b813545b",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "https://doi.org/10.1039/C39890001138",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article",
+   "Article"
+  ],
+  "title": [],
+  "authors": [],
+  "journal": [],
+  "year": [],
+  "volume": [],
+  "issue": [],
+  "pages": [],
+  "url": [],
+  "pmid": []
+ }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=380, initial-scale=1">
+  <title>DOI 引文速取</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hdr">
+      <div class="logo" aria-hidden="true">DOI</div>
+      <div class="titles">
+        <h1>引文速取</h1>
+        <p>Citation Snap · Manifest V3</p>
+      </div>
+      <button id="btnOptions" class="ghost" title="设置与站点规则" aria-label="打开设置">⚙</button>
+    </header>
+
+    <div id="msg" class="msg">正在读取当前页面…</div>
+
+    <main id="card" hidden>
+      <div class="doi-row">
+        <span class="doi-label">DOI</span>
+        <code id="doi" title=""></code>
+        <button id="btnCopyDoi" class="mini">复制</button>
+      </div>
+
+      <div class="meta">
+        <div class="line"><span class="k">标题</span><span id="fTitle" class="v"></span></div>
+        <div class="line"><span class="k">作者</span><span id="fAuthors" class="v"></span></div>
+        <div class="grid2">
+          <div class="cell"><span class="k">期刊</span><span id="fJournal" class="v"></span></div>
+          <div class="cell narrow"><span class="k">年份</span><span id="fYear" class="v"></span></div>
+        </div>
+        <div class="grid3">
+          <div class="cell"><span class="k">卷</span><span id="fVolume" class="v"></span></div>
+          <div class="cell"><span class="k">期</span><span id="fIssue" class="v"></span></div>
+          <div class="cell"><span class="k">页码</span><span id="fPages" class="v"></span></div>
+        </div>
+      </div>
+
+      <div id="evidence" class="evidence"></div>
+
+      <section class="citation">
+        <div class="sel-row">
+          <label for="fmt">引文格式</label>
+          <select id="fmt"></select>
+        </div>
+        <textarea id="preview" readonly spellcheck="false" aria-label="引文预览"></textarea>
+        <div id="fmtHint" class="fmt-hint" hidden></div>
+        <button id="btnCopyCitation" class="primary">复制规范化引文</button>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <a href="#" id="linkDoi">在 doi.org 打开 ↗</a>
+      <span id="host" class="host"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- MV3 CSP：只允许 'self' 脚本，无内联脚本、无内联事件处理器 -->
+  <script src="../content/00-namespace.js"></script>
+  <script src="../content/10-model.js"></script>
+  <script src="../content/20-normalize.js"></script>
+  <script src="../content/40-parsers.js"></script>
+  <script src="../content/50-site-rules.js"></script>
+  <script src="../content/60-formats.js"></script>
+  <script src="../content/65-csl.js"></script>
+  <script src="../content/70-extractor.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
