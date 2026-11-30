@@ -51,6 +51,7 @@
 | `tests/csl/*.csl` | 11 个官方 CSL 样式夹具（10 独立 + 1 依赖），用于引擎离线回归 |
 | `tests/live/nature-s41557-026-02249-9.json` | 2026-11-27 真实 Nature Chemistry 页面快照（线上缺陷回归夹具） |
 | `STORE_REVIEW.md` | 商店审核自检、权限理由、隐私政策草案、烟测清单 |
+| `LICENSE` | MIT 许可证（Copyright (c) 2026 hkmambo），第三方 CSL 夹具的 CC BY-SA 例外见第 10 节 |
 
 核心 JS 采用「IIFE + `globalThis.DoiCopier` 命名空间」写法：既能在内容脚本的 ISOLATED world 中按 `manifest.json` 顺序注入，也能被 Node `require` 直接测试；无打包步骤、无第三方依赖、无远程代码。CSL 引擎同样按此形态编写，且**零 DOM 依赖**，内容脚本、弹窗页、设置页、Node 四条路径共用同一份实现。
 
@@ -307,7 +308,7 @@ node tests/browser-smoke.js    # 真实 Chrome headless DOM 烟测 12 项（无 
 ## 10. 仓库与第三方许可
 
 - **源码仓库**：<https://github.com/hkmambo/doi-citation-copier>，包含 v1.1.0 完整源码、测试、文档、图标及根目录的 `doi-citation-copier.zip` 分发包。克隆后可直接执行第 7 节的四套验证用例。
-- **项目许可**：仓库暂未指定 `LICENSE`。若希望他人复用，请由仓库所有者补充许可证（常用 MIT / Apache-2.0）；在此之前默认「保留所有权利」。
+- **项目许可**：**MIT**（见仓库根目录 `LICENSE`，Copyright (c) 2026 hkmambo）。MIT 授予源码与文档的复用、修改与再分发权利；`tests/csl/*.csl` 等第三方夹具按下列 CC BY-SA 条款单独处理，不在 MIT 授权范围内。
 - **第三方 CSL 样式夹具**：`tests/csl/*.csl` 共 11 个文件来自官方仓库 <https://github.com/citation-style-language/styles>，按 **CC BY-SA** 许可提供，**仅用于本地回归测试**，不参与扩展运行时、不随 Chrome Web Store 分发包发布；版权归各自作者与 CSL 项目所有。
 - **图标**：`assets/icon{16,32,48,128}.png` 由 `scripts/make_icons.py`（纯标准库）生成并随仓库提供。
 - **分发包**：根目录 `doi-citation-copier.zip` 解压后即为可「加载已解压的扩展程序」的完整目录。
