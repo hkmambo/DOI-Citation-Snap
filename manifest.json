@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "DOI引文速取 · Citation Snap",
   "short_name": "CitationSnap",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "一键提取期刊论文 DOI 与引文元数据，复制规范化引文；内置 13 种格式含 Nature/Science/Cell/ACS/Angewandte，支持导入 CSL 样式、站点规则与 GitHub 新版本检测。",
   "minimum_chrome_version": "116",
   "icons": {

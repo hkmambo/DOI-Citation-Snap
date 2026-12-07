@@ -7,6 +7,10 @@
 // 本地共享模块（MV3 service worker 允许 importScripts 加载打包内的脚本，禁止远程）
 importScripts('../shared/storage.js', '../shared/update-check.js', '../shared/i18n.js', '../shared/theme.js');
 
+// 共享模块通过 importScripts 挂到 globalThis.DoiCopier；后台逻辑统一用 DC 别名。
+// 必须位于 importScripts 之后：脚本执行前该命名空间还不存在（v1.3.1 曾因缺这行报 DC is not defined）。
+var DC = globalThis.DoiCopier;
+
 // 直接复用 manifest 中声明式 content_scripts 的 js 顺序，避免两处清单漂移
 var CONTENT_FILES = (chrome.runtime.getManifest().content_scripts || [])[0].js.slice();
 

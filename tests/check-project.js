@@ -86,7 +86,7 @@ ok(/id="cslFileInput"[^>]*accept="[^"]*\.csl/.test(optionsHtml), '设置页提�
 ok(/id="cslFileInput"[^>]*\bmultiple\b/.test(optionsHtml), '设置页支持一次导入多个 CSL 文件');
 var storageSrc = fs.readFileSync(path.join(ROOT, 'src/shared/storage.js'), 'utf8');
 ok(/chrome\.storage\.local/.test(storageSrc), 'CSL 样式存于 storage.local（规避 sync 8KB/项配额）');
-ok(manifest.version === '1.3.1', '版本号已更新为 1.3.1');
+ok(manifest.version === '1.3.2', '版本号已更新为 1.3.2');
 var nsSrc = fs.readFileSync(path.join(ROOT, 'src/content/00-namespace.js'), 'utf8');
 ok(nsSrc.indexOf("DC.version = '" + manifest.version + "'") !== -1,
   '内容脚本命名空间版本与 manifest 一致');
@@ -134,6 +134,22 @@ var swSrc = fs.readFileSync(path.join(ROOT, 'src/background/service-worker.js'),
 ok(/importScripts\([^)]*update-check\.js/.test(swSrc), '后台加载版本检测模块');
 ok(/DC_CHECK_UPDATE/.test(swSrc) && /DC_IGNORE_VERSION/.test(swSrc), '后台注册检测与忽略消息');
 ok(!/eval\s*\(|new\s+Function\s*\(/.test(swSrc), '后台无 eval / new Function');
+
+/* v1.3.1 线上缺陷：后台顶层没有 DC 别名，DC_CHECK_UPDATE 直接抛 DC is not defined。
+ * 锁死「别名在 importScripts 之后取得」且「所有 DC.* 使用都排在别名之后」，
+ * 防止共享模块改名或调整加载顺序时再次静默失效。 */
+var aliasMatch = /var\s+DC\s*=\s*globalThis\.DoiCopier\s*;/.exec(swSrc);
+ok(!!aliasMatch && aliasMatch.index > swSrc.indexOf('importScripts('),
+  '后台在 importScripts 之后取得 DC 别名');
+var dcUseLines = swSrc.split('\n').map(function (line, i) {
+  return /(^|[^A-Za-z0-9_.])DC\./.test(line) ? i + 1 : 0;
+}).filter(Boolean);
+var aliasLine = aliasMatch ? swSrc.slice(0, aliasMatch.index).split('\n').length : 0;
+ok(dcUseLines.length > 0 && dcUseLines.every(function (n) { return n > aliasLine; }),
+  '所有 DC.* 引用都在别名定义之后（' + dcUseLines.length + ' 处）');
+ok(fs.readFileSync(path.join(ROOT, 'src/shared/storage.js'), 'utf8').indexOf('DC.Storage = api') !== -1,
+  'storage.js 挂载到共享命名空间');
+ok(updSrc.indexOf('DC.UpdateCheck = api') !== -1, 'update-check.js 挂载到共享命名空间');
 
 console.log('\n── UI 设计系统与响应式（视觉重构）');
 ok(exists('src/shared/ui.css'), '共享设计系统 ui.css 存在');
