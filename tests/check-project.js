@@ -86,7 +86,39 @@ ok(/id="cslFileInput"[^>]*accept="[^"]*\.csl/.test(optionsHtml), '设置页提�
 ok(/id="cslFileInput"[^>]*\bmultiple\b/.test(optionsHtml), '设置页支持一次导入多个 CSL 文件');
 var storageSrc = fs.readFileSync(path.join(ROOT, 'src/shared/storage.js'), 'utf8');
 ok(/chrome\.storage\.local/.test(storageSrc), 'CSL 样式存于 storage.local（规避 sync 8KB/项配额）');
-ok(manifest.version === '1.1.1', '版本号已更新为 1.1.1');
+ok(manifest.version === '1.2.0', '版本号已更新为 1.2.0');
+
+console.log('\n── 版本更新检测链路（v1.2.0）');
+ok(hosts.indexOf('https://api.github.com/*') !== -1, 'GitHub API 走 host_permissions（检测功能所需）');
+ok((manifest.content_scripts || [])[0].matches.indexOf('https://api.github.com/*') === -1,
+  'GitHub API 不进入 content_scripts.matches（不往 API 页注入脚本）');
+ok(perms.indexOf('downloads') === -1, '未申请 downloads 权限（下载走浏览器原生链接）');
+ok(csFiles.indexOf('src/shared/update-check.js') !== -1, 'content_scripts 加载版本检测模块');
+ok(csFiles.indexOf('src/shared/update-check.js') < csFiles.indexOf('src/shared/storage.js'),
+  '版本检测模块在 storage.js 之前加载');
+var updSrc = fs.readFileSync(path.join(ROOT, 'src/shared/update-check.js'), 'utf8');
+ok(!/\beval\s*\(|\bnew\s+Function\b|\bfetch\s*\(|importScripts/.test(updSrc),
+  '检测模块无 eval / fetch / importScripts（只做纯数据逻辑）');
+ok(!/innerHTML|outerHTML|insertAdjacentHTML/.test(updSrc), '检测模块不拼 HTML');
+ok(/DOWNLOAD_PREFIX/.test(updSrc) && /safeDownloadUrl/.test(updSrc), '下载链接经过白名单校验');
+['src/popup/popup.html', 'src/options/options.html'].forEach(function (rel) {
+  var html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  ok(html.indexOf('update-check.js') !== -1, rel + ' 引入版本检测模块');
+});
+var popupHtml = fs.readFileSync(path.join(ROOT, 'src/popup/popup.html'), 'utf8');
+['btnCheckUpdate', 'updatePanel', 'btnUpdateYes', 'btnUpdateNo', 'linkDownload', 'linkRelease']
+  .forEach(function (id) {
+    ok(popupHtml.indexOf('id="' + id + '"') !== -1, '弹窗含 #' + id);
+  });
+var optHtml = fs.readFileSync(path.join(ROOT, 'src/options/options.html'), 'utf8');
+ok(/name="updateMode"[^>]*value="auto"/.test(optHtml) &&
+   /name="updateMode"[^>]*value="manual"/.test(optHtml) &&
+   /name="updateMode"[^>]*value="off"/.test(optHtml), '设置页提供自动 / 手动 / 关闭三种模式');
+ok(optHtml.indexOf('id="btnManualCheck"') !== -1, '设置页提供手动检测按钮');
+var swSrc = fs.readFileSync(path.join(ROOT, 'src/background/service-worker.js'), 'utf8');
+ok(/importScripts\([^)]*update-check\.js/.test(swSrc), '后台加载版本检测模块');
+ok(/DC_CHECK_UPDATE/.test(swSrc) && /DC_IGNORE_VERSION/.test(swSrc), '后台注册检测与忽略消息');
+ok(!/eval\s*\(|new\s+Function\s*\(/.test(swSrc), '后台无 eval / new Function');
 
 console.log('\n── 扩展页 HTML：外部脚本 / 无内联脚本');
 ['src/popup/popup.html', 'src/options/options.html', 'src/offscreen/clipboard.html'].forEach(function (rel) {

@@ -14,6 +14,7 @@ var fs = require('fs');
 ].forEach(function (name) {
   require(path.join(__dirname, '..', 'src', 'content', name + '.js'));
 });
+require(path.join(__dirname, '..', 'src', 'shared', 'update-check.js'));
 require(path.join(__dirname, '..', 'src', 'shared', 'storage.js'));
 
 var DC = globalThis.DoiCopier;
@@ -575,8 +576,55 @@ function finish() {
   await S2.saveCslStyle(natureXml, 'nature.csl');
   eq((await S2.loadCslStyles()).length, 1,
     'chrome.storage.local Promise 分支：CSL 样式写入并可读');
+
+  /* --- 更新检测：local 缓存与忽略版本 --- */
+  eq(await S2.readUpdateCache(), null, '初始无更新缓存');
+  await S2.writeUpdateCache({ checkedAt: 1000, release: { tag: 'v9.9.9' }, error: '' });
+  eq((await S2.readUpdateCache()).release.tag, 'v9.9.9', '更新缓存写入并可读');
+  eq((await S2.readIgnoredVersions()).length, 0, '初始无忽略版本');
+  await S2.addIgnoredVersion('9.9.9');
+  eq((await S2.readIgnoredVersions())[0], '9.9.9', '忽略版本写入');
+  await S2.addIgnoredVersion('9.9.9');
+  eq((await S2.readIgnoredVersions()).length, 1, '重复忽略不产生重复项');
+  await S2.clearIgnoredVersions();
+  eq((await S2.readIgnoredVersions()).length, 0, '清除忽略版本');
+  await S2.savePrefs({ updateCheck: 'bogus' });
+  eq((await S2.loadConfig()).prefs.updateCheck, 'auto', '非法检测方式回落为 auto');
+  await S2.savePrefs({ updateCheck: 'off' });
+  eq((await S2.loadConfig()).prefs.updateCheck, 'off', 'off 模式可保存');
+
   delete globalThis.chrome;
   freshStorage();
+
+  /* ---------- 更新检测：版本比较 / Release 解析 / 链接安全 / 缓存策略 ---------- */
+  section('GitHub 新版本检测（v1.2.0）');
+  var U = DC.UpdateCheck;
+  eq(U.compareVersions('v1.2.0', '1.1.1'), 1, '带 v 前缀的版本比较正确');
+  eq(U.compareVersions('1.1.1', '1.2.0'), -1, '旧版本比较返回 -1');
+  eq(U.compareVersions('1.2.0', 'v1.2.0'), 0, '同一版本比较返回 0');
+  eq(U.compareVersions('1.2.0-beta.1', '1.2.0'), 0, 'pre-release 后缀不影响大小判断');
+  eq(U.safeDownloadUrl('https://evil.example/x.zip'), '', '拒绝非本仓库下载链接');
+  eq(U.safeDownloadUrl(U.DOWNLOAD_PREFIX + 'v1.2.0/x.zip?a=1'), '', '拒绝带查询串的下载链接');
+  ok(U.safeDownloadUrl(U.DOWNLOAD_PREFIX + 'v1.2.0/x.zip').indexOf(U.DOWNLOAD_PREFIX) === 0,
+    '接受本仓库 Release 附件链接');
+  var parsed = U.parseRelease({
+    tag_name: 'v2.0.0', name: 'v2', body: 'change log', published_at: '2026-12-07T00:00:00Z',
+    assets: [
+      { name: 'evil.zip', browser_download_url: 'https://evil.example/x.zip' },
+      { name: 'doi-citation-copier-v2.0.0.zip', browser_download_url: U.DOWNLOAD_PREFIX + 'v2.0.0/x.zip', size: 123 }
+    ]
+  });
+  ok(parsed && parsed.version === '2.0.0' && parsed.zip && parsed.zip.size === 123,
+    '解析 Release：跳过恶意附件，选取合法 zip');
+  ok(!U.parseRelease({ tag_name: 'not-a-version' }), '拒绝非语义化版本 tag');
+  ok(U.shouldCheck('auto', null, 10000), 'auto 模式无缓存时应检测');
+  ok(!U.shouldCheck('auto', { checkedAt: 10000 }, 10000 + U.CACHE_TTL_MS - 1), 'auto 模式缓存未过期不请求');
+  ok(U.shouldCheck('auto', { checkedAt: 10000 }, 10000 + U.CACHE_TTL_MS), 'auto 模式缓存过期后请求');
+  ok(!U.shouldCheck('manual', null, 10000), 'manual 模式自动路径不请求');
+  ok(!U.shouldCheck('off', null, 10000), 'off 模式不请求');
+  ok(U.isNewer(parsed, '1.2.0'), 'isNewer 识别更高版本');
+  ok(!U.isNewer({ version: '1.1.1' }, '1.2.0'), 'isNewer 对旧版本返回 false');
+  eq(DC.Storage.DEFAULT_PREFS.updateCheck, 'auto', '默认检测方式为自动');
 
   finish();
 })().catch(function (e) {

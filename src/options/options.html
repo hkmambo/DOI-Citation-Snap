@@ -53,6 +53,28 @@
 
     <section class="panel">
       <div class="panel-head">
+        <h2>版本更新检测</h2>
+        <div class="actions">
+          <button id="btnManualCheck" class="btn primary-sm">立即检查</button>
+          <button id="btnClearIgnored" class="btn">清除忽略</button>
+        </div>
+      </div>
+      <div class="form-grid">
+        <label>检测方式</label>
+        <div class="control">
+          <label class="check"><input type="radio" name="updateMode" value="auto"> 自动检测（每次使用前）</label>
+          <label class="check"><input type="radio" name="updateMode" value="manual"> 仅手动检测</label>
+          <label class="check"><input type="radio" name="updateMode" value="off"> 关闭</label>
+          <small>自动模式每 6 小时最多请求一次 GitHub API；快捷键 / 右键复制时也会顺带刷新缓存，但不弹提示。</small>
+        </div>
+      </div>
+      <p class="quota" id="updateStatus">当前版本：读取中…</p>
+      <p class="hint">检测到新版本只提供下载按钮，<b>不会自动下载、安装或覆盖文件</b>。下载后需按 README 的说明覆盖扩展目录，并在 <code>chrome://extensions</code> 点「刷新」。</p>
+      <p class="hint" id="ignoredInfo" hidden></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
         <h2>引文样式（导入 CSL）</h2>
         <div class="actions">
           <button id="btnImportCsl" class="btn primary-sm">＋ 导入 .csl</button>
@@ -137,6 +159,7 @@
   <script src="../content/60-formats.js"></script>
   <script src="../content/65-csl.js"></script>
   <script src="../content/70-extractor.js"></script>
+  <script src="../shared/update-check.js"></script>
   <script src="../shared/storage.js"></script>
   <script src="options.js"></script>
 </body>

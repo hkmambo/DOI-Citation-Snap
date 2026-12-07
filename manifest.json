@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "DOI 引文速取 · Citation Snap",
   "short_name": "CitationSnap",
-  "version": "1.1.1",
-  "description": "一键提取期刊论文 DOI 与引文元数据，复制规范化引文；内置 13 种格式含 Nature/Science/Cell/ACS/Angewandte，支持导入 CSL 样式与站点规则。",
+  "version": "1.2.0",
+  "description": "一键提取期刊论文 DOI 与引文元数据，复制规范化引文；内置 13 种格式含 Nature/Science/Cell/ACS/Angewandte，支持导入 CSL 样式、站点规则与 GitHub 新版本检测。",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "assets/icon16.png",
@@ -51,7 +51,8 @@
     "*://*.sciencedirect.com/*",
     "*://*.elsevier.com/*",
     "*://*.rsc.org/*",
-    "*://*.pnas.org/*"
+    "*://*.pnas.org/*",
+    "https://api.github.com/*"
   ],
   "optional_host_permissions": [
     "https://api.crossref.org/*"
@@ -82,6 +83,7 @@
         "src/content/60-formats.js",
         "src/content/65-csl.js",
         "src/content/70-extractor.js",
+        "src/shared/update-check.js",
         "src/shared/storage.js",
         "src/content/90-bridge.js"
       ],

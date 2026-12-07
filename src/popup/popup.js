@@ -121,6 +121,47 @@ function updatePreview() {
   hint.hidden = bits.length === 0;
 }
 
+/* ---------- 新版本提示（v1.2.0） ----------
+ * 两步流程：先询问「是否下载」，用户确认后才出现真正的下载按钮。
+ * 下载由原生 <a> 触发浏览器行为；扩展不读取下载内容、不执行任何文件。
+ */
+function hideUpdate() { $('updatePanel').hidden = true; }
+
+function renderUpdate(r, manual) {
+  if (!r) return;
+  if (r.ok && r.hasUpdate && r.latest) {
+    var rel = r.latest;
+    $('updateVersion').textContent = rel.tag;
+    $('updateCurrent').textContent = '当前 v' + r.current;
+    $('updateAsk').textContent = '发现新版本，是否下载更新？';
+    $('updateNotes').textContent = rel.body || '（该版本未提供更新说明）';
+    $('linkRelease').href = rel.pageUrl;
+    if (rel.zip) {
+      $('linkDownload').href = rel.zip.url;
+      $('linkDownload').download = rel.zip.name;
+      $('linkDownload').textContent = '下载 ' + rel.zip.name;
+      $('linkDownload').hidden = false;
+    } else {
+      $('linkDownload').removeAttribute('download');
+      $('linkDownload').hidden = true;
+    }
+    $('updateStep1').hidden = false;
+    $('updateStep2').hidden = true;
+    $('updatePanel').hidden = false;
+    return;
+  }
+  hideUpdate();
+  if (manual) toast(r.ok ? '已是最新版本' : (r.error || '检查失败'), r.ok ? 'ok' : 'err');
+}
+
+async function runUpdateCheck(force, manual) {
+  try {
+    renderUpdate(await chrome.runtime.sendMessage({ type: 'DC_CHECK_UPDATE', force: !!force }), manual);
+  } catch (e) {
+    if (manual) toast('检查更新失败：' + ((e && e.message) || e), 'err');
+  }
+}
+
 function setText(id, value) {
   var el = $(id);
   el.textContent = value || '—';
@@ -181,6 +222,9 @@ async function init() {
     state.payload = resp.payload;
     render();
 
+    // 自动检测：每次打开弹窗触发，后台按 6 小时缓存节流，失败静默
+    if (state.prefs.updateCheck === 'auto') runUpdateCheck(false, false);
+
     // 可选：Crossref 只补缺失字段；发送的是 DOI，不包含页面正文或浏览记录
     if (state.prefs.crossref && state.record.doi) {
       try {
@@ -211,6 +255,26 @@ $('btnCopyCitation').addEventListener('click', async function () {
 });
 
 $('btnOptions').addEventListener('click', function () { chrome.runtime.openOptionsPage(); });
+
+$('btnCheckUpdate').addEventListener('click', function () { runUpdateCheck(true, true); });
+
+$('btnUpdateYes').addEventListener('click', function () {
+  $('updateStep1').hidden = true;
+  $('updateStep2').hidden = false;
+});
+
+$('btnUpdateNo').addEventListener('click', async function () {
+  var v = $('updateVersion').textContent;
+  try { await chrome.runtime.sendMessage({ type: 'DC_IGNORE_VERSION', version: v }); }
+  catch (e) { /* 忽略失败不影响本次关闭提示 */ }
+  hideUpdate();
+  toast('已忽略版本 ' + v);
+});
+
+$('btnUpdateCancel').addEventListener('click', function () {
+  $('updateStep2').hidden = true;
+  $('updateStep1').hidden = false;
+});
 
 $('linkDoi').addEventListener('click', function (e) {
   e.preventDefault();

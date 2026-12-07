@@ -4,6 +4,9 @@
  */
 'use strict';
 
+// 本地共享模块（MV3 service worker 允许 importScripts 加载打包内的脚本，禁止远程）
+importScripts('../shared/storage.js', '../shared/update-check.js');
+
 // 直接复用 manifest 中声明式 content_scripts 的 js 顺序，避免两处清单漂移
 var CONTENT_FILES = (chrome.runtime.getManifest().content_scripts || [])[0].js.slice();
 
@@ -60,6 +63,9 @@ function setBadge(tabId, text) {
 }
 
 async function copyFromTab(tabId, kind) {
+  // 「每次使用前」的非打扰路径：快捷键 / 右键复制时顺带刷新缓存，
+  // 只在后台写 storage.local，不弹提示；下次打开弹窗即可看到结果。
+  backgroundCheck();
   var payload = await getPayload(tabId);
   var text = kind === 'doi' ? payload.copies.doi : payload.copies.citation;
   if (!text) { setBadge(tabId, '!'); return; }
@@ -103,6 +109,56 @@ async function enrichFromCrossref(doi) {
   return fields;
 }
 
+/* ---------- 新版本检测（v1.2.0） ----------
+ * 只读取固定的公开 GitHub API；不发送页面内容 / DOI / 身份信息。
+ * 下载链接由 UI 用原生 <a> 触发浏览器下载，扩展不申请 downloads 权限，
+ * 也不下载或执行任何脚本。
+ */
+async function checkUpdate(force) {
+  var U = DC.UpdateCheck;
+  var current = chrome.runtime.getManifest().version;
+  var ignored = await DC.Storage.readIgnoredVersions();
+  var cached = await DC.Storage.readUpdateCache();
+
+  var items = await chrome.storage.sync.get('prefs');
+  var mode = (items && items.prefs && U.validMode(items.prefs.updateCheck))
+    ? items.prefs.updateCheck : U.DEFAULT_MODE;
+
+  function result(release, fromCache) {
+    return {
+      ok: true, cached: !!fromCache, mode: mode, current: current,
+      latest: release || null,
+      hasUpdate: !!(release && U.isNewer(release, current) && ignored.indexOf(release.version) === -1)
+    };
+  }
+
+  if (!force && !U.shouldCheck(mode, cached)) return result(cached && cached.release, true);
+
+  try {
+    var res = await fetch(U.API_URL, {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'CitationSnap/' + current },
+      cache: 'no-store'
+    });
+    if (!res.ok) throw new Error('GitHub HTTP ' + res.status);
+    var release = U.parseRelease(await res.json());
+    if (!release) throw new Error('Release 数据格式不正确');
+    await DC.Storage.writeUpdateCache({ checkedAt: Date.now(), release: release, error: '' });
+    return result(release, false);
+  } catch (e) {
+    var r = result(cached && cached.release, true);
+    r.ok = false;
+    r.error = '检查更新失败：' + ((e && e.message) || e);
+    return r;
+  }
+}
+
+function backgroundCheck() {
+  // 失败静默；模式为 off / manual 时不发任何请求
+  chrome.storage.sync.get('prefs').then(function (items) {
+    if (items && items.prefs && items.prefs.updateCheck === 'auto') return checkUpdate(false);
+  }).catch(function () {});
+}
+
 /* ---------- 事件注册 ---------- */
 chrome.runtime.onInstalled.addListener(function () {
   chrome.contextMenus.removeAll(function () {
@@ -137,5 +193,24 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
       .then(function (fields) { sendResponse({ ok: true, fields: fields }); })
       .catch(function (e) { sendResponse({ ok: false, error: String((e && e.message) || e) }); });
     return true; // 异步 sendResponse
+  }
+  if (msg.type === 'DC_CHECK_UPDATE') {
+    checkUpdate(!!msg.force)
+      .then(sendResponse)
+      .catch(function (e) { sendResponse({ ok: false, error: String((e && e.message) || e) }); });
+    return true;
+  }
+  if (msg.type === 'DC_IGNORE_VERSION') {
+    DC.Storage.addIgnoredVersion(msg.version)
+      .then(function (list) { sendResponse({ ok: true, ignored: list }); })
+      .catch(function (e) { sendResponse({ ok: false, error: String((e && e.message) || e) }); });
+    return true;
+  }
+  if (msg.type === 'DC_CLEAR_IGNORED') {
+    DC.Storage.clearIgnoredVersions()
+      .then(function () { return checkUpdate(false); })
+      .then(sendResponse)
+      .catch(function (e) { sendResponse({ ok: false, error: String((e && e.message) || e) }); });
+    return true;
   }
 });

@@ -48,7 +48,7 @@ var files = [
   'src/content/20-normalize.js', 'src/content/30-readers.js',
   'src/content/40-parsers.js', 'src/content/50-site-rules.js',
   'src/content/60-formats.js', 'src/content/65-csl.js',
-  'src/content/70-extractor.js', 'src/shared/storage.js'
+  'src/content/70-extractor.js', 'src/shared/update-check.js', 'src/shared/storage.js'
 ];
 var core = files.map(function (rel) {
   return fs.readFileSync(path.join(ROOT, rel), 'utf8');

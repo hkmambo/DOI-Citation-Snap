@@ -16,6 +16,7 @@ var path = require('path');
 ].forEach(function (name) {
   require(path.join(__dirname, '..', 'src', 'content', name + '.js'));
 });
+require(path.join(__dirname, '..', 'src', 'shared', 'update-check.js'));
 require(path.join(__dirname, '..', 'src', 'shared', 'storage.js'));
 
 var DC = globalThis.DoiCopier;

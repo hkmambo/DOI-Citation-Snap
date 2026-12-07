@@ -53,8 +53,33 @@
       </section>
     </main>
 
+    <section id="updatePanel" class="update-panel" hidden>
+      <div class="update-head">
+        <span class="update-tag">新版本</span>
+        <strong id="updateVersion"></strong>
+        <span id="updateCurrent" class="update-current"></span>
+      </div>
+      <p id="updateAsk" class="update-ask"></p>
+      <div id="updateStep1" class="update-actions">
+        <button id="btnUpdateYes" class="mini primary-mini">是，查看下载</button>
+        <button id="btnUpdateNo" class="mini">忽略此版本</button>
+      </div>
+      <div id="updateStep2" hidden>
+        <pre id="updateNotes" class="update-notes"></pre>
+        <a id="linkDownload" class="primary link-primary" download>下载 zip 文件</a>
+        <div class="update-sub">
+          <a id="linkRelease" target="_blank" rel="noopener noreferrer">打开 Release 页 ↗</a>
+          <button id="btnUpdateCancel" class="link-btn">取消</button>
+        </div>
+        <p class="update-tip">下载后覆盖扩展目录，再到 chrome://extensions 点「刷新」。</p>
+      </div>
+    </section>
+
     <footer class="ftr">
-      <a href="#" id="linkDoi">在 doi.org 打开 ↗</a>
+      <span class="ftr-left">
+        <a href="#" id="linkDoi">在 doi.org 打开 ↗</a>
+        <button id="btnCheckUpdate" class="link-btn" title="检查 GitHub 上的新版本">检查更新</button>
+      </span>
       <span id="host" class="host"></span>
     </footer>
   </div>
@@ -70,6 +95,7 @@
   <script src="../content/60-formats.js"></script>
   <script src="../content/65-csl.js"></script>
   <script src="../content/70-extractor.js"></script>
+  <script src="../shared/update-check.js"></script>
   <script src="../shared/storage.js"></script>
   <script src="popup.js"></script>
 </body>

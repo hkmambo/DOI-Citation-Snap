@@ -8,6 +8,9 @@
  * 因此统一放在 chrome.storage.local 的 csl.styles 一项（不跨设备同步，
  * 随「导出配置」一起备份）。CSL 只是数据文本，绝不作为脚本执行。
  *
+ * v1.2.0 起，版本检测缓存与「忽略此版本」也放在 storage.local：
+ *   更新检测结果随时效变化，且无需跨设备同步；每台设备独立检查即可。
+ *
  * v1.0.2 规则合并语义（修复「保存一条规则导致其余内置规则全部消失」）：
  *   1. 内置规则（DC.SiteRules.DEFAULT_RULES）永远是基础，loadConfig() 每次都补齐；
  *   2. 用户在选项页显式编辑/停用/新增的规则带 userEdited:true，按 id 覆盖同 id 内置规则；
@@ -23,6 +26,8 @@
   var PREFIX = 'rule.';
   var TOMB = 'deleted.';
   var STYLE_KEY = 'csl.styles';
+  var UPDATE_CACHE_KEY = 'update.cache';
+  var UPDATE_IGNORED_KEY = 'update.ignored';
   var CROSSREF_ORIGIN = 'https://api.crossref.org/*';
 
   var STYLE_LIMITS = {
@@ -37,6 +42,7 @@
     etAl: '等',
     autoBadge: true,
     crossref: false,
+    updateCheck: 'auto',
     layerOrder: (DC.LAYER_ORDER || []).slice()
   };
 
@@ -111,6 +117,9 @@
       var prefs = Object.assign({}, DEFAULT_PREFS, items.prefs || {});
       var lo = validLayerOrder(prefs.layerOrder);
       prefs.layerOrder = lo || (DC.LAYER_ORDER || []).slice();
+      if (!DC.UpdateCheck || !DC.UpdateCheck.validMode(prefs.updateCheck)) {
+        prefs.updateCheck = DEFAULT_PREFS.updateCheck;
+      }
 
       var stored = {};
       var deleted = {};
@@ -156,6 +165,9 @@
     var next = Object.assign({}, DEFAULT_PREFS, prefs || {});
     var lo = validLayerOrder(next.layerOrder);
     next.layerOrder = lo || (DC.LAYER_ORDER || []).slice();
+    if (!DC.UpdateCheck || !DC.UpdateCheck.validMode(next.updateCheck)) {
+      next.updateCheck = DEFAULT_PREFS.updateCheck;
+    }
     return rawSet({ prefs: next });
   }
 
@@ -335,6 +347,63 @@
 
   function clearCslStyles() { return writeStyles([]); }
 
+  /* ---------------- 版本更新检测缓存（chrome.storage.local） ---------------- */
+
+  function readUpdateCache() {
+    if (!localArea) {
+      var m = localMemory[UPDATE_CACHE_KEY];
+      return Promise.resolve(m && typeof m.checkedAt === 'number' ? m : null);
+    }
+    return localArea.get(UPDATE_CACHE_KEY).then(function (items) {
+      var v = items && items[UPDATE_CACHE_KEY];
+      return (v && typeof v === 'object' && typeof v.checkedAt === 'number') ? v : null;
+    });
+  }
+
+  function writeUpdateCache(cache) {
+    if (!localArea) {
+      localMemory[UPDATE_CACHE_KEY] = cache;
+      return Promise.resolve();
+    }
+    var payload = {};
+    payload[UPDATE_CACHE_KEY] = cache;
+    return localArea.set(payload);
+  }
+
+  function readIgnoredVersions() {
+    if (!localArea) {
+      var m = localMemory[UPDATE_IGNORED_KEY];
+      return Promise.resolve(Array.isArray(m) ? m.filter(function (x) { return typeof x === 'string'; }) : []);
+    }
+    return localArea.get(UPDATE_IGNORED_KEY).then(function (items) {
+      var v = items && items[UPDATE_IGNORED_KEY];
+      return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string'; }) : [];
+    });
+  }
+
+  function writeIgnoredVersions(list) {
+    var next = (Array.isArray(list) ? list : []).filter(function (x) { return typeof x === 'string'; });
+    if (!localArea) {
+      localMemory[UPDATE_IGNORED_KEY] = next;
+      return Promise.resolve(next);
+    }
+    var payload = {};
+    payload[UPDATE_IGNORED_KEY] = next;
+    return localArea.set(payload).then(function () { return next; });
+  }
+
+  function addIgnoredVersion(version) {
+    var v = String(version == null ? '' : version).trim();
+    if (!v) return Promise.resolve([]);
+    return readIgnoredVersions().then(function (list) {
+      var next = list.filter(function (x) { return x !== v; });
+      next.push(v);
+      return writeIgnoredVersions(next);
+    });
+  }
+
+  function clearIgnoredVersions() { return writeIgnoredVersions([]); }
+
   function getLocalBytesInUse() {
     if (localArea && localArea.getBytesInUse) return localArea.getBytesInUse(null);
     return Promise.resolve(JSON.stringify(localMemory).length);
@@ -361,6 +430,8 @@
     TOMB: TOMB,
     STYLE_KEY: STYLE_KEY,
     STYLE_LIMITS: STYLE_LIMITS,
+    UPDATE_CACHE_KEY: UPDATE_CACHE_KEY,
+    UPDATE_IGNORED_KEY: UPDATE_IGNORED_KEY,
     CROSSREF_ORIGIN: CROSSREF_ORIGIN,
     DEFAULT_PREFS: DEFAULT_PREFS,
     loadConfig: loadConfig,
@@ -374,6 +445,12 @@
     saveCslStyle: saveCslStyle,
     deleteCslStyle: deleteCslStyle,
     clearCslStyles: clearCslStyles,
+    readUpdateCache: readUpdateCache,
+    writeUpdateCache: writeUpdateCache,
+    readIgnoredVersions: readIgnoredVersions,
+    writeIgnoredVersions: writeIgnoredVersions,
+    addIgnoredVersion: addIgnoredVersion,
+    clearIgnoredVersions: clearIgnoredVersions,
     getBytesInUse: getBytesInUse,
     getLocalBytesInUse: getLocalBytesInUse,
     hasCrossrefPermission: hasCrossrefPermission,

@@ -146,6 +146,28 @@ function syncForm() {
   $('etAl').value = p.etAl || '等';
   $('autoBadge').checked = p.autoBadge !== false;
   $('crossref').checked = !!p.crossref;
+  var mode = DC.UpdateCheck.validMode(p.updateCheck) ? p.updateCheck : DC.UpdateCheck.DEFAULT_MODE;
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="updateMode"]'), function (el) {
+    el.checked = el.value === mode;
+  });
+}
+
+/* 更新检测状态：只读取缓存，不强制联网（手动按钮才 force） */
+async function refreshUpdateStatus() {
+  try {
+    var r = await chrome.runtime.sendMessage({ type: 'DC_CHECK_UPDATE', force: false });
+    var bits = ['当前版本 v' + r.current];
+    if (r.latest) bits.push('缓存的最新版：' + r.latest.tag + (r.cached ? '（来自缓存）' : ''));
+    else bits.push('尚无检测记录');
+    if (r.hasUpdate) bits.push('有新版本可下载');
+    if (!r.ok) bits.push(r.error || '检测失败');
+    $('updateStatus').textContent = bits.join(' · ');
+    var ignored = await DC.Storage.readIgnoredVersions();
+    $('ignoredInfo').hidden = ignored.length === 0;
+    $('ignoredInfo').textContent = ignored.length ? '已忽略版本：' + ignored.join('、') : '';
+  } catch (e) {
+    $('updateStatus').textContent = '更新状态读取失败：' + ((e && e.message) || e);
+  }
 }
 
 function updateQuota() {
@@ -164,6 +186,7 @@ async function reload() {
   renderRules();
   renderStyles();
   updateQuota();
+  refreshUpdateStatus();
 }
 
 async function savePrefsField(patch) {
@@ -198,6 +221,33 @@ $('format').addEventListener('change', function (e) { savePrefsField({ format: e
 $('authorNameOrder').addEventListener('change', function (e) { savePrefsField({ authorNameOrder: e.target.value }); });
 $('etAl').addEventListener('change', function (e) { savePrefsField({ etAl: e.target.value.trim() || '等' }); });
 $('autoBadge').addEventListener('change', function (e) { savePrefsField({ autoBadge: e.target.checked }); });
+
+Array.prototype.forEach.call(document.querySelectorAll('input[name="updateMode"]'), function (el) {
+  el.addEventListener('change', function () {
+    if (el.checked) savePrefsField({ updateCheck: el.value });
+  });
+});
+
+$('btnManualCheck').addEventListener('click', async function () {
+  status('正在检查更新…');
+  try {
+    var r = await chrome.runtime.sendMessage({ type: 'DC_CHECK_UPDATE', force: true });
+    await refreshUpdateStatus();
+    status(r.ok
+      ? (r.hasUpdate ? '发现新版本 ' + r.latest.tag : '已是最新版本')
+      : (r.error || '检查失败'), r.ok ? '' : 'err');
+  } catch (e) {
+    status('检查失败：' + ((e && e.message) || e), 'err');
+  }
+});
+
+$('btnClearIgnored').addEventListener('click', async function () {
+  try {
+    await chrome.runtime.sendMessage({ type: 'DC_CLEAR_IGNORED' });
+    await refreshUpdateStatus();
+    status('已清除忽略版本');
+  } catch (e) { status((e && e.message) || String(e), 'err'); }
+});
 
 $('crossref').addEventListener('change', async function (e) {
   var on = e.target.checked;

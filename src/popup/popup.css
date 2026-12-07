@@ -130,3 +130,46 @@ select {
 }
 .toast.ok { background: var(--ok); }
 .toast.err { background: var(--danger); }
+
+/* ---- 新版本提示（v1.2.0） ---- */
+.ftr-left { display: flex; align-items: center; gap: 10px; }
+.link-btn {
+  padding: 0; border: 0; background: none; color: var(--accent);
+  font: inherit; cursor: pointer; text-decoration: none;
+}
+.link-btn:hover { text-decoration: underline; }
+
+.update-panel {
+  margin-top: 10px; padding: 10px 11px;
+  border: 1px solid #c9d7ef; border-radius: 10px; background: var(--accent-soft);
+}
+.update-head { display: flex; align-items: center; gap: 7px; font-size: 12px; }
+.update-tag {
+  flex: none; padding: 2px 6px; border-radius: 5px;
+  background: var(--accent); color: #fff; font-size: 10px; font-weight: 600;
+}
+.update-current { color: var(--muted); font-size: 10.5px; }
+.update-ask { margin: 7px 0 8px; font-size: 11.5px; color: var(--text); }
+.update-actions { display: flex; gap: 7px; }
+.primary-mini {
+  border-color: var(--accent); background: var(--accent); color: #fff;
+}
+.primary-mini:hover { background: #1666cf; }
+.update-notes {
+  max-height: 92px; overflow: auto; margin: 0 0 8px; padding: 7px 8px;
+  border: 1px solid var(--border); border-radius: 7px;
+  background: #fff; color: var(--muted);
+  font: 10.5px/1.5 ui-monospace, Consolas, monospace;
+  white-space: pre-wrap; word-break: break-word;
+}
+.link-primary {
+  display: block; text-align: center; text-decoration: none;
+}
+.update-sub {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 7px; font-size: 10.5px;
+}
+.update-sub a { color: var(--accent); text-decoration: none; }
+.update-tip {
+  margin: 7px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45;
+}
