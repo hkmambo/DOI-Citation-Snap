@@ -15,6 +15,8 @@ var fs = require('fs');
   require(path.join(__dirname, '..', 'src', 'content', name + '.js'));
 });
 require(path.join(__dirname, '..', 'src', 'shared', 'update-check.js'));
+require(path.join(__dirname, '..', 'src', 'shared', 'i18n.js'));
+require(path.join(__dirname, '..', 'src', 'shared', 'theme.js'));
 require(path.join(__dirname, '..', 'src', 'shared', 'storage.js'));
 
 var DC = globalThis.DoiCopier;
@@ -607,15 +609,29 @@ function finish() {
   eq(U.safeDownloadUrl(U.DOWNLOAD_PREFIX + 'v1.2.0/x.zip?a=1'), '', '拒绝带查询串的下载链接');
   ok(U.safeDownloadUrl(U.DOWNLOAD_PREFIX + 'v1.2.0/x.zip').indexOf(U.DOWNLOAD_PREFIX) === 0,
     '接受本仓库 Release 附件链接');
+  eq(U.REPO, 'hkmambo/DOI-Citation-Snap', '版本检测指向改名后的仓库');
+  ok(U.API_URL.indexOf('/repos/hkmambo/DOI-Citation-Snap/releases/latest') !== -1,
+    'API 地址使用新仓库名');
+  eq(U.assetName('v2.0.0'), 'DOI-Citation-Snap_v2.0.0.zip', '安装包名按新规则生成');
+  eq(U.assetName('2.0.0'), 'DOI-Citation-Snap_v2.0.0.zip', '无 v 前缀的 tag 也生成同一包名');
+  eq(U.safeDownloadUrl('https://github.com/hkmambo/doi-citation-copier/releases/download/v2.0.0/x.zip'), '',
+    '旧仓库的下载链接不再通过白名单');
   var parsed = U.parseRelease({
     tag_name: 'v2.0.0', name: 'v2', body: 'change log', published_at: '2026-12-07T00:00:00Z',
     assets: [
       { name: 'evil.zip', browser_download_url: 'https://evil.example/x.zip' },
-      { name: 'doi-citation-copier-v2.0.0.zip', browser_download_url: U.DOWNLOAD_PREFIX + 'v2.0.0/x.zip', size: 123 }
+      { name: 'doi-citation-copier-v2.0.0.zip', browser_download_url: U.DOWNLOAD_PREFIX + 'v2.0.0/old.zip', size: 99 },
+      { name: 'DOI-Citation-Snap_v2.0.0.zip', browser_download_url: U.DOWNLOAD_PREFIX + 'v2.0.0/x.zip', size: 123 }
     ]
   });
-  ok(parsed && parsed.version === '2.0.0' && parsed.zip && parsed.zip.size === 123,
-    '解析 Release：跳过恶意附件，选取合法 zip');
+  ok(parsed && parsed.version === '2.0.0' && parsed.zip && parsed.zip.size === 123 &&
+    parsed.zip.name === 'DOI-Citation-Snap_v2.0.0.zip',
+    '解析 Release：忽略旧命名包与恶意附件，只选新命名安装包');
+  var legacy = U.parseRelease({
+    tag_name: 'v2.0.0',
+    assets: [{ name: 'doi-citation-copier-v2.0.0.zip', browser_download_url: U.DOWNLOAD_PREFIX + 'v2.0.0/old.zip', size: 99 }]
+  });
+  ok(legacy && legacy.zip === null, '只有旧命名附件时不提供下载按钮');
   ok(!U.parseRelease({ tag_name: 'not-a-version' }), '拒绝非语义化版本 tag');
   ok(U.shouldCheck('auto', null, 10000), 'auto 模式无缓存时应检测');
   ok(!U.shouldCheck('auto', { checkedAt: 10000 }, 10000 + U.CACHE_TTL_MS - 1), 'auto 模式缓存未过期不请求');
@@ -625,6 +641,74 @@ function finish() {
   ok(U.isNewer(parsed, '1.2.0'), 'isNewer 识别更高版本');
   ok(!U.isNewer({ version: '1.1.1' }, '1.2.0'), 'isNewer 对旧版本返回 false');
   eq(DC.Storage.DEFAULT_PREFS.updateCheck, 'auto', '默认检测方式为自动');
+
+  /* ---------- 界面语言（中 / 英 / 跟随系统） ---------- */
+  section('界面语言与浏览器语言检测');
+  var I = DC.I18n;
+  eq(DC.Storage.DEFAULT_PREFS.language, 'auto', '默认界面语言为跟随系统');
+  ok(I.validMode('auto') && I.validMode('zh') && I.validMode('en'), '三种语言模式均合法');
+  ok(!I.validMode('fr') && !I.validMode(''), '非法语言模式被拒绝');
+  eq(I.detectFromNavigator({ language: 'zh-CN', languages: ['zh-CN', 'en'] }), 'zh', 'zh-CN 浏览器 → 中文');
+  eq(I.detectFromNavigator({ language: 'zh-Hant-TW' }), 'zh', 'zh-Hant-TW 浏览器 → 中文');
+  eq(I.detectFromNavigator({ language: 'en-US' }), 'en', 'en-US 浏览器 → 英文');
+  eq(I.detectFromNavigator({ language: 'ja-JP', languages: ['ja-JP', 'zh-CN'] }), 'en', '非中文系统语言一律英文');
+  eq(I.detectFromNavigator({ language: 'fr-FR' }), 'en', '法语系统 → 英文');
+  eq(I.detectFromNavigator({}), 'en', '语言信息缺失时回退英文');
+  eq(I.resolve('zh', { language: 'en-US' }), 'zh', '手动中文覆盖系统语言');
+  eq(I.resolve('en', { language: 'zh-CN' }), 'en', '手动英文覆盖系统语言');
+  eq(I.resolve('auto', { language: 'zh-CN' }), 'zh', '自动模式跟随中文系统');
+  eq(I.resolve('auto', { language: 'de-DE' }), 'en', '自动模式非中文系统回退英文');
+  eq(I.resolve('bogus', { language: 'zh-CN' }), 'zh', '非法偏好按自动模式处理');
+  eq(I.translate('zh', 'settings'), '设置', '中文语言包查表');
+  eq(I.translate('en', 'settings'), 'Settings', '英文语言包查表');
+  eq(I.translate('en', 'notAKey'), 'notAKey', '缺失键回退为键名');
+  eq(I.translate('zh', 'quota', { sync: 10, local: 20 }).indexOf('10 B') !== -1, true, '占位符替换生效');
+  eq(I.translate('en', 'confidence', { label: 'High', value: '1.00' }), 'Confidence High (1.00)', '多占位符替换');
+  I.setLocale('en');
+  eq(I.t('copy'), 'Copy', '当前语言切换后 t() 跟随');
+  eq(I.groupLabel('化学'), 'Chemistry', '格式分组名英文化');
+  eq(I.formatLabel('紧凑单行'), 'Compact one-line', '格式标签英文化');
+  ok(I.warningText('所选 CSL 样式已不存在，已回落到 GB/T 7714；请在设置页重新导入。').indexOf('fell back') !== -1,
+    'CSL 回落警告英文化');
+  I.setLocale('zh');
+  eq(I.t('copy'), '复制', '切回中文后 t() 跟随');
+  eq(I.groupLabel('化学'), '化学', '中文模式分组名保持原样');
+  var fakeDoc = {
+    documentElement: { lang: 'zh-CN' },
+    nodes: {},
+    querySelectorAll: function (sel) {
+      var key = sel.indexOf('placeholder') !== -1 ? 'ph' : (sel.indexOf('title') !== -1 ? 'ti' : 'tx');
+      this.nodes[key] = this.nodes[key] || [{ textContent: '', placeholder: '', title: '', getAttribute: function () { return 'settings'; } }];
+      return this.nodes[key];
+    }
+  };
+  var applied = I.applyStatic(fakeDoc, 'en');
+  ok(applied === 3 && fakeDoc.nodes.tx[0].textContent === 'Settings' &&
+    fakeDoc.nodes.ph[0].placeholder === 'Settings' && fakeDoc.nodes.ti[0].title === 'Settings' &&
+    fakeDoc.documentElement.lang === 'en', '静态文案仅写 textContent / placeholder / title 并设置 lang');
+  var prefSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'shared', 'storage.js'), 'utf8');
+  ok(/prefs\.language/.test(prefSrc), '偏好读取时校验语言值');
+
+  /* ---------- 界面配色（浅色主题） ---------- */
+  section('界面配色方案（五种浅色主题）');
+  var T = DC.Theme;
+  eq(DC.Storage.DEFAULT_PREFS.theme, 'classic', '默认色调为暖纸朱砂');
+  ok(T.validTheme('classic') && T.validTheme('blue') && T.validTheme('green') &&
+    T.validTheme('violet') && T.validTheme('graphite'), '五种色调均合法');
+  ok(!T.validTheme('dark') && !T.validTheme(''), '非法色调（含暗色）被拒绝');
+  eq(T.resolve('dark'), 'classic', '非法偏好回落到默认色调');
+  var themeDoc = { documentElement: { setAttribute: function (k, v) { this[k] = v; } } };
+  eq(T.applyTheme(themeDoc, 'blue'), 'blue', 'applyTheme 返回实际应用的色调');
+  eq(themeDoc.documentElement['data-theme'], 'blue', 'data-theme 写入 documentElement');
+  eq(T.applyTheme(themeDoc, 'bogus'), 'classic', '非法值应用时回落默认');
+  eq(themeDoc.documentElement['data-theme'], 'classic', '回落后同步更新 documentElement');
+  var themeCss = fs.readFileSync(path.join(__dirname, '..', 'src', 'shared', 'ui.css'), 'utf8');
+  ok(themeCss.indexOf('color-scheme: light') !== -1 && themeCss.indexOf('prefers-color-scheme') === -1,
+    '设计系统固定浅色，不跟随系统深色模式');
+  T.THEMES.forEach(function (name) {
+    ok(themeCss.indexOf('[data-theme="' + name + '"]') !== -1, 'ui.css 含 ' + name + ' 配色令牌块');
+  });
+  ok(/prefs\.theme/.test(prefSrc), '偏好读取与保存时校验色调值');
 
   finish();
 })().catch(function (e) {

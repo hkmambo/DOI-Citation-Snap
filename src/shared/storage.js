@@ -43,6 +43,8 @@
     autoBadge: true,
     crossref: false,
     updateCheck: 'auto',
+    language: 'auto',
+    theme: 'classic',
     layerOrder: (DC.LAYER_ORDER || []).slice()
   };
 
@@ -120,6 +122,12 @@
       if (!DC.UpdateCheck || !DC.UpdateCheck.validMode(prefs.updateCheck)) {
         prefs.updateCheck = DEFAULT_PREFS.updateCheck;
       }
+      if (!DC.I18n || !DC.I18n.validMode(prefs.language)) {
+        prefs.language = DEFAULT_PREFS.language;
+      }
+      if (!DC.Theme || !DC.Theme.validTheme(prefs.theme)) {
+        prefs.theme = DEFAULT_PREFS.theme;
+      }
 
       var stored = {};
       var deleted = {};
@@ -167,6 +175,9 @@
     next.layerOrder = lo || (DC.LAYER_ORDER || []).slice();
     if (!DC.UpdateCheck || !DC.UpdateCheck.validMode(next.updateCheck)) {
       next.updateCheck = DEFAULT_PREFS.updateCheck;
+    }
+    if (!DC.Theme || !DC.Theme.validTheme(next.theme)) {
+      next.theme = DEFAULT_PREFS.theme;
     }
     return rawSet({ prefs: next });
   }

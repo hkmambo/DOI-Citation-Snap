@@ -4,11 +4,22 @@
 'use strict';
 
 var DC = globalThis.DoiCopier;
+var I = DC.I18n;
 var CONTENT_FILES = (chrome.runtime.getManifest().content_scripts || [])[0].js.slice();
 
 var state = { tabId: null, payload: null, record: null, prefs: null, cslStyles: [] };
 
 function $(id) { return document.getElementById(id); }
+function applyLanguage() {
+  var locale = I.resolve(state.prefs && state.prefs.language, navigator);
+  I.setLocale(locale);
+  I.applyStatic(document, locale);
+  if (state.record) updatePreview();
+}
+
+function applyTheme() {
+  DC.Theme.applyTheme(document, state.prefs && state.prefs.theme);
+}
 
 function showMsg(text, tone) {
   var el = $('msg');
@@ -72,11 +83,11 @@ function fillFormats() {
   DC.Formats.GROUPS.forEach(function (g) {
     if (!groups[g] || !groups[g].length) return;
     var og = document.createElement('optgroup');
-    og.label = g;
+    og.label = I.groupLabel(g);
     groups[g].forEach(function (f) {
       var o = document.createElement('option');
       o.value = f.id;
-      o.textContent = f.label;
+      o.textContent = I.formatLabel(f.label);
       o.title = f.hint || '';
       og.appendChild(o);
     });
@@ -107,14 +118,14 @@ function updatePreview() {
   });
   var bits = [];
   if (target.kind === 'csl') {
-    bits.push('导入的 CSL · 子集渲染：序号固定 1，斜体/粗体等富文本忽略');
+    bits.push(I.t('cslHint'));
     var w = (target.style && target.style.warnings) || [];
-    if (w.length) bits.push('差异：' + w.slice(0, 3).join('；'));
+    if (w.length) bits.push(I.t('diff', { items: w.slice(0, 3).join('；') }));
   } else {
     var d = DC.Formats.FORMATS.filter(function (f) { return f.id === id; })[0];
-    if (d) bits.push('内置格式 · ' + d.group);
+    if (d) bits.push(I.t('builtinFormat', { group: d.group }));
   }
-  if (target.warning) bits.push(target.warning);
+  if (target.warning) bits.push(I.warningText(target.warning));
   var hint = $('fmtHint');
   hint.textContent = bits.join('　·　');
   hint.className = 'fmt-hint' + (target.warning ? ' warn' : '');
@@ -132,14 +143,14 @@ function renderUpdate(r, manual) {
   if (r.ok && r.hasUpdate && r.latest) {
     var rel = r.latest;
     $('updateVersion').textContent = rel.tag;
-    $('updateCurrent').textContent = '当前 v' + r.current;
-    $('updateAsk').textContent = '发现新版本，是否下载更新？';
-    $('updateNotes').textContent = rel.body || '（该版本未提供更新说明）';
+    $('updateCurrent').textContent = I.t('currentVersion', { version: r.current });
+    $('updateAsk').textContent = I.t('updateAsk');
+    $('updateNotes').textContent = rel.body || I.t('noReleaseNotes');
     $('linkRelease').href = rel.pageUrl;
     if (rel.zip) {
       $('linkDownload').href = rel.zip.url;
       $('linkDownload').download = rel.zip.name;
-      $('linkDownload').textContent = '下载 ' + rel.zip.name;
+      $('linkDownload').textContent = I.t('downloadZip') + ' · ' + rel.zip.name;
       $('linkDownload').hidden = false;
     } else {
       $('linkDownload').removeAttribute('download');
@@ -151,21 +162,22 @@ function renderUpdate(r, manual) {
     return;
   }
   hideUpdate();
-  if (manual) toast(r.ok ? '已是最新版本' : (r.error || '检查失败'), r.ok ? 'ok' : 'err');
+  if (manual) toast(r.ok ? I.t('upToDate') : (r.error || I.t('checkFailed')), r.ok ? 'ok' : 'err');
 }
 
 async function runUpdateCheck(force, manual) {
   try {
     renderUpdate(await chrome.runtime.sendMessage({ type: 'DC_CHECK_UPDATE', force: !!force }), manual);
   } catch (e) {
-    if (manual) toast('检查更新失败：' + ((e && e.message) || e), 'err');
+    if (manual) toast(I.t('updateCheckFail', { msg: (e && e.message) || e }), 'err');
   }
 }
 
 function setText(id, value) {
   var el = $(id);
-  el.textContent = value || '—';
+  el.textContent = value || '';
   el.title = value || '';
+  el.classList.toggle('is-empty', !value);
 }
 
 function render() {
@@ -173,11 +185,12 @@ function render() {
   var r = payload.result.data;
   state.record = r;
 
-  $('doi').textContent = r.doi || '未识别';
+  $('doi').textContent = r.doi || '';
   $('doi').title = r.doi || '';
+  $('doi').classList.toggle('is-empty', !r.doi);
   setText('fTitle', r.title);
   setText('fAuthors', r.authors.length
-    ? r.authors.slice(0, 6).join('; ') + (r.authors.length > 6 ? ' 等' : '')
+    ? r.authors.slice(0, 6).join('; ') + (r.authors.length > 6 ? (I.getLocale() === 'zh' ? ' 等' : ' et al.') : '')
     : '');
   setText('fJournal', r.journal);
   setText('fYear', r.year);
@@ -187,12 +200,12 @@ function render() {
 
   var c = payload.result.confidence;
   var bits = [
-    '置信度 ' + c.label + ' (' + c.value.toFixed(2) + ')',
-    '规则 ' + (payload.result.ruleId || '通用'),
-    '命中层 ' + (payload.result.layerHits || []).join(' → ')
+    I.t('confidence', { label: c.label, value: c.value.toFixed(2) }),
+    I.t('ruleLabel', { rule: payload.result.ruleId || I.t('generic') }),
+    I.t('layers', { layers: (payload.result.layerHits || []).join(' → ') })
   ];
   var ev = $('evidence');
-  ev.textContent = bits.join('　·　') + (c.value < 0.60 ? '　⚠ 建议人工核对' : '');
+  ev.textContent = bits.join('　·　') + (c.value < 0.60 ? '　' + I.t('verifyWarn') : '');
   ev.className = 'evidence' + (c.value < 0.60 ? ' warn' : '');
 
   $('host').textContent = payload.result.host || '';
@@ -208,17 +221,19 @@ async function init() {
   try {
     var cfg = await DC.Storage.loadConfig();
     state.prefs = cfg.prefs;
+    applyTheme();
+    applyLanguage();
     state.cslStyles = await DC.Storage.loadCslStyles();
     fillFormats();
 
     var tabs = await chrome.tabs.query({ active: true, currentWindow: true });
     var tab = tabs && tabs[0];
-    if (!tab || tab.id == null) throw new Error('无法定位当前标签页');
+    if (!tab || tab.id == null) throw new Error(I.getLocale() === 'zh' ? '无法定位当前标签页' : 'Cannot locate the active tab');
     state.tabId = tab.id;
 
     await ensureExtractor(tab.id);
     var resp = await chrome.tabs.sendMessage(tab.id, { type: 'DC_EXTRACT' });
-    if (!resp || !resp.ok) throw new Error((resp && resp.error) || '解析失败');
+    if (!resp || !resp.ok) throw new Error((resp && resp.error) || (I.getLocale() === 'zh' ? '解析失败' : 'Extraction failed'));
     state.payload = resp.payload;
     render();
 
@@ -236,22 +251,21 @@ async function init() {
       } catch (e) { /* 补全失败不影响页面解析结果 */ }
     }
   } catch (e) {
-    showMsg('读取失败：' + ((e && e.message) || e) +
-      '\n\n若页面不在白名单内，请确认已点击扩展图标（activeTab 需用户手势）；\n也可在设置中添加该站点的规则。', 'err');
+    showMsg(I.t('readFail', { msg: (e && e.message) || e }), 'err');
   }
 }
 
 $('btnCopyDoi').addEventListener('click', async function () {
   if (!state.record || !state.record.doi) return;
   var ok = await writeClipboard(state.record.doi);
-  toast(ok ? 'DOI 已复制' : '复制失败，请手动选择文本', ok ? 'ok' : 'err');
+  toast(ok ? I.t('copyDoiOk') : I.t('copyFail'), ok ? 'ok' : 'err');
 });
 
 $('btnCopyCitation').addEventListener('click', async function () {
   var text = $('preview').value;
   if (!text) return;
   var ok = await writeClipboard(text);
-  toast(ok ? '引文已复制' : '复制失败，请手动选择文本', ok ? 'ok' : 'err');
+  toast(ok ? I.t('copyCitationOk') : I.t('copyFail'), ok ? 'ok' : 'err');
 });
 
 $('btnOptions').addEventListener('click', function () { chrome.runtime.openOptionsPage(); });
@@ -268,7 +282,7 @@ $('btnUpdateNo').addEventListener('click', async function () {
   try { await chrome.runtime.sendMessage({ type: 'DC_IGNORE_VERSION', version: v }); }
   catch (e) { /* 忽略失败不影响本次关闭提示 */ }
   hideUpdate();
-  toast('已忽略版本 ' + v);
+  toast(I.t('ignoredVersion', { v: v }));
 });
 
 $('btnUpdateCancel').addEventListener('click', function () {
@@ -295,6 +309,10 @@ chrome.storage.onChanged.addListener(function (changes, area) {
   }
   if (area !== 'sync' || !changes.prefs || !changes.prefs.newValue) return;
   state.prefs = changes.prefs.newValue;
+  var before = I.getLocale();
+  applyTheme();
+  applyLanguage();
+  if (before !== I.getLocale()) fillFormats();
   var sel = $('fmt');
   if (sel && sel.value !== state.prefs.format) {
     sel.value = state.prefs.format;

@@ -6,7 +6,7 @@
 (function (root) {
   'use strict';
   var DC = (root.DoiCopier = root.DoiCopier || {});
-  DC.version = '1.2.0';
+  DC.version = '1.3.0';
   // 解析层优先级：数组靠前者先写入；字段遵循「首个非空值获胜」。
   DC.LAYER_ORDER = [
     'site-rule',

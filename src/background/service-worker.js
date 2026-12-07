@@ -5,7 +5,7 @@
 'use strict';
 
 // 本地共享模块（MV3 service worker 允许 importScripts 加载打包内的脚本，禁止远程）
-importScripts('../shared/storage.js', '../shared/update-check.js');
+importScripts('../shared/storage.js', '../shared/update-check.js', '../shared/i18n.js', '../shared/theme.js');
 
 // 直接复用 manifest 中声明式 content_scripts 的 js 顺序，避免两处清单漂移
 var CONTENT_FILES = (chrome.runtime.getManifest().content_scripts || [])[0].js.slice();

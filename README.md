@@ -1,8 +1,8 @@
-# DOI 引文速取 · Citation Snap
+# DOI引文速取 · Citation Snap
 
 基于 **Manifest V3** 的 Chromium（Chrome / Edge）扩展：在期刊论文页一键提取 DOI 与引文元数据，复制 DOI 或规范化引文文本。面向生物医药 / 化学领域，内置 Nature、Science、Cell、ACS、Springer、Wiley、Elsevier(ScienceDirect) 等站点规则、**13 种引文格式**（含 Nature / Science / Cell / ACS / Angewandte / RSC / PNAS / Vancouver），并支持**导入 CSL 样式文件**扩展任意期刊格式与**可配置站点规则**。
 
-> 交付状态：可直接「加载已解压的扩展程序」运行（当前 **v1.2.0**，新增 GitHub 新版本检测，含 2026-12-07 作者清洗修复）；Node 验证用例 **252/252 通过**，项目静态自检 **62/62 通过**，真实 Chrome DOM 烟测 **12/12 通过**，真实 Nature Chemistry 页面逐层诊断通过。发布到商店属于对外动作，仅提供方案（见 `STORE_REVIEW.md`），需人工确认后执行。
+> 交付状态：可直接「加载已解压的扩展程序」运行（当前 **v1.3.0**，含全新界面、中英文界面语言、五种浅色配色，以及仓库与安装包改名后的版本检测适配）；Node 验证用例 **300/300 通过**，项目静态自检 **112/112 通过**，真实 Chrome DOM 烟测 **12/12 通过**，真实 Nature Chemistry 页面逐层诊断通过。发布到商店属于对外动作，仅提供方案（见 `STORE_REVIEW.md`），需人工确认后执行。
 
 
 
@@ -11,14 +11,14 @@
 ## 1. 运行方式
 
 1. Chrome / Edge 打开 `chrome://extensions`（Edge 为 `edge://extensions`），开启「开发者模式」。
-2. 选择「加载已解压的扩展程序」，指向本目录 `doi-citation-copier/`。
+2. 选择「加载已解压的扩展程序」，指向仓库根目录（或分发包解压后的扩展目录）。
 3. 打开任意论文页，点击工具栏图标 → 弹窗显示 DOI / 标题 / 作者 / 期刊 / 年份 / 卷期页 → 「复制 DOI」或选格式后「复制规范化引文」。
 4. 其他入口：
    - 快捷键 `Alt+Shift+D`（复制 DOI）、`Alt+Shift+C`（复制引文），可在扩展快捷键页改键；
    - 页面右键菜单「复制本页论文 DOI / 引文」；
    - 单击图标打开弹窗；设置页可管理站点规则与偏好。
 5. 图标资源随仓库提供，也可用 `scripts/make_icons.py` 重新生成（纯 Python 标准库，无需 Pillow）：`python scripts/make_icons.py`（Windows 可用 `C:/Python313/python.exe scripts/make_icons.py`）。
-6. **从旧版本升级**：在 `chrome://extensions` 点击扩展卡片上的「刷新」图标，然后重新打开论文页；已注入的旧内容脚本不会自动替换。v1.0.2 起，未被手工编辑过的内置规则会随版本自动更新。v1.1.0 新增的 CSL 引擎会随刷新注入；已导入的样式保存在 `storage.local`，刷新不会丢失。v1.1.1 的作者清洗与内置规则更新同样在刷新后生效。v1.2.0 的检测偏好在 `storage.sync`、检测缓存在 `storage.local`，刷新均不影响。
+6. **从旧版本升级**：在 `chrome://extensions` 点击扩展卡片上的「刷新」图标，然后重新打开论文页；已注入的旧内容脚本不会自动替换。v1.0.2 起，未被手工编辑过的内置规则会随版本自动更新。v1.1.0 新增的 CSL 引擎会随刷新注入；已导入的样式保存在 `storage.local`，刷新不会丢失。v1.1.1 的作者清洗与内置规则更新同样在刷新后生效。v1.2.0 的检测偏好在 `storage.sync`、检测缓存在 `storage.local`；v1.3.0 的界面语言与色调偏好同样存于 `storage.sync`，刷新均不影响。
 
 > 白名单内站点由 `content_scripts` 在 `document_idle` 自动注入；白名单外站点由 `activeTab` + `scripting.executeScript` 在**点击扩展图标**（用户手势）时按需注入，因此不需要 `<all_urls>`。
 
@@ -41,12 +41,15 @@
 | `src/content/70-extractor.js` | 编排解析层、字段级校验、DOI 权威层纠偏、末端规范化、置信度 |
 | `src/content/90-bridge.js` | 内容脚本入口：消息桥接、幂等保护、徽章上报、按当前格式生成复制文本 |
 | `src/shared/update-check.js` | **版本检测纯逻辑**：版本比较、Release 解析、下载链接白名单、缓存时效判定（无网络请求） |
+| `src/shared/i18n.js` | **中英文界面语言包**：跟随系统检测（zh*→中文，其余→英文）、手动 zh/en 覆盖、占位符替换、静态文案注入、格式标签英文化 |
+| `src/shared/theme.js` | **浅色配色方案模块**：五种色调校验、`data-theme` 注入、偏好回落（不读页面、不联网） |
 | `src/shared/storage.js` | `storage.sync` 规则合并 / 墓碑 / 导入导出；`storage.local` CSL 样式与更新缓存；双区配额保护 |
-| `src/popup/{popup.html,popup.css,popup.js}` | 弹窗 UI：分组格式下拉、CSL 提示、一键复制、**新版本提示与两步下载** |
-| `src/options/{options.html,options.css,options.js}` | 设置页：偏好 + 站点规则 + **CSL 样式管理** + 配置导入导出 + **自动/手动/关闭检测与忽略版本** |
+| `src/shared/ui.css` | **共享设计系统**：语义 token（字体 / 间距 / 圆角 / 色彩）、按钮/表单/标记/定义列表原语、五套浅色配色、减少动效 |
+| `src/popup/{popup.html,popup.css,popup.js}` | 弹窗 UI：三段线性流（识别结果 / 生成引文 / 版本更新）、分组格式下拉、CSL 提示、一键复制、两步下载 |
+| `src/options/{options.html,options.css,options.js}` | 设置页：五个 `data-module` 分区、桌面侧栏 / 手机横向导航、偏好 + 站点规则 + **CSL 样式管理** + 配置导入导出 + **自动/手动/关闭检测与忽略版本** |
 | `src/offscreen/{clipboard.html,clipboard.js}` | 离屏文档，仅供 service worker 写剪贴板 |
 | `assets/icon{16,32,48,128}.png` | 扩展图标 |
-| `doi-citation-copier.zip` | v1.2.0 可直接加载的分发包（仓库根目录同步提供，解压后按第 1 节操作） |
+| `DOI-Citation-Snap_v1.3.0.zip` | v1.3.0 可直接加载的分发包（命名规则 `DOI-Citation-Snap_v<版本号>.zip`，仓库根目录同步提供） |
 | `scripts/{make_icons.py,build_live_fixture.py,build_author_fixture.js}` | 图标生成；真实页面 HTML → 结构化快照夹具（DOI / 作者两例） |
 | `tests/{run-tests.js,fixtures.js,html-scanner.js,check-project.js,repro-nature.js,browser-smoke.js}` | 验证用例、项目自检、逐层诊断、真实 Chrome DOM 烟测 |
 | `tests/csl/*.csl` | 11 个官方 CSL 样式夹具（10 独立 + 1 依赖），用于引擎离线回归 |
@@ -56,6 +59,17 @@
 | `LICENSE` | MIT 许可证（Copyright (c) 2026 hkmambo），第三方 CSL 夹具的 CC BY-SA 例外见第 11 节 |
 
 核心 JS 采用「IIFE + `globalThis.DoiCopier` 命名空间」写法：既能在内容脚本的 ISOLATED world 中按 `manifest.json` 顺序注入，也能被 Node `require` 直接测试；无打包步骤、无第三方依赖、无远程代码。CSL 引擎同样按此形态编写，且**零 DOM 依赖**，内容脚本、弹窗页、设置页、Node 四条路径共用同一份实现。
+
+### 界面设计与模块扩展
+
+界面采用「学术编辑台」风格：衬线展示字配系统正文，用细线、编号与留白建立层次，不用卡片套卡片。默认配色为暖纸 / 墨色 / 朱砂印章色，另提供靛蓝、青碧、紫藤、石墨四种浅色基调。
+
+- **弹窗**：`01 识别结果 → 02 生成引文 → 03 版本更新（按需出现）` 三段线性流。DOI 等宽呈现并支持点选，元数据按「标题 / 作者 / 出版行」排列，复制按钮是唯一的强引导操作。
+- **设置页**：五个 `data-module` 分区（基本设置 / 版本更新 / 引文样式 / 站点规则 / 规则格式）。桌面为 sticky 侧栏，手机改为可横向滚动的分区标签；表格用滚动容器承载，**不隐藏列**。
+- **触屏适配**：点击目标 ≥ 44px、正文 16px、避开刘海安全区、不依赖 hover；尊重 `prefers-reduced-motion`，界面固定为浅色，不跟随系统深色模式。
+- **界面语言**：设置页「基本设置 → 界面语言」提供跟随系统 / 中文 / 英文三选一，偏好存于 `storage.sync`。跟随系统读取 `navigator.languages[0] || navigator.language`，以 `zh` 开头显示中文，其余（en / ja / fr / de…）一律英文；手动选择可覆盖系统语言，切换后立即生效，无需重开页面。语言包集中在 `src/shared/i18n.js`，静态文案通过 `data-i18n` 注入，动态提示统一走 `t(key, vars)`。
+- **界面色调**：设置页「基本设置 → 界面色调」提供暖纸朱砂 / 靛蓝 / 青碧 / 紫藤 / 石墨五选一，偏好存于 `storage.sync`，选择后弹窗与设置页立即生效。方案只覆盖纸面、墨色、分割线与强调色，状态色（成功 / 警告 / 危险）保持一致；新增方案只需在 `ui.css` 加一个 `[data-theme="…"]` 令牌块，并在 `theme.js` 的 `THEMES` 中登记。
+- **新增模块**：在设置页 `nav` 增加一条 `data-nav` 链接和一个带 `id` 的 `<section data-module="…">` 即可自动获得导航与高亮；样式复用 `ui.css` 的 token 与 `.ui-*` 原语，无需改动现有事件绑定。扩展页 CSP 禁止远程字体与内联脚本，全部资源均为包内文件。
 
 ---
 
@@ -205,7 +219,7 @@
 
 ---
 
-## 7. 新版本检测（v1.2.0）
+## 7. 新版本检测（v1.2.0 起，v1.3.0 适配新仓库名）
 
 以「加载已解压的扩展程序」方式安装时，Chrome 不会自动更新扩展（详见第 9 节限制）。本功能只做**检测 + 提供下载入口**，不会自动下载、安装或覆盖任何文件。
 
@@ -221,9 +235,10 @@
 
 **安全与隐私边界**：
 
-- API 地址固定为 `https://api.github.com/repos/hkmambo/doi-citation-copier/releases/latest`，只有一个只读 GET，不含页面正文、DOI、身份或浏览记录。
+- API 地址固定为 `https://api.github.com/repos/hkmambo/DOI-Citation-Snap/releases/latest`，只有一个只读 GET，不含页面正文、DOI、身份或浏览记录。
 - Release 说明只作为纯文本截取（1200 字符）并用 `textContent` 写入，不拼 HTML、不执行。
-- 下载链接必须匹配 `https://github.com/hkmambo/doi-citation-copier/releases/download/` 前缀且无查询串 / 片段，否则该附件被丢弃，只显示 Release 页链接。
+- 下载链接必须匹配 `https://github.com/hkmambo/DOI-Citation-Snap/releases/download/` 前缀且无查询串 / 片段，否则该附件被丢弃，只显示 Release 页链接。
+- 只识别命名符合 `DOI-Citation-Snap_v<版本号>.zip` 的附件（优先与当前 Release 版本号完全一致的文件）；旧命名 `doi-citation-copier*.zip` 被忽略，避免误下载历史包。
 - 未申请 `downloads` 权限；扩展不读取、不解压、不执行下载的文件。
 - 检测失败静默，不影响提取与复制；手动检测时显示错误原因。
 
@@ -234,13 +249,13 @@
 ## 8. 验证用例
 
 ```bash
-node tests/run-tests.js        # 252 项：13 个出版社夹具 + 两个真实页面回归 + 作者清洗 + 13 种格式 + 官方 CSL 样式 + 规则/样式存储 + 版本检测
-node tests/check-project.js    # 62 项：清单、文件引用、CSP、权限最小化、CSL 导入链路、更新检测链路、JS 语法
+node tests/run-tests.js        # 300 项：13 个出版社夹具 + 两个真实页面回归 + 作者清洗 + 13 种格式 + 官方 CSL 样式 + 规则/样式存储 + 版本检测（含新仓库/包名）+ 中英文界面 + 五色主题
+node tests/check-project.js    # 111 项：清单、文件引用、CSP、权限最小化、CSL / 更新链路、UI / i18n / 主题链路、JS 语法
 node tests/repro-nature.js     # 真实 Nature 页面逐层诊断（含 v1.0.0 缺陷对照）
 node tests/browser-smoke.js    # 真实 Chrome headless DOM 烟测 12 项（无 Chrome 则自动 SKIP）
 ```
 
-已执行结果（v1.2.0）：`run-tests.js` 通过 252 / 失败 0；`check-project.js` 通过 62 / 失败 0；`repro-nature.js` 输出 DOI `10.1038/s41557-026-02249-9`、置信度 1.00；`browser-smoke.js` 通过 12 / 失败 0。
+已执行结果（v1.3.0）：`run-tests.js` 通过 300 / 失败 0；`check-project.js` 通过 112 / 失败 0；`repro-nature.js` 输出 DOI `10.1038/s41557-026-02249-9`、置信度 1.00；`browser-smoke.js` 通过 12 / 失败 0。界面另在 390px 与 1280px 视口、五种配色与中英文模式下完成浏览器渲染核对（无横向溢出、点击目标与对比度达标）。
 
 `tests/html-scanner.js` 用轻量 HTML 扫描器构造与生产环境同形状的纯 JSON 快照，因此无需 jsdom。**真实页面回归夹具**由 `scripts/build_live_fixture.py` 从 curl 保存的原始 HTML 生成（`tests/live/nature-s41557-026-02249-9.json`），保留 196 个 meta、150 个链接与 110 条参考文献锚文本污染，可在 Node 端离线复现线上问题。**作者清洗夹具**由 `scripts/build_author_fixture.js` 从 2026-12-07 抓取的 Springer Nature 页面生成（`tests/live/springer-nature-s41586-026-11141-y.json`），同时保留修复后规则命中的 12 条 `data-test="author-name"` 锚文本与旧规则命中的 13 段整段 `li` 脏文本（含 ORCID、`na1`、单位上标），分别验证规则层与通用清洗层。`tests/browser-smoke.js` 用该夹具的 meta 加 Nature 参考文献 DOM 结构重建页面，内联内容脚本后调用本机 Chrome `--headless --dump-dom`，验证 `querySelectorAll` / `closest` / 参考文献剔除 / `cloneNode` 等真实 DOM 行为，并额外验证 **CSL 校验与渲染、内置 Nature / ACS 格式**在真实浏览器内可用；无需 Playwright 或联网。**扩展安装后的端到端人工烟测仍需执行**（清单见 `STORE_REVIEW.md` 第 6 节）。
 
@@ -314,7 +329,7 @@ node tests/browser-smoke.js    # 真实 Chrome headless DOM 烟测 12 项（无 
 | 站点规则（`50-site-rules.js`） | nature / springer 的 `authors` 选择器由 `ul.c-article-author-list li` 改为 `a[data-test='author-name']` 优先，`meta[name='citation_author']` 兜底 | 直接命中纯姓名锚文本，不再读到 ORCID / 脚注 |
 | 通用清洗（`20-normalize.js`） | 新增 `cleanAuthorName()`：删 ORCID 标记与 URL、`naN` 脚注、单位上标编号、尾随 `, & …`、省略号占位；保留连字符姓名与中文姓名 | 任何站点规则读到整段文本时也能兜底，无需逐站改规则 |
 
-两条路径都有真实页面回归断言：新规则命中 12 位作者、旧规则整段 `li` 文本同样还原为 12 位作者，且所有姓名不含 `ORCID` / `naN` / 数字 / `&`。测试数由 213 增至 **227**。此修复作为补丁版本 **v1.1.1** 发布，未新增任何权限；v1.2.0 加入版本检测后总数增至 **252**。
+两条路径都有真实页面回归断言：新规则命中 12 位作者、旧规则整段 `li` 文本同样还原为 12 位作者，且所有姓名不含 `ORCID` / `naN` / 数字 / `&`。测试数由 213 增至 **227**。此修复作为补丁版本 **v1.1.1** 发布，未新增任何权限；v1.2.0 加入版本检测后总数增至 **252**，加入中英文界面后增至 **279**，加入五种配色后增至 **294**，改名与安装包规则后增至 **300**。
 
 ---
 
@@ -352,8 +367,9 @@ node tests/browser-smoke.js    # 真实 Chrome headless DOM 烟测 12 项（无 
 
 ## 11. 仓库与第三方许可
 
-- **源码仓库**：<https://github.com/hkmambo/doi-citation-copier>，包含 v1.2.0 完整源码、测试、文档、图标及根目录的 `doi-citation-copier.zip` 分发包。克隆后可直接执行第 8 节的四套验证用例。
+- **项目中文名**：**DOI引文速取**（扩展名、文档与仓库描述统一使用）。GitHub 仓库名只允许 ASCII，因此仓库网址为 <https://github.com/hkmambo/DOI-Citation-Snap>；旧地址 `hkmambo/doi-citation-copier` 由 GitHub 自动重定向。
+- **源码仓库**：<https://github.com/hkmambo/DOI-Citation-Snap>，包含 v1.3.0 完整源码、测试、文档、图标及根目录的 `DOI-Citation-Snap_v1.3.0.zip` 分发包。克隆后可直接执行第 8 节的四套验证用例。
 - **项目许可**：**MIT**（见仓库根目录 `LICENSE`，Copyright (c) 2026 hkmambo）。MIT 授予源码与文档的复用、修改与再分发权利；`tests/csl/*.csl` 等第三方夹具按下列 CC BY-SA 条款单独处理，不在 MIT 授权范围内。
 - **第三方 CSL 样式夹具**：`tests/csl/*.csl` 共 11 个文件来自官方仓库 <https://github.com/citation-style-language/styles>，按 **CC BY-SA** 许可提供，**仅用于本地回归测试**，不参与扩展运行时、不随 Chrome Web Store 分发包发布；版权归各自作者与 CSL 项目所有。
 - **图标**：`assets/icon{16,32,48,128}.png` 由 `scripts/make_icons.py`（纯标准库）生成并随仓库提供。
-- **分发包**：根目录 `doi-citation-copier.zip` 解压后即为可「加载已解压的扩展程序」的完整目录。
+- **分发包**：根目录 `DOI-Citation-Snap_v1.3.0.zip` 解压后即为可「加载已解压的扩展程序」的完整目录。

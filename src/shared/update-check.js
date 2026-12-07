@@ -11,7 +11,11 @@
   'use strict';
   var DC = (root.DoiCopier = root.DoiCopier || {});
 
-  var REPO = 'hkmambo/doi-citation-copier';
+  /* 仓库中文显示名为「DOI引文速取」；GitHub 仓库名只允许 ASCII，
+   * 故网址 / API 使用 DOI-Citation-Snap，与安装包前缀保持一致。 */
+  var REPO = 'hkmambo/DOI-Citation-Snap';
+  var PRODUCT = 'DOI-Citation-Snap';
+  var ASSET_NAME_RE = /^DOI-Citation-Snap_v\d+\.\d+\.\d+\.zip$/i;
   var API_URL = 'https://api.github.com/repos/' + REPO + '/releases/latest';
   var RELEASE_BASE = 'https://github.com/' + REPO + '/releases/';
   var DOWNLOAD_PREFIX = RELEASE_BASE + 'download/';
@@ -25,6 +29,9 @@
   function normalizeVersion(v) {
     return String(v == null ? '' : v).trim().replace(/^v/i, '');
   }
+
+  /* 安装包统一命名：DOI-Citation-Snap_v<版本号>.zip（tag 可带 v 前缀）。 */
+  function assetName(v) { return PRODUCT + '_v' + normalizeVersion(v) + '.zip'; }
 
   /* 只比较 major.minor.patch 三段数字；pre-release 后缀不影响大小判断。
    * 无法解析时返回 [0,0,0]，确保不会误报「有新版本」。 */
@@ -56,17 +63,22 @@
     var version = normalizeVersion(tag);
     if (!tag || !/^\d+\.\d+\.\d+/.test(version)) return null; // 只接受稳定版本
 
+    // 只认新命名的安装包：优先「本版本精确名」，其次同系列命名；
+    // 旧包 doi-citation-copier*.zip 与任意外部 zip 一律忽略。
     var zip = null;
+    var fallback = null;
+    var expected = assetName(tag).toLowerCase();
     var assets = Array.isArray(json.assets) ? json.assets : [];
     for (var i = 0; i < assets.length; i++) {
       var a = assets[i] || {};
       var name = String(a.name || '');
       var url = safeDownloadUrl(a.browser_download_url);
-      if (url && /\.zip$/i.test(name)) {
-        zip = { name: name, url: url, size: Number(a.size) || 0 };
-        break;
-      }
+      if (!url || !ASSET_NAME_RE.test(name)) continue;
+      var entry = { name: name, url: url, size: Number(a.size) || 0 };
+      if (name.toLowerCase() === expected) { zip = entry; break; }
+      if (!fallback) fallback = entry;
     }
+    if (!zip) zip = fallback;
 
     return {
       tag: tag,
@@ -94,6 +106,9 @@
 
   var api = {
     REPO: REPO,
+    PRODUCT: PRODUCT,
+    ASSET_NAME_RE: ASSET_NAME_RE,
+    assetName: assetName,
     API_URL: API_URL,
     RELEASE_BASE: RELEASE_BASE,
     DOWNLOAD_PREFIX: DOWNLOAD_PREFIX,

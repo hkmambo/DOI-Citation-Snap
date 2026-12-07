@@ -4,6 +4,7 @@
 'use strict';
 
 var DC = globalThis.DoiCopier;
+var I = DC.I18n;
 var state = { cfg: null, cslStyles: [], editingId: null };
 
 /* 用于 CSL 导入预览的固定示例数据，不读取任何页面内容。 */
@@ -16,6 +17,29 @@ var DEMO_RECORD = {
 };
 
 function $(id) { return document.getElementById(id); }
+
+function applyLanguage() {
+  var pref = state.cfg && state.cfg.prefs ? state.cfg.prefs.language : 'auto';
+  I.setLocale(I.resolve(pref, navigator));
+  I.applyStatic(document, I.getLocale());
+  if (state.cfg) {
+    fillFormats();
+    syncForm();
+    renderRules();
+    renderStyles();
+    updateQuota();
+    refreshUpdateStatus();
+  }
+}
+
+function applyTheme() {
+  var pref = state.cfg && state.cfg.prefs ? state.cfg.prefs.theme : DC.Theme.DEFAULT_THEME;
+  DC.Theme.applyTheme(document, pref);
+  var active = DC.Theme.resolve(pref);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="theme"]'), function (el) {
+    el.checked = el.value === active;
+  });
+}
 
 function status(msg, tone) {
   var el = $('status');
@@ -41,11 +65,11 @@ function fillFormats() {
   DC.Formats.GROUPS.forEach(function (g) {
     if (!groups[g] || !groups[g].length) return;
     var og = document.createElement('optgroup');
-    og.label = g;
+    og.label = I.groupLabel(g);
     groups[g].forEach(function (f) {
       var o = document.createElement('option');
       o.value = f.id;
-      o.textContent = f.label;
+      o.textContent = I.formatLabel(f.label);
       o.title = f.hint || '';
       og.appendChild(o);
     });
@@ -57,6 +81,7 @@ function renderStyles() {
   var body = $('stylesBody');
   body.textContent = '';
   $('cslEmpty').hidden = state.cslStyles.length > 0;
+  $('cslEmpty').textContent = I.t('cslEmpty');
   state.cslStyles.forEach(function (s) {
     var tr = document.createElement('tr');
     addCell(tr, s.title || s.id);
@@ -67,15 +92,15 @@ function renderStyles() {
     var badge = document.createElement('span');
     var n = (s.warnings || []).length;
     badge.className = 'badge' + (n ? ' warn' : '');
-    badge.textContent = n ? (n + ' 项差异') : '无';
-    badge.title = n ? (s.warnings || []).join('\n') : '未检测到不支持的指令';
+    badge.textContent = n ? I.t('nDiff', { n: n }) : I.t('noDiff');
+    badge.title = n ? (s.warnings || []).join('\n') : '';
     warnTd.appendChild(badge);
     tr.appendChild(warnTd);
 
     var ops = document.createElement('td');
-    addRowButton(ops, '预览', 'csl-preview', s.id);
-    addRowButton(ops, '设为默认', 'csl-default', s.id);
-    addRowButton(ops, '删除', 'csl-delete', s.id, 'del');
+    addRowButton(ops, I.t('preview'), 'csl-preview', s.id);
+    addRowButton(ops, I.t('setDefault'), 'csl-default', s.id);
+    addRowButton(ops, I.t('delete'), 'csl-delete', s.id, 'del');
     tr.appendChild(ops);
     body.appendChild(tr);
   });
@@ -113,7 +138,7 @@ function renderRules() {
     var badge = document.createElement('span');
     var on = r.enabled !== false;
     badge.className = 'badge' + (on ? '' : ' off');
-    badge.textContent = on ? '启用' : '停用';
+    badge.textContent = on ? I.t('enabled') : I.t('disabled');
     stateTd.appendChild(badge);
     tr.appendChild(stateTd);
 
@@ -121,14 +146,14 @@ function renderRules() {
     var src = document.createElement('span');
     var untouchedBuiltin = r.builtin && !r.userEdited;
     src.className = 'badge' + (untouchedBuiltin ? '' : ' custom');
-    src.textContent = r.builtin ? (r.userEdited ? '内置·已改' : '内置') : '自定义';
+    src.textContent = r.builtin ? (r.userEdited ? I.t('builtinEdited') : I.t('builtin')) : I.t('custom');
     srcTd.appendChild(src);
     tr.appendChild(srcTd);
 
     var ops = document.createElement('td');
-    addRowButton(ops, '编辑', 'edit', r.id);
-    addRowButton(ops, on ? '停用' : '启用', 'toggle', r.id);
-    addRowButton(ops, '删除', 'delete', r.id, 'del');
+    addRowButton(ops, I.t('edit'), 'edit', r.id);
+    addRowButton(ops, on ? I.t('disabled') : I.t('enabled'), 'toggle', r.id);
+    addRowButton(ops, I.t('delete'), 'delete', r.id, 'del');
     tr.appendChild(ops);
     body.appendChild(tr);
   });
@@ -150,31 +175,35 @@ function syncForm() {
   Array.prototype.forEach.call(document.querySelectorAll('input[name="updateMode"]'), function (el) {
     el.checked = el.value === mode;
   });
+  var lang = DC.I18n.validMode(p.language) ? p.language : DC.I18n.DEFAULT_MODE;
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="language"]'), function (el) {
+    el.checked = el.value === lang;
+  });
+  applyTheme();
 }
 
 /* 更新检测状态：只读取缓存，不强制联网（手动按钮才 force） */
 async function refreshUpdateStatus() {
   try {
     var r = await chrome.runtime.sendMessage({ type: 'DC_CHECK_UPDATE', force: false });
-    var bits = ['当前版本 v' + r.current];
-    if (r.latest) bits.push('缓存的最新版：' + r.latest.tag + (r.cached ? '（来自缓存）' : ''));
-    else bits.push('尚无检测记录');
-    if (r.hasUpdate) bits.push('有新版本可下载');
-    if (!r.ok) bits.push(r.error || '检测失败');
+    var bits = [I.t('statusCurrent', { v: r.current })];
+    if (r.latest) bits.push(I.t('statusCached', { v: r.latest.tag }));
+    else bits.push(I.t('statusNoCheck'));
+    if (r.hasUpdate) bits.push(I.t('statusHasUpdate'));
+    if (!r.ok) bits.push(r.error || I.t('checkFailed'));
     $('updateStatus').textContent = bits.join(' · ');
     var ignored = await DC.Storage.readIgnoredVersions();
     $('ignoredInfo').hidden = ignored.length === 0;
-    $('ignoredInfo').textContent = ignored.length ? '已忽略版本：' + ignored.join('、') : '';
+    $('ignoredInfo').textContent = ignored.length ? I.t('ignoredList', { v: ignored.join('、') }) : '';
   } catch (e) {
-    $('updateStatus').textContent = '更新状态读取失败：' + ((e && e.message) || e);
+    $('updateStatus').textContent = I.t('statusReadFail', { msg: (e && e.message) || e });
   }
 }
 
 function updateQuota() {
   Promise.all([DC.Storage.getBytesInUse(), DC.Storage.getLocalBytesInUse()])
     .then(function (b) {
-      $('quota').textContent = '同步存储占用：' + b[0] + ' B / 约 102400 B（单条约 8192 B 上限）' +
-        '　·　本机 CSL 样式占用：' + b[1] + ' B（上限约 2 MB）';
+      $('quota').textContent = I.t('quota', { sync: b[0], local: b[1] });
     }).catch(function () {});
 }
 
@@ -191,13 +220,13 @@ async function reload() {
 
 async function savePrefsField(patch) {
   Object.assign(state.cfg.prefs, patch);
-  try { await DC.Storage.savePrefs(state.cfg.prefs); status('设置已保存'); }
-  catch (e) { status((e && e.message) || String(e), 'err'); }
+  try { await DC.Storage.savePrefs(state.cfg.prefs); status(I.t('saved')); }
+  catch (e) { status(I.t('opFailed', { msg: (e && e.message) || String(e) }), 'err'); }
 }
 
 function openEditor(rule) {
   state.editingId = rule ? rule.id : null;
-  $('editorTitle').textContent = rule ? '编辑规则 · ' + rule.id : '新增规则';
+  $('editorTitle').textContent = (rule ? I.t('editorTitle') + ' · ' + rule.id : I.t('newRule'));
   var template = rule || {
     id: 'my-journal',
     label: '示例期刊',
@@ -228,16 +257,43 @@ Array.prototype.forEach.call(document.querySelectorAll('input[name="updateMode"]
   });
 });
 
+Array.prototype.forEach.call(document.querySelectorAll('input[name="language"]'), function (el) {
+  el.addEventListener('change', function () {
+    if (!el.checked) return;
+    var previous = I.getLocale();
+    savePrefsField({ language: el.value }).then(function () {
+      var next = I.resolve(el.value, navigator);
+      if (next !== previous || el.value !== 'auto') {
+        I.setLocale(next);
+        I.applyStatic(document, next);
+        fillFormats();
+        syncForm();
+        renderRules();
+        renderStyles();
+        updateQuota();
+      }
+    });
+  });
+});
+
+Array.prototype.forEach.call(document.querySelectorAll('input[name="theme"]'), function (el) {
+  el.addEventListener('change', function () {
+    if (!el.checked) return;
+    DC.Theme.applyTheme(document, el.value);
+    savePrefsField({ theme: el.value });
+  });
+});
+
 $('btnManualCheck').addEventListener('click', async function () {
-  status('正在检查更新…');
+  status(I.t('checking'));
   try {
     var r = await chrome.runtime.sendMessage({ type: 'DC_CHECK_UPDATE', force: true });
     await refreshUpdateStatus();
     status(r.ok
-      ? (r.hasUpdate ? '发现新版本 ' + r.latest.tag : '已是最新版本')
-      : (r.error || '检查失败'), r.ok ? '' : 'err');
+      ? (r.hasUpdate ? I.t('foundNew', { v: r.latest.tag }) : I.t('upToDate'))
+      : (r.error || I.t('checkFailed')), r.ok ? '' : 'err');
   } catch (e) {
-    status('检查失败：' + ((e && e.message) || e), 'err');
+    status(I.t('opFailed', { msg: (e && e.message) || e }), 'err');
   }
 });
 
@@ -245,8 +301,8 @@ $('btnClearIgnored').addEventListener('click', async function () {
   try {
     await chrome.runtime.sendMessage({ type: 'DC_CLEAR_IGNORED' });
     await refreshUpdateStatus();
-    status('已清除忽略版本');
-  } catch (e) { status((e && e.message) || String(e), 'err'); }
+    status(I.t('clearedIgnored'));
+  } catch (e) { status(I.t('opFailed', { msg: (e && e.message) || String(e) }), 'err'); }
 });
 
 $('crossref').addEventListener('change', async function (e) {
@@ -255,12 +311,12 @@ $('crossref').addEventListener('change', async function (e) {
     if (on) {
       // 必须在用户手势中请求可选主机权限
       var granted = await DC.Storage.requestCrossrefPermission();
-      if (!granted) { e.target.checked = false; status('权限被拒绝，未开启 Crossref 补全', 'err'); return; }
+      if (!granted) { e.target.checked = false; status(I.t('permissionDenied'), 'err'); return; }
     }
     await savePrefsField({ crossref: on });
   } catch (err) {
     e.target.checked = false;
-    status((err && err.message) || String(err), 'err');
+    status(I.t('opFailed', { msg: (err && err.message) || String(err) }), 'err');
   }
 });
 
@@ -270,7 +326,7 @@ $('btnCancel').addEventListener('click', function () { $('editor').hidden = true
 $('btnSave').addEventListener('click', async function () {
   var obj;
   try { obj = JSON.parse($('ruleJson').value); }
-  catch (e) { showEditorError('JSON 解析失败：' + e.message); return; }
+  catch (e) { showEditorError(I.t('jsonParseFail', { msg: e.message })); return; }
   var check = DC.SiteRules.validateRule(obj);
   if (!check.ok) { showEditorError(check.errors.join('\n')); return; }
   try {
@@ -279,8 +335,8 @@ $('btnSave').addEventListener('click', async function () {
     $('editor').hidden = true;
     state.editingId = null;
     await reload();
-    status('规则已保存');
-  } catch (e) { showEditorError((e && e.message) || String(e)); }
+    status(I.t('ruleSaved'));
+  } catch (e) { showEditorError(I.t('opFailed', { msg: (e && e.message) || String(e) })); }
 });
 
 $('rulesBody').addEventListener('click', async function (e) {
@@ -296,16 +352,17 @@ $('rulesBody').addEventListener('click', async function (e) {
       rule.enabled = rule.enabled === false;
       await DC.Storage.saveRule(rule);
       await reload();
-      status(rule.enabled ? '规则已启用' : '规则已停用');
+      status(rule.enabled ? I.t('ruleEnabled') : I.t('ruleDisabled'));
     } else if (act === 'delete') {
-      var msg = '删除规则 ' + id + '？' +
-        (rule.builtin ? '\n这是内置规则，删除后可用「恢复默认」找回。' : '');
+      var msg = rule.builtin
+        ? I.t('ruleDeleteConfirm', { id: id })
+        : I.t('customRuleDeleteConfirm', { id: id });
       if (!confirm(msg)) return;
       await DC.Storage.deleteRule(id);
       await reload();
-      status('规则已删除');
+      status(I.t('ruleDeleted'));
     }
-  } catch (err) { status((err && err.message) || String(err), 'err'); }
+  } catch (err) { status(I.t('opFailed', { msg: (err && err.message) || String(err) }), 'err'); }
 });
 
 $('btnExport').addEventListener('click', async function () {
@@ -319,8 +376,8 @@ $('btnExport').addEventListener('click', async function () {
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    status('已导出配置');
-  } catch (e) { status((e && e.message) || String(e), 'err'); }
+    status(I.t('exported'));
+  } catch (e) { status(I.t('opFailed', { msg: (e && e.message) || String(e) }), 'err'); }
 });
 
 $('btnImport').addEventListener('click', function () { $('fileInput').click(); });
@@ -330,15 +387,15 @@ $('fileInput').addEventListener('change', async function (e) {
   try {
     var r = await DC.Storage.importConfig(await f.text());
     await reload();
-    status('已导入 ' + r.imported + ' 条规则');
-  } catch (err) { status((err && err.message) || String(err), 'err'); }
+    status(I.t('importedRules', { n: r.imported }));
+  } catch (err) { status(I.t('opFailed', { msg: (err && err.message) || String(err) }), 'err'); }
   e.target.value = '';
 });
 
 $('btnReset').addEventListener('click', async function () {
-  if (!confirm('恢复内置默认规则？自定义规则与对内置规则的修改都会被清除，未修改过的内置规则将随扩展版本自动更新。')) return;
-  try { await DC.Storage.resetRules(); await reload(); status('已恢复内置默认'); }
-  catch (e) { status((e && e.message) || String(e), 'err'); }
+  if (!confirm(I.t('resetConfirm'))) return;
+  try { await DC.Storage.resetRules(); await reload(); status(I.t('rulesReset')); }
+  catch (e) { status(I.t('opFailed', { msg: (e && e.message) || String(e) }), 'err'); }
 });
 
 /* ---------- CSL 样式导入 / 预览 / 设为默认 / 删除 ---------- */
@@ -358,8 +415,8 @@ $('cslFileInput').addEventListener('change', async function (e) {
   }
   e.target.value = '';
   await reload();
-  if (errors.length) status('已导入 ' + okCount + ' 个；失败 ' + errors.length + ' 个：\n' + errors.join('\n'), 'err');
-  else status('已导入 ' + okCount + ' 个 CSL 样式');
+  if (errors.length) status(I.t('importedCslPartial', { ok: okCount, bad: errors.length, errors: errors.join('\n') }), 'err');
+  else status(I.t('importedCsl', { n: okCount }));
 });
 
 $('stylesBody').addEventListener('click', async function (e) {
@@ -373,17 +430,17 @@ $('stylesBody').addEventListener('click', async function (e) {
     if (act === 'csl-preview') {
       var text = DC.Formats.render(DEMO_RECORD, DC.Formats.CSL_PREFIX + id,
         { cslStyles: state.cslStyles });
-      $('stylePreviewTitle').textContent = '示例预览 · ' + (s.title || id);
+      $('stylePreviewTitle').textContent = I.t('samplePreview') + ' · ' + (s.title || id);
       $('stylePreviewText').textContent = text +
-        ((s.warnings || []).length ? '\n\n── 已知差异 ──\n' + s.warnings.join('\n') : '');
+        ((s.warnings || []).length ? '\n\n' + I.t('knownDiff') + '\n' + s.warnings.join('\n') : '');
       $('stylePreviewWrap').hidden = false;
     } else if (act === 'csl-default') {
       Object.assign(state.cfg.prefs, { format: DC.Formats.CSL_PREFIX + id });
       await DC.Storage.savePrefs(state.cfg.prefs);
       syncForm();
-      status('默认引文格式已设为 ' + (s.title || id));
+      status(I.t('cslDefaultSet', { v: s.title || id }));
     } else if (act === 'csl-delete') {
-      if (!confirm('删除导入的样式「' + (s.title || id) + '」？')) return;
+      if (!confirm(I.t('cslDeleteConfirm', { v: s.title || id }))) return;
       if (state.cfg.prefs.format === DC.Formats.CSL_PREFIX + id) {
         Object.assign(state.cfg.prefs, { format: 'gbt7714' });
         await DC.Storage.savePrefs(state.cfg.prefs);
@@ -391,16 +448,16 @@ $('stylesBody').addEventListener('click', async function (e) {
       await DC.Storage.deleteCslStyle(id);
       $('stylePreviewWrap').hidden = true;
       await reload();
-      status('已删除样式');
+      status(I.t('cslDeleted'));
     }
-  } catch (err) { status((err && err.message) || String(err), 'err'); }
+  } catch (err) { status(I.t('opFailed', { msg: (err && err.message) || String(err) }), 'err'); }
 });
 
 $('btnClosePreview').addEventListener('click', function () { $('stylePreviewWrap').hidden = true; });
 
 $('btnClearCsl').addEventListener('click', async function () {
   if (!state.cslStyles.length) return;
-  if (!confirm('清空全部 ' + state.cslStyles.length + ' 个导入样式？内置格式不受影响；该操作不可撤销。')) return;
+  if (!confirm(I.t('cslClearConfirm', { n: state.cslStyles.length }))) return;
   try {
     if (String(state.cfg.prefs.format).indexOf(DC.Formats.CSL_PREFIX) === 0) {
       Object.assign(state.cfg.prefs, { format: 'gbt7714' });
@@ -409,8 +466,48 @@ $('btnClearCsl').addEventListener('click', async function () {
     await DC.Storage.clearCslStyles();
     $('stylePreviewWrap').hidden = true;
     await reload();
-    status('已清空导入的 CSL 样式');
-  } catch (err) { status((err && err.message) || String(err), 'err'); }
+    status(I.t('cslCleared'));
+  } catch (err) { status(I.t('opFailed', { msg: (err && err.message) || String(err) }), 'err'); }
 });
 
-reload().catch(function (e) { status((e && e.message) || String(e), 'err'); });
+/* ---------- 分区导航：桌面侧栏 / 手机横向标签 ----------
+ * 只负责锚点滚动与当前分区高亮，不读写任何设置数据。
+ * 新增模块时：在 nav 里加一条 data-nav 链接 + 一个带 id 的 section 即可。
+ */
+(function initNav() {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sidenav [data-nav]'));
+  if (!links.length) return;
+  var sections = links.map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+
+  function setActive(active) {
+    links.forEach(function (a) { a.classList.toggle('is-active', a === active); });
+  }
+
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActive(a);
+    });
+  });
+  if (links[0]) setActive(links[0]);
+
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var active = links.filter(function (a) {
+        return a.getAttribute('href') === '#' + en.target.id;
+      })[0];
+      if (active) setActive(active);
+    });
+  }, { rootMargin: '-8% 0px -70% 0px', threshold: 0 });
+  sections.forEach(function (s) { io.observe(s); });
+})();
+
+applyLanguage();
+reload().then(applyLanguage).catch(function (e) { status(I.t('opFailed', { msg: (e && e.message) || String(e) }), 'err'); });

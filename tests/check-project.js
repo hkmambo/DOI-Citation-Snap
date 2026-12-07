@@ -86,7 +86,10 @@ ok(/id="cslFileInput"[^>]*accept="[^"]*\.csl/.test(optionsHtml), '设置页提�
 ok(/id="cslFileInput"[^>]*\bmultiple\b/.test(optionsHtml), '设置页支持一次导入多个 CSL 文件');
 var storageSrc = fs.readFileSync(path.join(ROOT, 'src/shared/storage.js'), 'utf8');
 ok(/chrome\.storage\.local/.test(storageSrc), 'CSL 样式存于 storage.local（规避 sync 8KB/项配额）');
-ok(manifest.version === '1.2.0', '版本号已更新为 1.2.0');
+ok(manifest.version === '1.3.0', '版本号已更新为 1.3.0');
+var nsSrc = fs.readFileSync(path.join(ROOT, 'src/content/00-namespace.js'), 'utf8');
+ok(nsSrc.indexOf("DC.version = '" + manifest.version + "'") !== -1,
+  '内容脚本命名空间版本与 manifest 一致');
 
 console.log('\n── 版本更新检测链路（v1.2.0）');
 ok(hosts.indexOf('https://api.github.com/*') !== -1, 'GitHub API 走 host_permissions（检测功能所需）');
@@ -101,6 +104,9 @@ ok(!/\beval\s*\(|\bnew\s+Function\b|\bfetch\s*\(|importScripts/.test(updSrc),
   '检测模块无 eval / fetch / importScripts（只做纯数据逻辑）');
 ok(!/innerHTML|outerHTML|insertAdjacentHTML/.test(updSrc), '检测模块不拼 HTML');
 ok(/DOWNLOAD_PREFIX/.test(updSrc) && /safeDownloadUrl/.test(updSrc), '下载链接经过白名单校验');
+ok(/REPO\s*=\s*'hkmambo\/DOI-Citation-Snap'/.test(updSrc), '版本检测指向 DOI-Citation-Snap 仓库');
+ok(/ASSET_NAME_RE/.test(updSrc) && /assetName/.test(updSrc), '版本检测只识别新命名安装包');
+ok(!/hkmambo\/doi-citation-copier/.test(updSrc), '版本检测不再引用旧仓库地址');
 ['src/popup/popup.html', 'src/options/options.html'].forEach(function (rel) {
   var html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   ok(html.indexOf('update-check.js') !== -1, rel + ' 引入版本检测模块');
@@ -119,6 +125,89 @@ var swSrc = fs.readFileSync(path.join(ROOT, 'src/background/service-worker.js'),
 ok(/importScripts\([^)]*update-check\.js/.test(swSrc), '后台加载版本检测模块');
 ok(/DC_CHECK_UPDATE/.test(swSrc) && /DC_IGNORE_VERSION/.test(swSrc), '后台注册检测与忽略消息');
 ok(!/eval\s*\(|new\s+Function\s*\(/.test(swSrc), '后台无 eval / new Function');
+
+console.log('\n── UI 设计系统与响应式（视觉重构）');
+ok(exists('src/shared/ui.css'), '共享设计系统 ui.css 存在');
+['src/popup/popup.html', 'src/options/options.html'].forEach(function (rel) {
+  var h = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  ok(h.indexOf('shared/ui.css') !== -1, rel + ' 引入共享设计系统');
+  ok(/name="viewport"[^>]*width=device-width/.test(h), rel + ' viewport 按设备宽度适配');
+});
+var uiCss = fs.readFileSync(path.join(ROOT, 'src/shared/ui.css'), 'utf8');
+ok(/oklch\(/.test(uiCss) && /color-scheme:\s*light/.test(uiCss) && !/prefers-color-scheme/.test(uiCss),
+  '设计系统使用 OKLCH 且固定浅色（不提供暗色）');
+ok(/prefers-reduced-motion/.test(uiCss), '设计系统尊重减少动效偏好');
+var popupCss = fs.readFileSync(path.join(ROOT, 'src/popup/popup.css'), 'utf8');
+ok(/pointer:\s*coarse/.test(popupCss) && /min-height:\s*44px/.test(popupCss), '弹窗含触屏断点与 44px 点击目标');
+var optCss = fs.readFileSync(path.join(ROOT, 'src/options/options.css'), 'utf8');
+ok(/min-width:\s*900px/.test(optCss) && /pointer:\s*coarse/.test(optCss), '设置页含桌面与触屏断点');
+ok(/data-nav/.test(optHtml) && /class="table-scroll"/.test(optHtml), '设置页含分区导航与表格横向滚动容器');
+var optJs = fs.readFileSync(path.join(ROOT, 'src/options/options.js'), 'utf8');
+ok(/IntersectionObserver/.test(optJs), '设置页导航含当前分区高亮逻辑');
+
+var popupIds = ['btnOptions', 'msg', 'card', 'doi', 'btnCopyDoi', 'fTitle', 'fAuthors',
+  'fJournal', 'fYear', 'fVolume', 'fIssue', 'fPages', 'evidence', 'fmt', 'preview',
+  'fmtHint', 'btnCopyCitation', 'linkDoi', 'host', 'toast'];
+var missingPopupIds = popupIds.filter(function (id) { return popupHtml.indexOf('id="' + id + '"') === -1; });
+ok(missingPopupIds.length === 0, '弹窗保留全部 ' + popupIds.length + ' 个功能 ID', missingPopupIds.join(', '));
+
+var optIds = ['format', 'authorNameOrder', 'etAl', 'autoBadge', 'crossref', 'quota',
+  'updateStatus', 'ignoredInfo', 'btnManualCheck', 'btnClearIgnored', 'btnImportCsl',
+  'btnClearCsl', 'stylesBody', 'cslEmpty', 'stylePreviewWrap', 'stylePreviewTitle',
+  'btnClosePreview', 'stylePreviewText', 'rulesBody', 'btnAdd', 'btnImport', 'btnExport',
+  'btnReset', 'editor', 'editorTitle', 'btnCancel', 'ruleJson', 'ruleError', 'btnSave',
+  'status', 'fileInput', 'cslFileInput'];
+var missingOptIds = optIds.filter(function (id) { return optHtml.indexOf('id="' + id + '"') === -1; });
+ok(missingOptIds.length === 0, '设置页保留全部 ' + optIds.length + ' 个功能 ID', missingOptIds.join(', '));
+
+console.log('\n── 界面语言（中 / 英 / 跟随系统）');
+ok(exists('src/shared/i18n.js'), '共享 i18n 模块存在');
+var i18nSrc = fs.readFileSync(path.join(ROOT, 'src/shared/i18n.js'), 'utf8');
+ok(/MESSAGES\s*=\s*\{[\s\S]*zh:\s*\{/.test(i18nSrc) && /MESSAGES\s*=\s*\{[\s\S]*en:\s*\{/.test(i18nSrc),
+  '语言包同时包含 zh 与 en');
+ok(/navigator\.languages/.test(i18nSrc) && /\^zh/.test(i18nSrc), '跟随系统检测浏览器语言并按 zh 前缀判定');
+ok(!/innerHTML|outerHTML|insertAdjacentHTML/.test(i18nSrc), 'i18n 不拼 HTML');
+ok(!/\beval\s*\(|\bnew\s+Function\b|\bfetch\s*\(|importScripts/.test(i18nSrc), 'i18n 无远程代码与网络请求');
+ok(csFiles.indexOf('src/shared/i18n.js') !== -1, 'content_scripts 加载 i18n 模块');
+ok(csFiles.indexOf('src/shared/i18n.js') < csFiles.indexOf('src/shared/storage.js'),
+  'i18n 在 storage 之前加载');
+['src/popup/popup.html', 'src/options/options.html'].forEach(function (rel) {
+  var h = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  ok(/src=["'][^"']*i18n\.js["']/.test(h), rel + ' 引入 i18n 模块');
+  ok(/data-i18n=/.test(h), rel + ' 静态文案已标记 data-i18n');
+});
+ok(/name="language"[^>]*value="auto"/.test(optHtml) &&
+   /name="language"[^>]*value="zh"/.test(optHtml) &&
+   /name="language"[^>]*value="en"/.test(optHtml),
+  '设置页提供跟随系统 / 中文 / 英文三选一');
+ok(/prefs\.language/.test(fs.readFileSync(path.join(ROOT, 'src/shared/storage.js'), 'utf8')),
+  '语言偏好纳入 storage.sync 校验');
+ok(/importScripts\([^)]*i18n\.js/.test(fs.readFileSync(path.join(ROOT, 'src/background/service-worker.js'), 'utf8')),
+  '后台加载 i18n 模块');
+
+console.log('\n── 界面色调（五种浅色方案）');
+ok(exists('src/shared/theme.js'), '共享主题模块存在');
+var themeSrc = fs.readFileSync(path.join(ROOT, 'src/shared/theme.js'), 'utf8');
+ok(!/innerHTML|outerHTML|insertAdjacentHTML/.test(themeSrc) &&
+   !/\beval\s*\(|\bnew\s+Function\b|\bfetch\s*\(|importScripts/.test(themeSrc), '主题模块不拼 HTML、无远程代码');
+ok(csFiles.indexOf('src/shared/theme.js') !== -1 &&
+   csFiles.indexOf('src/shared/theme.js') < csFiles.indexOf('src/shared/storage.js'),
+  'content_scripts 在 storage 之前加载主题模块');
+['src/popup/popup.html', 'src/options/options.html'].forEach(function (rel) {
+  var h = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  ok(/src=["'][^"']*theme\.js["']/.test(h), rel + ' 引入主题模块');
+});
+['classic', 'blue', 'green', 'violet', 'graphite'].forEach(function (name) {
+  ok(uiCss.indexOf('[data-theme="' + name + '"]') !== -1, 'ui.css 定义 ' + name + ' 令牌块');
+  ok(new RegExp('name="theme"[^>]*value="' + name + '"').test(optHtml), '设置页提供 ' + name + ' 色调选项');
+});
+ok(/prefs\.theme/.test(fs.readFileSync(path.join(ROOT, 'src/shared/storage.js'), 'utf8')),
+  '色调偏好纳入 storage.sync 校验');
+ok(/importScripts\([^)]*theme\.js/.test(fs.readFileSync(path.join(ROOT, 'src/background/service-worker.js'), 'utf8')),
+  '后台加载主题模块');
+['src/popup/popup.js', 'src/options/options.js'].forEach(function (rel) {
+  ok(/Theme\.applyTheme/.test(fs.readFileSync(path.join(ROOT, rel), 'utf8')), rel + ' 启动时应用色调');
+});
 
 console.log('\n── 扩展页 HTML：外部脚本 / 无内联脚本');
 ['src/popup/popup.html', 'src/options/options.html', 'src/offscreen/clipboard.html'].forEach(function (rel) {
