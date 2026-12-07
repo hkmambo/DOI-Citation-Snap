@@ -3,6 +3,33 @@
  */
 'use strict';
 
+/* 桌面 action popup 的首帧视口可能只有约 190px，部分 Chromium 版本会在
+ * CSS 布局之后才取样 body 尺寸来定宽。这里用行内样式再锁一次：CSS 负责首帧，
+ * 行内样式负责兜底且优先级最高。宽度判据只用输入方式与物理屏幕，不看视口宽度，
+ * 避免「窄视口 → 交还 100% → 锁死」的自锁。触屏设备交还浏览器外壳给定的宽度。
+ */
+(function lockPopupWidth() {
+  var coarse = !!(window.matchMedia &&
+    window.matchMedia('(pointer: coarse) and (hover: none)').matches);
+  var smallScreen = !!(window.screen && window.screen.width > 0 &&
+    window.screen.width <= 500 && window.innerWidth <= 500);
+  /* 触屏笔记本 / Windows 平板也会报 coarse，但物理屏幕很大；只认小屏设备，
+     否则桌面会被误判成手机而再次退回视口宽度。 */
+  var mobile = smallScreen || (coarse && window.screen && window.screen.width <= 500);
+  var width = mobile ? '100%' : '480px';
+  var minimum = mobile ? '0' : '480px';
+  var maximum = mobile ? '100%' : '480px';
+  var root = document.documentElement;
+  root.style.width = width;
+  root.style.minWidth = minimum;
+  root.style.maxWidth = maximum;
+  if (document.body) {
+    document.body.style.width = width;
+    document.body.style.minWidth = minimum;
+    document.body.style.maxWidth = maximum;
+  }
+})();
+
 var DC = globalThis.DoiCopier;
 var I = DC.I18n;
 var CONTENT_FILES = (chrome.runtime.getManifest().content_scripts || [])[0].js.slice();

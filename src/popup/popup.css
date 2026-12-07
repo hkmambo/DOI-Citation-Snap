@@ -5,10 +5,39 @@
  * 所有 ID 与 JS 依赖的 class 保持稳定；样式只消费 ui.css 的语义 token。
  */
 
+/* ---- 弹窗宽度：桌面 Chromium 的关键约束 ----
+ * Chrome / Edge 桌面版 action popup 的宽度由内容 shrink-to-fit 反推，首帧视口
+ * 可能只有约 190px。因此绝不能用 (max-width: …) 媒体查询把宽度交还视口：
+ * 首帧一旦命中，html 变成 100% 的窄视口，body.scrollWidth 也随之变窄，
+ * Chrome 就把弹窗永久锁死在 190px（实测标题 3 行、DOI 13 行竖排）。
+ *
+ * 对策：在 html 与 body 上同时写死绝对宽度（Chrome 用 body 的尺寸定宽，
+ * 只写 html 不够）；只有真正的触屏浏览器才把宽度交还浏览器外壳给定的视口。
+ * 判据用「输入方式」而非视口宽度，彻底切断循环依赖。
+ * 不使用 vw：桌面 popup 视口由内容反推，用 vw 同样是循环依赖。
+ */
+html, body {
+  width: 480px;
+  min-width: 480px;
+  max-width: 480px;
+}
+
 .app {
-  max-width: 26rem;
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
   padding: var(--sp-4) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom));
+}
+
+/* 触屏（手机 / 平板浏览器）：popup 宽度由浏览器外壳给定，交还视口。
+ * 注意：这里绝不能出现 max-width / max-device-width 之外的「视口宽度」判据。
+ */
+@media (pointer: coarse) and (hover: none) {
+  html, body {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
 }
 
 /* ---- 页眉 ---- */
@@ -22,6 +51,8 @@
 }
 .brand { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
 .brand-text { min-width: 0; }
+/* 极窄视口（≤320px）下按钮不被 flex 压成竖排单字 */
+.topbar .ui-btn { flex: none; white-space: nowrap; }
 .brand-text h1 {
   margin: 0;
   font-size: var(--t-base);
@@ -218,8 +249,11 @@
 .toast.err { border-left: 3px solid var(--crimson); }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
-/* ---- 触屏适配：拇指可点、字号可读、不依赖 hover ---- */
-@media (pointer: coarse), (max-width: 480px) {
+/* ---- 触屏适配：只按输入方式判定 ----
+ * 手机（pointer: coarse）始终获得 44px 点击目标；桌面鼠标环境不再因为
+ * 首帧窄视口而被误判为触屏，保持紧凑的桌面排版。
+ */
+@media (pointer: coarse) {
   .app { padding: var(--sp-4) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom)); }
   .ui-btn, .footer .ui-btn, select.ui-field { min-height: 44px; }
   .footer a { display: inline-flex; align-items: center; min-height: 44px; }

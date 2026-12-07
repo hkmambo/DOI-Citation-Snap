@@ -509,5 +509,18 @@ $('btnClearCsl').addEventListener('click', async function () {
   sections.forEach(function (s) { io.observe(s); });
 })();
 
+/* ---------- 右上角版本号徽标 ----------
+ * 运行时一律以 manifest.version 为准，避免升级后 HTML 里的静态值过期；
+ * HTML 中的版本号只是脚本未执行时的兜底显示。
+ */
+(function showAppVersion() {
+  var el = $('appVersion');
+  if (!el) return;
+  try {
+    var v = globalThis.chrome && chrome.runtime && chrome.runtime.getManifest().version;
+    if (v) el.textContent = 'v' + v;
+  } catch (e) { /* 保留 HTML 中的静态兜底 */ }
+})();
+
 applyLanguage();
 reload().then(applyLanguage).catch(function (e) { status(I.t('opFailed', { msg: (e && e.message) || String(e) }), 'err'); });

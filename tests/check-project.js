@@ -86,10 +86,19 @@ ok(/id="cslFileInput"[^>]*accept="[^"]*\.csl/.test(optionsHtml), '设置页提�
 ok(/id="cslFileInput"[^>]*\bmultiple\b/.test(optionsHtml), '设置页支持一次导入多个 CSL 文件');
 var storageSrc = fs.readFileSync(path.join(ROOT, 'src/shared/storage.js'), 'utf8');
 ok(/chrome\.storage\.local/.test(storageSrc), 'CSL 样式存于 storage.local（规避 sync 8KB/项配额）');
-ok(manifest.version === '1.3.0', '版本号已更新为 1.3.0');
+ok(manifest.version === '1.3.1', '版本号已更新为 1.3.1');
 var nsSrc = fs.readFileSync(path.join(ROOT, 'src/content/00-namespace.js'), 'utf8');
 ok(nsSrc.indexOf("DC.version = '" + manifest.version + "'") !== -1,
   '内容脚本命名空间版本与 manifest 一致');
+
+console.log('\n── 设置页版本号');
+var optionsJsSrc = fs.readFileSync(path.join(ROOT, 'src/options/options.js'), 'utf8');
+ok(/id="appVersion"/.test(optionsHtml), '设置页版本号徽标有稳定 id');
+ok(optionsHtml.indexOf('v' + manifest.version) !== -1,
+  '设置页静态兜底版本号与 manifest 一致（v' + manifest.version + '）');
+ok(/chrome\.runtime\.getManifest\(\)\.version/.test(optionsJsSrc),
+  '设置页运行时从 manifest 读取版本号');
+ok(!/v1\.2\.0/.test(optionsHtml), '设置页不再残留 v1.2.0 硬编码');
 
 console.log('\n── 版本更新检测链路（v1.2.0）');
 ok(hosts.indexOf('https://api.github.com/*') !== -1, 'GitHub API 走 host_permissions（检测功能所需）');
@@ -139,6 +148,27 @@ ok(/oklch\(/.test(uiCss) && /color-scheme:\s*light/.test(uiCss) && !/prefers-col
 ok(/prefers-reduced-motion/.test(uiCss), '设计系统尊重减少动效偏好');
 var popupCss = fs.readFileSync(path.join(ROOT, 'src/popup/popup.css'), 'utf8');
 ok(/pointer:\s*coarse/.test(popupCss) && /min-height:\s*44px/.test(popupCss), '弹窗含触屏断点与 44px 点击目标');
+ok(/html,\s*body\s*\{[^}]*width:\s*480px[^}]*min-width:\s*480px/.test(popupCss),
+  'html 与 body 同时写死 480px 绝对宽度（Chrome 按 body 尺寸定 popup 宽度）');
+ok(/\.app\s*\{[^}]*width:\s*100%/.test(popupCss) &&
+  !/\.app\s*\{[^}]*max-width:\s*26rem/.test(popupCss),
+  '弹窗容器不再只靠 max-width 约束宽度');
+ok(/@media\s*\(pointer:\s*coarse\)\s*and\s*\(hover:\s*none\)\s*\{\s*html,\s*body\s*\{[^}]*width:\s*100%/.test(popupCss),
+  '触屏分支把宽度交还浏览器外壳，防止手机水平溢出');
+ok(!/@media[^{]*\bmax-width[^{]*\{\s*(html|body)\s*\{/.test(popupCss),
+  '防回归：禁止用视口宽度媒体查询重置 html/body 宽度（会锁死在首帧窄视口）');
+ok(!/width:\s*[^;}]*\d+vw/.test(popupCss),
+  '弹窗宽度不依赖 vw（桌面 popup 视口由内容反推，避免循环依赖）');
+ok(/@media\s*\(pointer:\s*coarse\)\s*\{/.test(popupCss) &&
+  !/@media\s*\(pointer:\s*coarse\)\s*,/.test(popupCss),
+  '触屏放大样式只按输入方式判定，首帧窄视口的桌面不再误触');
+var popupJsSrc = fs.readFileSync(path.join(ROOT, 'src/popup/popup.js'), 'utf8');
+ok(/lockPopupWidth/.test(popupJsSrc) && /root\.style\.width/.test(popupJsSrc) &&
+  /document\.body\.style\.width/.test(popupJsSrc),
+  '弹窗有行内样式宽度兜底，覆盖 CSS 首帧之外的取样时机');
+ok(/matchMedia\('\(pointer:\s*coarse\)\s*and\s*\(hover:\s*none\)'\)/.test(popupJsSrc) &&
+  /window\.screen\.width/.test(popupJsSrc),
+  '宽度兜底按输入方式与物理屏幕判定平台，不依赖视口宽度');
 var optCss = fs.readFileSync(path.join(ROOT, 'src/options/options.css'), 'utf8');
 ok(/min-width:\s*900px/.test(optCss) && /pointer:\s*coarse/.test(optCss), '设置页含桌面与触屏断点');
 ok(/data-nav/.test(optHtml) && /class="table-scroll"/.test(optHtml), '设置页含分区导航与表格横向滚动容器');
