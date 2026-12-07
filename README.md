@@ -2,7 +2,7 @@
 
 基于 **Manifest V3** 的 Chromium（Chrome / Edge）扩展：在期刊论文页一键提取 DOI 与引文元数据，复制 DOI 或规范化引文文本。面向生物医药 / 化学领域，内置 Nature、Science、Cell、ACS、Springer、Wiley、Elsevier(ScienceDirect) 等站点规则、**13 种引文格式**（含 Nature / Science / Cell / ACS / Angewandte / RSC / PNAS / Vancouver），并支持**导入 CSL 样式文件**扩展任意期刊格式与**可配置站点规则**。
 
-> 交付状态：可直接「加载已解压的扩展程序」运行（当前 **v1.1.0**）；Node 验证用例 **213/213 通过**，项目静态自检 **41/41 通过**，真实 Chrome DOM 烟测 **12/12 通过**，真实 Nature Chemistry 页面逐层诊断通过。发布到商店属于对外动作，仅提供方案（见 `STORE_REVIEW.md`），需人工确认后执行。
+> 交付状态：可直接「加载已解压的扩展程序」运行（当前 **v1.1.1**，含 2026-12-07 作者清洗修复）；Node 验证用例 **227/227 通过**，项目静态自检 **41/41 通过**，真实 Chrome DOM 烟测 **12/12 通过**，真实 Nature Chemistry 页面逐层诊断通过。发布到商店属于对外动作，仅提供方案（见 `STORE_REVIEW.md`），需人工确认后执行。
 
 
 
@@ -18,7 +18,7 @@
    - 页面右键菜单「复制本页论文 DOI / 引文」；
    - 单击图标打开弹窗；设置页可管理站点规则与偏好。
 5. 图标资源随仓库提供，也可用 `scripts/make_icons.py` 重新生成（纯 Python 标准库，无需 Pillow）：`python scripts/make_icons.py`（Windows 可用 `C:/Python313/python.exe scripts/make_icons.py`）。
-6. **从旧版本升级**：在 `chrome://extensions` 点击扩展卡片上的「刷新」图标，然后重新打开论文页；已注入的旧内容脚本不会自动替换。v1.0.2 起，未被手工编辑过的内置规则会随版本自动更新。v1.1.0 新增的 CSL 引擎会随刷新注入；已导入的样式保存在 `storage.local`，刷新不会丢失。
+6. **从旧版本升级**：在 `chrome://extensions` 点击扩展卡片上的「刷新」图标，然后重新打开论文页；已注入的旧内容脚本不会自动替换。v1.0.2 起，未被手工编辑过的内置规则会随版本自动更新。v1.1.0 新增的 CSL 引擎会随刷新注入；已导入的样式保存在 `storage.local`，刷新不会丢失。v1.1.1 的作者清洗与内置规则更新同样在刷新后生效。
 
 > 白名单内站点由 `content_scripts` 在 `document_idle` 自动注入；白名单外站点由 `activeTab` + `scripting.executeScript` 在**点击扩展图标**（用户手势）时按需注入，因此不需要 `<all_urls>`。
 
@@ -32,7 +32,7 @@
 | `src/background/service-worker.js` | 事件驱动后台：命令 / 右键 / 徽章 / 可选 Crossref 补全 / 离屏剪贴板 |
 | `src/content/00-namespace.js` | 扩展私有命名空间 + 解析层优先级常量 |
 | `src/content/10-model.js` | 引文记录模型（含 `journalAbbr`）、字段合并（首个非空值获胜）、来源追溯、置信度 |
-| `src/content/20-normalize.js` | DOI / 作者 / 年份 / 卷期页 / 标题 / 期刊缩写规范化（纯函数） |
+| `src/content/20-normalize.js` | DOI / 作者 / 年份 / 卷期页 / 标题 / 期刊缩写规范化；作者 ORCID / `na1` / 单位上标清洗（纯函数） |
 | `src/content/30-readers.js` | DOM → 纯 JSON 快照；参考文献区排除；`doi`/`url` 字段链接取 href |
 | `src/content/40-parsers.js` | 8 层解析器 + 分级 DOI 兜底（纯函数，可 Node 测试） |
 | `src/content/50-site-rules.js` | 9 条内置规则（DOI 统一前置声明式 meta）+ 主机匹配 + 规则校验 |
@@ -45,11 +45,12 @@
 | `src/options/{options.html,options.css,options.js}` | 设置页：偏好 + 站点规则 + **CSL 样式导入 / 预览 / 设为默认 / 删除 / 清空** + 配置导入导出 |
 | `src/offscreen/{clipboard.html,clipboard.js}` | 离屏文档，仅供 service worker 写剪贴板 |
 | `assets/icon{16,32,48,128}.png` | 扩展图标 |
-| `doi-citation-copier.zip` | v1.1.0 可直接加载的分发包（仓库根目录同步提供，解压后按第 1 节操作） |
-| `scripts/{make_icons.py,build_live_fixture.py}` | 图标生成；真实页面 HTML → 结构化快照夹具 |
+| `doi-citation-copier.zip` | v1.1.1 可直接加载的分发包（仓库根目录同步提供，解压后按第 1 节操作） |
+| `scripts/{make_icons.py,build_live_fixture.py,build_author_fixture.js}` | 图标生成；真实页面 HTML → 结构化快照夹具（DOI / 作者两例） |
 | `tests/{run-tests.js,fixtures.js,html-scanner.js,check-project.js,repro-nature.js,browser-smoke.js}` | 验证用例、项目自检、逐层诊断、真实 Chrome DOM 烟测 |
 | `tests/csl/*.csl` | 11 个官方 CSL 样式夹具（10 独立 + 1 依赖），用于引擎离线回归 |
-| `tests/live/nature-s41557-026-02249-9.json` | 2026-11-27 真实 Nature Chemistry 页面快照（线上缺陷回归夹具） |
+| `tests/live/nature-s41557-026-02249-9.json` | 2026-11-27 真实 Nature Chemistry 页面快照（DOI 线上缺陷回归夹具） |
+| `tests/live/springer-nature-s41586-026-11141-y.json` | 2026-12-07 真实 Springer Nature 页面快照（作者 ORCID / `na1` 清洗回归夹具） |
 | `STORE_REVIEW.md` | 商店审核自检、权限理由、隐私政策草案、烟测清单 |
 | `LICENSE` | MIT 许可证（Copyright (c) 2026 hkmambo），第三方 CSL 夹具的 CC BY-SA 例外见第 10 节 |
 
@@ -203,17 +204,17 @@
 ## 7. 验证用例
 
 ```bash
-node tests/run-tests.js        # 213 项：13 个出版社夹具 + 真实页面回归 + 13 种格式 + 官方 CSL 样式 + 规则/样式存储
+node tests/run-tests.js        # 227 项：13 个出版社夹具 + 两个真实页面回归 + 作者清洗 + 13 种格式 + 官方 CSL 样式 + 规则/样式存储
 node tests/check-project.js    # 41 项：清单、文件引用、CSP、权限最小化、CSL 导入链路、JS 语法
 node tests/repro-nature.js     # 真实 Nature 页面逐层诊断（含 v1.0.0 缺陷对照）
 node tests/browser-smoke.js    # 真实 Chrome headless DOM 烟测 12 项（无 Chrome 则自动 SKIP）
 ```
 
-已执行结果（v1.1.0）：`run-tests.js` 通过 213 / 失败 0；`check-project.js` 通过 41 / 失败 0；`repro-nature.js` 输出 DOI `10.1038/s41557-026-02249-9`、置信度 1.00；`browser-smoke.js` 通过 12 / 失败 0。
+已执行结果（v1.1.1）：`run-tests.js` 通过 227 / 失败 0；`check-project.js` 通过 41 / 失败 0；`repro-nature.js` 输出 DOI `10.1038/s41557-026-02249-9`、置信度 1.00；`browser-smoke.js` 通过 12 / 失败 0。
 
-`tests/html-scanner.js` 用轻量 HTML 扫描器构造与生产环境同形状的纯 JSON 快照，因此无需 jsdom。**真实页面回归夹具**由 `scripts/build_live_fixture.py` 从 curl 保存的原始 HTML 生成（`tests/live/nature-s41557-026-02249-9.json`），保留 196 个 meta、150 个链接与 110 条参考文献锚文本污染，可在 Node 端离线复现线上问题。`tests/browser-smoke.js` 用该夹具的 meta 加 Nature 参考文献 DOM 结构重建页面，内联内容脚本后调用本机 Chrome `--headless --dump-dom`，验证 `querySelectorAll` / `closest` / 参考文献剔除 / `cloneNode` 等真实 DOM 行为，并额外验证 **CSL 校验与渲染、内置 Nature / ACS 格式**在真实浏览器内可用；无需 Playwright 或联网。**扩展安装后的端到端人工烟测仍需执行**（清单见 `STORE_REVIEW.md` 第 6 节）。
+`tests/html-scanner.js` 用轻量 HTML 扫描器构造与生产环境同形状的纯 JSON 快照，因此无需 jsdom。**真实页面回归夹具**由 `scripts/build_live_fixture.py` 从 curl 保存的原始 HTML 生成（`tests/live/nature-s41557-026-02249-9.json`），保留 196 个 meta、150 个链接与 110 条参考文献锚文本污染，可在 Node 端离线复现线上问题。**作者清洗夹具**由 `scripts/build_author_fixture.js` 从 2026-12-07 抓取的 Springer Nature 页面生成（`tests/live/springer-nature-s41586-026-11141-y.json`），同时保留修复后规则命中的 12 条 `data-test="author-name"` 锚文本与旧规则命中的 13 段整段 `li` 脏文本（含 ORCID、`na1`、单位上标），分别验证规则层与通用清洗层。`tests/browser-smoke.js` 用该夹具的 meta 加 Nature 参考文献 DOM 结构重建页面，内联内容脚本后调用本机 Chrome `--headless --dump-dom`，验证 `querySelectorAll` / `closest` / 参考文献剔除 / `cloneNode` 等真实 DOM 行为，并额外验证 **CSL 校验与渲染、内置 Nature / ACS 格式**在真实浏览器内可用；无需 Playwright 或联网。**扩展安装后的端到端人工烟测仍需执行**（清单见 `STORE_REVIEW.md` 第 6 节）。
 
-覆盖要点：Nature / Science / Cell / ACS / Springer(DC) / Wiley(JSON-LD @graph) / Elsevier(正文 DOI 兜底) / 通用站点 / 站点规则覆盖 / microdata / 参考文献 DOI 防误判 / 空页面负例 / **13 种内置引文格式** / **11 个官方 CSL 样式夹具（10 独立 + 1 依赖）** / **CSL 引擎 XML 安全与格式分发** / Crossref 只补缺失字段 / `%2F` 编码 / 查询参数粘连 / 脏值隔离 / DOI 纠偏 / 规则存储合并与升级迁移 / **`storage.local` CSL 样式增删改与备份恢复**。
+覆盖要点：Nature / Science / Cell / ACS / Springer(DC) / Wiley(JSON-LD @graph) / Elsevier(正文 DOI 兜底) / 通用站点 / 站点规则覆盖 / microdata / 参考文献 DOI 防误判 / 空页面负例 / **13 种内置引文格式** / **11 个官方 CSL 样式夹具（10 独立 + 1 依赖）** / **CSL 引擎 XML 安全与格式分发** / Crossref 只补缺失字段 / `%2F` 编码 / 查询参数粘连 / 脏值隔离 / DOI 纠偏 / 规则存储合并与升级迁移 / **`storage.local` CSL 样式增删改与备份恢复** / **Springer Nature 作者 ORCID / `na1` / 单位上标清洗（新规则锚文本 + 旧规则整段 li 双路径）**。
 
 ### 7.1 v1.0.1 线上缺陷修复（Nature Portfolio）
 
@@ -274,6 +275,17 @@ node tests/browser-smoke.js    # 真实 Chrome headless DOM 烟测 12 项（无 
 
 **夹具说明**：`tests/csl/` 保留 11 个官方样式（10 个独立 + 1 个依赖 `icmje-dependent.csl` 用于验证「依赖样式被拒绝并提示父样式」）。直接猜测 URL 下载的 `vancouver.csl`、`new-england-journal-of-medicine.csl` 等均返回 404，改通过 GitHub tree API 定位真实路径，用 `elsevier-vancouver.csl` / `american-medical-association.csl` 作为医学独立样式夹具。RSC 官方样式本身按规范省略文章标题，ACS 使用 Title Case，相关断言据此按规范放宽。
 
+### 7.4 作者字段清洗（v1.1.1，2026-12-07，Springer Nature）
+
+用户反馈 `https://link.springer.com/article/10.1038/s41586-026-11141-y` 的作者被提取成 `Naixin Qian1 na1 ,`、`Xin Gao ORCID: orcid.org/0000-0002-0911-36561 ,` 这类脏串。抓取真实页面核对后确认：**页面 `citation_author` meta 是干净的**（`Qian, Naixin` 等 12 条），问题出在站点规则读取了整段 `<li>` 的 `textContent`，把 ORCID 链接、单位上标与 `na1`（共同第一作者脚注）一起当成姓名；而合并策略「首个非空值获胜」让脏值挡住了干净的 meta。
+
+| 层 | 修改 | 效果 |
+|---|---|---|
+| 站点规则（`50-site-rules.js`） | nature / springer 的 `authors` 选择器由 `ul.c-article-author-list li` 改为 `a[data-test='author-name']` 优先，`meta[name='citation_author']` 兜底 | 直接命中纯姓名锚文本，不再读到 ORCID / 脚注 |
+| 通用清洗（`20-normalize.js`） | 新增 `cleanAuthorName()`：删 ORCID 标记与 URL、`naN` 脚注、单位上标编号、尾随 `, & …`、省略号占位；保留连字符姓名与中文姓名 | 任何站点规则读到整段文本时也能兜底，无需逐站改规则 |
+
+两条路径都有真实页面回归断言：新规则命中 12 位作者、旧规则整段 `li` 文本同样还原为 12 位作者，且所有姓名不含 `ORCID` / `naN` / 数字 / `&`。测试数由 213 增至 **227**。此修复作为补丁版本 **v1.1.1** 发布，未新增任何权限。
+
 ---
 
 ## 8. 关键假设与限制（务必阅读）
@@ -307,7 +319,7 @@ node tests/browser-smoke.js    # 真实 Chrome headless DOM 烟测 12 项（无 
 
 ## 10. 仓库与第三方许可
 
-- **源码仓库**：<https://github.com/hkmambo/doi-citation-copier>，包含 v1.1.0 完整源码、测试、文档、图标及根目录的 `doi-citation-copier.zip` 分发包。克隆后可直接执行第 7 节的四套验证用例。
+- **源码仓库**：<https://github.com/hkmambo/doi-citation-copier>，包含 v1.1.1 完整源码、测试、文档、图标及根目录的 `doi-citation-copier.zip` 分发包。克隆后可直接执行第 7 节的四套验证用例。
 - **项目许可**：**MIT**（见仓库根目录 `LICENSE`，Copyright (c) 2026 hkmambo）。MIT 授予源码与文档的复用、修改与再分发权利；`tests/csl/*.csl` 等第三方夹具按下列 CC BY-SA 条款单独处理，不在 MIT 授权范围内。
 - **第三方 CSL 样式夹具**：`tests/csl/*.csl` 共 11 个文件来自官方仓库 <https://github.com/citation-style-language/styles>，按 **CC BY-SA** 许可提供，**仅用于本地回归测试**，不参与扩展运行时、不随 Chrome Web Store 分发包发布；版权归各自作者与 CSL 项目所有。
 - **图标**：`assets/icon{16,32,48,128}.png` 由 `scripts/make_icons.py`（纯标准库）生成并随仓库提供。

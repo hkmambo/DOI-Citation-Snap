@@ -2,7 +2,7 @@
  * 运行： node tests/run-tests.js
  * 覆盖：六层解析 × 7 类出版社夹具、站点规则优先级、参考文献 DOI 防误判、
  *       DOI 规范化、主机匹配、规则校验、五种引文格式、置信度、
- *       站点规则存储合并与版本迁移（v1.0.2）。
+ *       站点规则存储合并与版本迁移（v1.0.2）、Springer Nature 作者 ORCID/na1 清洗（2026-12-07）。
  */
 'use strict';
 
@@ -102,6 +102,13 @@ eq(N.buildPages('12', '20', ''), '12–20', '起止页合并');
 eq(N.buildPages('', '', '12-20'), '12–20', '连字符页码统一为 en dash');
 eq(N.parseAuthors(['John Smith'], 'last-first')[0], 'Smith, John', '无逗号姓名按配置重排');
 eq(N.parseAuthors(['张三'], 'auto')[0], '张三', '中文姓名保持原样');
+eq(N.parseAuthors(['Xin Gao ORCID: orcid.org/0000-0002-0911-3656 1 ,'], 'auto')[0],
+  'Xin Gao', 'ORCID 标记与单位编号被清洗');
+eq(N.parseAuthors(['Naixin Qian 1 na1 ,'], 'auto')[0], 'Naixin Qian', 'na1 共同第一作者脚注被清洗');
+eq(N.parseAuthors(['Ruoqi Zhao 2 , 3 na1 ,'], 'auto')[0], 'Ruoqi Zhao', '多个上标编号被清洗');
+eq(N.parseAuthors(['Teresa Head-Gordon ORCID: orcid.org/0000-0003-0025-8987 2 , 3 , 7 &'], 'auto')[0],
+  'Teresa Head-Gordon', '连字符姓名与结尾与号保持完整');
+eq(N.parseAuthors(['…'], 'auto').length, 0, '省略号占位不产出作者');
 eq(N.cleanTitle('Some title | Nature'), 'Some title', '去除站点名后缀');
 eq(N.cleanTitle('Plain title'), 'Plain title', '普通标题不被截断');
 eq(N.cleanDoi('https://doi.org/10.1038%2Fs41557-026-02249-9'),
@@ -200,6 +207,35 @@ eq(liveOut.data.pages, '1694–1707', '真实页面页码');
 eq(liveOut.confidence.value, 1, '完整记录置信度 1.00');
 ok((live.domValues.doi || []).length > 100 && live.domValues.doi[0] === 'Article',
   '夹具保留了 110 条参考文献锚文本污染（用于复现历史缺陷）');
+
+section('真实页面回归：Springer Nature s41586-026-11141-y 作者清洗');
+var springer = require('./live/springer-nature-s41586-026-11141-y.json');
+var springerHost = DC.Extractor.hostFromUrl(springer.url);
+function extractWithAuthors(authors) {
+  var s = Object.assign({}, springer, {
+    domValues: Object.assign({}, springer.domValues, { authors: authors })
+  });
+  return DC.Extractor.extract(s, {
+    prefs: Object.assign({}, DC.Storage.DEFAULT_PREFS),
+    rules: DC.SiteRules.DEFAULT_RULES,
+    rule: DC.SiteRules.pickRule(springerHost, DC.SiteRules.DEFAULT_RULES),
+    host: springerHost
+  });
+}
+function cleanNames(list) {
+  return list.every(function (a) { return !/ORCID|orcid\.org|na\d|\d|&|…/.test(a); });
+}
+var springerOut = extractWithAuthors(springer.domValues.authors);
+eq(springerOut.data.doi, '10.1038/s41586-026-11141-y', '真实页面 DOI');
+eq(springerOut.data.authors.length, 12, '新规则命中 12 位作者');
+eq(springerOut.data.authors[0], 'Naixin Qian', '首作者姓名干净');
+ok(cleanNames(springerOut.data.authors), '所有作者均无 ORCID / 脚注 / 编号');
+var legacyOut = extractWithAuthors(springer.authorListTexts);
+eq(legacyOut.data.authors.length, 12, '旧规则整段 li 脏文本仍得到 12 位作者');
+eq(legacyOut.data.authors[0], 'Naixin Qian', '通用清洗兜底还原首作者');
+ok(cleanNames(legacyOut.data.authors), '整段 li 中的 ORCID / na1 / 单位编号被清除');
+ok(springer.authorListTexts.some(function (t) { return /ORCID/.test(t); }), '夹具保留真实 ORCID 污染');
+ok(springer.authorListTexts.some(function (t) { return /na1/.test(t); }), '夹具保留真实 na1 脚注');
 
 section('脏值隔离与 DOI 纠偏');
 var dirtyPart = DC.Parsers.fromSiteRule({

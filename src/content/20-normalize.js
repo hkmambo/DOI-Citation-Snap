@@ -107,6 +107,33 @@
     return m ? m[1] : '';
   }
 
+  /* Springer Nature 作者列表的 textContent 会混入排版噪声：
+   *   "Xin Gao ORCID: orcid.org/0000-0002-0911-3656 1 ,"
+   *   "Naixin Qian 1 na1 ,"    （na1 = 共同第一作者脚注）
+   *   "Teresa Head-Gordon ORCID: orcid.org/... 2 , 3 , 7 &"
+   * 其中 ORCID 链接、单位编号、na1 脚注、结尾的 ,/& 都不是姓名。
+   * 这里只做保守清洗：删标识符/脚注/尾随标点，不动姓名本身。 */
+  function cleanAuthorName(s) {
+    var n = collapse(decodeEntities(s));
+    if (!n) return '';
+    // "…" / "et al." 是作者列表的省略占位，不是作者
+    if (/^(?:et al\.?|等|…|\.\.\.)$/i.test(n)) return '';
+    // ORCID 标记与 URL（ORCID 末位可能是 X；后面粘连的编号一并吞掉）
+    n = n.replace(/\bORCID\s*:\s*/gi, '');
+    n = n.replace(/orcid\.org\/[0-9X-]+/gi, '');
+    n = n.replace(/https?:\/\/[^\s]*orcid\.org\/\S+/gi, '');
+    // 共同第一作者脚注：na1 / na2 ...
+    n = n.replace(/\bna\d+\b/gi, '');
+    // 单位上标编号： 1 / 2 , 3 / 7，含空格分隔的连续编号
+    n = n.replace(/\s+\d+\b(?:\s*[,，]?\s*\d+\b)*/g, '');
+    // 紧贴姓氏的上标数字：Qian1 → Qian（前面已删 naN，不会误伤）
+    n = n.replace(/([A-Za-z])\d+\b/g, '$1');
+    // 尾随的 et al. / 等 / 分隔符 / 与号 / 省略号
+    n = n.replace(/[,，]?\s*(?:et al\.?|等)\s*$/i, '');
+    n = n.replace(/[\s,，;&…]+$/g, '');
+    return collapse(n);
+  }
+
   /* 作者统一为「规范字符串」：优先 "Family, Given"；无逗号时保留原样
    * （中文姓名、团体作者不应被强行拆分）。 */
   function parseAuthors(list, order) {
@@ -125,6 +152,7 @@
       } else {
         name = collapse(decodeEntities(item));
       }
+      name = cleanAuthorName(name);
       if (!name) return;
       name = name.replace(/\s*[,，]\s*(?:et al\.?|等)\s*$/i, '').trim();
       if (name.indexOf(',') === -1 && order === 'last-first') {
@@ -214,6 +242,7 @@
     articleIdFromUrl: articleIdFromUrl,
     doiFromUrl: doiFromUrl,
     parseYear: parseYear,
+    cleanAuthorName: cleanAuthorName,
     parseAuthors: parseAuthors,
     cleanTitle: cleanTitle,
     cleanJournal: cleanJournal,

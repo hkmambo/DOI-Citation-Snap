@@ -14,10 +14,10 @@
     {
       id: 'nature', label: 'Nature Portfolio', host: 'nature.com', priority: 90,
       enabled: true, builtin: true, verified: false,
-      notes: '2026-11-27 实测 s41557-026-02249-9：citation_*/prism.*/dc.identifier/<meta name="doi"> 齐全；页面没有 a[data-track-action="view doi"]，而 a[href*="doi.org"] 的 110 条链接全部位于 <section data-title="References"> 参考文献区。DOI 一律以 meta 为准，链接只作兜底。',
+      notes: '2026-11-27 实测 s41557-026-02249-9：citation_*/prism.*/dc.identifier/<meta name="doi"> 齐全；页面没有 a[data-track-action="view doi"]，而 a[href*="doi.org"] 的 110 条链接全部位于 <section data-title="References"> 参考文献区。DOI 一律以 meta 为准，链接只作兜底。2026-12-07 实测 s41586-026-11141-y：整段 li 文本混有 ORCID/na1/单位编号，作者只取 data-test="author-name" 锚文本，meta 兜底。',
       selectors: {
         title: ["h1.c-article-title", "h1[data-test='article-title']", "meta[name='citation_title']"],
-        authors: ["ul.c-article-author-list li", "[data-test='author-name']", "meta[name='citation_author']"],
+        authors: ["[data-test='author-name']", "meta[name='citation_author']"],
         journal: ["[data-test='journal-title']", "a[data-test='journal-link']", "meta[name='citation_journal_title']"],
         year: ["time[itemprop='datePublished']", "meta[name='citation_publication_date']"],
         volume: ["[data-test='volume']", "meta[name='citation_volume']"],
@@ -86,7 +86,7 @@
     {
       id: 'springer', label: 'SpringerLink', host: 'springer.com', priority: 85,
       enabled: true, builtin: true, verified: false,
-      notes: 'link.springer.com 的 citation_* / DC 标签较全；标题 h1.c-article-title。',
+      notes: 'link.springer.com 的 citation_* / DC 标签较全；标题 h1.c-article-title。2026-12-07 实测 s41586-026-11141-y（Nature）：ul.c-article-author-list li 的 textContent 带 ORCID 链接、na1 共同第一作者脚注与单位上标，作者改取 data-test="author-name" 锚文本；通用层 parseAuthors() 另有保守清洗兜底。',
       selectors: {
         title: ["h1.c-article-title", "h1.ArticleTitle", "meta[name='citation_title']"],
         authors: ["ul.c-article-author-list li", "a[data-test='author-name']", "meta[name='citation_author']"],

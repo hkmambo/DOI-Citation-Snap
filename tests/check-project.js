@@ -86,7 +86,7 @@ ok(/id="cslFileInput"[^>]*accept="[^"]*\.csl/.test(optionsHtml), '设置页提�
 ok(/id="cslFileInput"[^>]*\bmultiple\b/.test(optionsHtml), '设置页支持一次导入多个 CSL 文件');
 var storageSrc = fs.readFileSync(path.join(ROOT, 'src/shared/storage.js'), 'utf8');
 ok(/chrome\.storage\.local/.test(storageSrc), 'CSL 样式存于 storage.local（规避 sync 8KB/项配额）');
-ok(manifest.version === '1.1.0', '版本号已更新为 1.1.0');
+ok(manifest.version === '1.1.1', '版本号已更新为 1.1.1');
 
 console.log('\n── 扩展页 HTML：外部脚本 / 无内联脚本');
 ['src/popup/popup.html', 'src/options/options.html', 'src/offscreen/clipboard.html'].forEach(function (rel) {
