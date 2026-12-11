@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Citation Snap · popup 设计稿对比</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root { --s: .66; }
+  html, body { width: auto; min-width: 0; max-width: none; }
+  body { background: var(--paper); color: var(--ink); font: 14px/1.6 var(--font-body); }
+
+  .top {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px;
+    padding: 14px 28px; background: var(--surface);
+    border-bottom: 1px solid var(--rule);
+  }
+  .title { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+  .title b {
+    font-family: var(--font-display); font-size: 17px; font-weight: 600;
+    letter-spacing: -0.02em; color: var(--seal-deep);
+  }
+  .title span { font: 11px/1 var(--font-mono); color: var(--ink-faint); letter-spacing: .04em; }
+
+  .ctrl { display: flex; align-items: center; gap: 8px; }
+  .ctrl > label { font-size: 12px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 6px; }
+  select {
+    font-size: 12px; padding: 4px 6px; border: 1px solid var(--rule-strong);
+    border-radius: var(--r-sm); background: var(--surface); color: var(--ink);
+    color-scheme: light;
+  }
+  .seg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: var(--r-sm); overflow: hidden; }
+  .seg button {
+    font-size: 12px; padding: 5px 10px; border: 0; background: var(--surface);
+    color: var(--ink-soft); transition: background 180ms, color 180ms;
+  }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button:hover { color: var(--ink); }
+  .seg button.on { background: var(--seal-wash); color: var(--seal-deep); font-weight: 600; }
+  .chk input { accent-color: var(--seal); }
+
+  .stage {
+    display: flex; align-items: flex-start; gap: 28px;
+    padding: 24px 28px 48px; overflow-x: auto;
+  }
+  .shot { flex: none; width: calc(480px * var(--s)); margin: 0; transition: opacity 180ms; }
+  .shot.dim { opacity: .38; }
+
+  .frame {
+    width: calc(480px * var(--s));
+    height: calc(870px * var(--s));
+    overflow: hidden;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    background: var(--paper);
+    box-shadow: 0 10px 28px oklch(0.28 0.017 60 / 0.10), 0 1px 0 oklch(0.28 0.017 60 / 0.06);
+  }
+  /* 各稿默认高度（子页会回传精确高度覆盖它） */
+  .shot[data-plan="b"] .frame { height: calc(889px * var(--s)); }
+  .shot[data-plan="c"] .frame { height: calc(676px * var(--s)); }
+  body.panel .frame { height: calc(982px * var(--s)); }
+  body.panel .shot[data-plan="b"] .frame { height: calc(999px * var(--s)); }
+  body.panel .shot[data-plan="c"] .frame { height: calc(782px * var(--s)); }
+  .frame iframe {
+    display: block; width: 480px; height: 1000px; border: 0;
+    transform: scale(var(--s)); transform-origin: 0 0;
+  }
+
+  figcaption { margin-top: 12px; }
+  figcaption b { display: block; font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+  .tags li {
+    font: 11px/1.5 var(--font-mono); letter-spacing: .02em;
+    padding: 2px 6px; border: 1px solid var(--rule); border-radius: 3px;
+    background: var(--surface); color: var(--ink-soft);
+  }
+  figcaption p { margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: var(--ink-soft); }
+
+  .note {
+    padding: 0 28px 40px; font-size: 12px; line-height: 1.8; color: var(--ink-faint);
+    max-width: 900px;
+  }
+  .note code { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shot, .seg button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <b>Citation Snap</b>
+    <span>popup 设计稿 · 480px · v1.4.0</span>
+  </div>
+
+  <div class="ctrl">
+    <label for="plan">方案</label>
+    <div class="seg" id="plan">
+      <button type="button" data-plan="all" class="on">全部</button>
+      <button type="button" data-plan="a">A</button>
+      <button type="button" data-plan="b">B</button>
+      <button type="button" data-plan="c">C</button>
+    </div>
+  </div>
+
+  <div class="ctrl">
+    <label for="theme">主题</label>
+    <select id="theme">
+      <option value="classic">classic 暖纸朱砂</option>
+      <option value="blue">blue 靛青</option>
+      <option value="green">green 苔绿</option>
+      <option value="violet">violet 紫</option>
+      <option value="graphite">graphite 石墨</option>
+    </select>
+  </div>
+
+  <div class="ctrl">
+    <label for="lang">语言</label>
+    <div class="seg" id="lang">
+      <button type="button" data-lang="zh" class="on">中文</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+
+  <div class="ctrl">
+    <label class="chk"><input type="checkbox" id="panel"> 展开置信度</label>
+    <label class="chk"><input type="checkbox" id="empty"> 演示空值态</label>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <figure class="shot" data-plan="a">
+    <div class="frame"><iframe id="fa" title="方案 A 素纸直排"></iframe></div>
+    <figcaption>
+      <b>A · 素纸直排「编辑台」</b>
+      <ul class="tags">
+        <li>零卡片</li><li>衬线标题 19</li><li>圆点灯</li><li>横排标签条</li>
+      </ul>
+      <p>纯纸面直排，细线分栏，靠留白与编号建立节奏。13 种格式压成一条横排标签条，未选中项视觉省略、选中项完整显示并自动滚入视野，靠 ←/→/Home/End 与滚轮遍历。</p>
+    </figcaption>
+  </figure>
+
+  <figure class="shot" data-plan="b">
+    <div class="frame"><iframe id="fb" title="方案 B 柔纸分组"></iframe></div>
+    <figcaption>
+      <b>B · 柔纸分组「卡片台」</b>
+      <ul class="tags">
+        <li>双卡片</li><li>统一 14px</li><li>光晕灯</li><li>格式下拉</li><li>可拖拽字段框</li><li>可拖拽引文框</li><li>6 行 · 数字字段两两合并</li><li>引文复制在卡头</li><li>悬停提示</li>
+      </ul>
+      <p>两张卡片、两级纸面明度建立秩序，卡片间只用留白分隔。卡头左侧是模块名「元数据 / 引文」，右侧是置信度光晕灯，居右对齐操作轴。DOI / 标题 / 作者 / 期刊 4 个字段是可拖拽调高的只读字段框，无边框无底色、默认高度即全文，拖过之后不再回弹；年代 / 卷 / 期 / 页码 两两并成两行（各占半宽、各自带复制按钮），卡片 1 从 8 行压到 6 行；8 个值与引文同规格（14px / 1.6 / 正文族），一律不加粗。卡片 2 内自上而下是下拉 → 引文槽：「复制引文」不再是大按钮，改成卡头右侧的图标按钮，与卡片 1 右侧的置信度灯同一条右对齐轴（右缘 435 完全重合）；引文槽用下沉底色加左侧 2px 竖线做「输出槽」区分，同样是可拖拽只读框、默认展示全文（不再 3 行截断）。13 种格式收进一个原生下拉（4 组 optgroup）。下拉闭合态的长名由浏览器视觉裁剪，全文仍在 <code>title</code>、预览与复制里。所有纯图标控件都有悬停提示：页眉齿轮显示「设置」，置信度灯显示「置信度 0.87 · 完整」，卡头复制按钮显示「复制引文」，页脚帮助 / 反馈各显示其名。卡片内与页眉的提示一律向左侧弹出（这些控件贴 480 右缘）；页脚两颗图标只隔 2px，向左弹会压住邻居、向上弹又只剩 29px 空带，所以提示统一挂在图标组左侧、由 <code>:has()</code> 切换文案。不画箭头、不写引导句；灯展开详情时提示自动收起，触屏设备不出提示，减少动效设置下不淡入。</p>
+    </figcaption>
+  </figure>
+
+  <figure class="shot" data-plan="c">
+    <div class="frame"><iframe id="fc" title="方案 C 密排数据"></iframe></div>
+    <figcaption>
+      <b>C · 密排数据「检视台」</b>
+      <ul class="tags">
+        <li>连续标签脊</li><li>mono 数值右对齐</li><li>信号格灯</li><li>原生 select</li>
+      </ul>
+      <p>密排检视台：左侧连续数据脊、年卷期页右对齐成列，全屏高度最省。格式用原生 select，闭合态只显示当前项与 <code>13</code>。<strong>已知边界：</strong>原生 select 弹出层由系统绘制，不继承主题令牌（本稿只画闭合态）。</p>
+    </figcaption>
+  </figure>
+</main>
+
+<p class="note">
+  三张稿均为纯静态 HTML/CSS/原生 JS，无框架、无构建、无 CDN、无网络字体。固定 480px 宽（内容区 432px），无任何视口宽度断点。
+  每张稿支持 <code>?theme=classic|blue|green|violet|graphite</code>、<code>?lang=zh|en</code>、<code>?panel=open</code>、<code>?empty=1</code>，本页顶部控制条即通过改写这三个 iframe 的 URL 参数生效。
+  置信度灯可点击 / Enter / Space 展开，Escape 收起；8 个字段与主按钮点击后图标转为勾（800ms），空值行按钮禁用。
+</p>
+
+<script>
+(function () {
+  "use strict";
+  var S = 0.66;
+  var state = { plan: "all", theme: "classic", lang: "zh", panel: false, empty: false };
+  var files = { a: "a.html", b: "b.html", c: "c.html" };
+
+  function urlFor(k) {
+    var q = ["theme=" + state.theme, "lang=" + state.lang];
+    if (state.panel) q.push("panel=open");
+    if (state.empty) q.push("empty=1");
+    return files[k] + "?" + q.join("&");
+  }
+  function load() {
+    Object.keys(files).forEach(function (k) {
+      var el = document.getElementById("f" + k);
+      if (el) el.src = urlFor(k);
+    });
+  }
+
+  /* 子页面回传实际高度，弹窗边界贴合内容 */
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.cs !== "height" || !d.h || !d.k) return;
+    var fr = document.getElementById("f" + d.k);
+    if (fr && fr.parentNode) {
+      fr.parentNode.style.setProperty("height", Math.ceil(d.h * S) + "px", "important");
+    }
+  });
+
+  document.getElementById("theme").addEventListener("change", function () {
+    state.theme = this.value; load();
+  });
+  document.getElementById("panel").addEventListener("change", function () {
+    state.panel = this.checked;
+    document.body.classList.toggle("panel", state.panel);
+    load();
+  });
+  document.getElementById("empty").addEventListener("change", function () {
+    state.empty = this.checked; load();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#lang button"), function (b) {
+    b.addEventListener("click", function () {
+      state.lang = b.dataset.lang;
+      Array.prototype.forEach.call(document.querySelectorAll("#lang button"), function (x) {
+        x.classList.toggle("on", x === b);
+      });
+      load();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#plan button"), function (b) {
+    b.addEventListener("click", function () {
+      state.plan = b.dataset.plan;
+      Array.prototype.forEach.call(document.querySelectorAll("#plan button"), function (x) {
+        x.classList.toggle("on", x === b);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".shot"), function (f) {
+        f.classList.toggle("dim", state.plan !== "all" && f.dataset.plan !== state.plan);
+      });
+      if (state.plan !== "all") {
+        var el = document.querySelector('.shot[data-plan="' + state.plan + '"]');
+        if (el) el.scrollIntoView({ block: "nearest", inline: "center" });
+      }
+    });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

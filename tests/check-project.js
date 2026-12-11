@@ -86,7 +86,7 @@ ok(/id="cslFileInput"[^>]*accept="[^"]*\.csl/.test(optionsHtml), '设置页提�
 ok(/id="cslFileInput"[^>]*\bmultiple\b/.test(optionsHtml), '设置页支持一次导入多个 CSL 文件');
 var storageSrc = fs.readFileSync(path.join(ROOT, 'src/shared/storage.js'), 'utf8');
 ok(/chrome\.storage\.local/.test(storageSrc), 'CSL 样式存于 storage.local（规避 sync 8KB/项配额）');
-ok(manifest.version === '1.3.2', '版本号已更新为 1.3.2');
+ok(manifest.version === '1.4.0', '版本号已更新为 1.4.0');
 var nsSrc = fs.readFileSync(path.join(ROOT, 'src/content/00-namespace.js'), 'utf8');
 ok(nsSrc.indexOf("DC.version = '" + manifest.version + "'") !== -1,
   '内容脚本命名空间版本与 manifest 一致');
@@ -150,6 +150,24 @@ ok(dcUseLines.length > 0 && dcUseLines.every(function (n) { return n > aliasLine
 ok(fs.readFileSync(path.join(ROOT, 'src/shared/storage.js'), 'utf8').indexOf('DC.Storage = api') !== -1,
   'storage.js 挂载到共享命名空间');
 ok(updSrc.indexOf('DC.UpdateCheck = api') !== -1, 'update-check.js 挂载到共享命名空间');
+
+/* 代码审查修复：菜单国际化 / 离屏并发锁 / 清单兜底 / 后台任务收尾 */
+var popupJsGuard = fs.readFileSync(path.join(ROOT, 'src/popup/popup.js'), 'utf8');
+ok(!/title:\s*'[^']*[\u4e00-\u9fa5]/.test(swSrc), '后台右键菜单标题不再硬编码中文');
+ok(/MENU_ITEMS/.test(swSrc) && /DC\.I18n\.translate\(locale, item\.key\)/.test(swSrc),
+  '右键菜单文案查共享语言包');
+ok(/chrome\.i18n\.getUILanguage\(\)/.test(swSrc), '跟随系统时用浏览器 UI 语言判定菜单文案');
+ok(/chrome\.storage\.onChanged\.addListener/.test(swSrc) && /before === after/.test(swSrc),
+  '界面语言变化时重建右键菜单');
+ok(/var offscreenCreating = null;/.test(swSrc) && /if \(!offscreenCreating\)/.test(swSrc),
+  '离屏文档创建有并发 Promise 锁');
+ok(/Array\.isArray\(first\.js\)/.test(swSrc), '后台 CONTENT_FILES 读取有空值兜底');
+ok(!/\(chrome\.runtime\.getManifest\(\)\.content_scripts \|\| \[\]\)\[0\]\.js/.test(swSrc),
+  '后台不再在顶层直接解引用 content_scripts[0].js');
+ok(/withTimeout\(bgCheck, 5000\)/.test(swSrc), '快捷键 / 右键复制会给后台检测收尾窗口');
+ok(/Array\.isArray\(first\.js\)/.test(popupJsGuard), '弹窗 CONTENT_FILES 读取有空值兜底');
+ok(/清单缺少 content_scripts\[0\]\.js/.test(swSrc) && /清单缺少 content_scripts\[0\]\.js/.test(popupJsGuard),
+  '清单结构异常时给出明确错误而不是 TypeError');
 
 console.log('\n── UI 设计系统与响应式（视觉重构）');
 ok(exists('src/shared/ui.css'), '共享设计系统 ui.css 存在');

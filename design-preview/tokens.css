@@ -1,0 +1,144 @@
+/* design-preview/tokens.css —— 静态设计稿专用令牌副本
+ *
+ * 来源：src/shared/ui.css 的 :root / [data-theme] 语义令牌与基础重置。
+ * 只读复制，不改动原文件。设计稿仅 <link> 本文件，样式全部内联在 a/b/c.html。
+ * 全部取色为 OKLCH 或 CSS 变量，无任何十六进制色值。
+ */
+
+:root,
+[data-theme="classic"] {
+  color-scheme: light;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif SC", "Songti SC", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+  --t-xs: 0.6875rem;
+  --t-sm: 0.8125rem;
+  --t-base: 0.9375rem;
+  --t-lg: 1.0625rem;
+  --t-xl: 1.375rem;
+
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+
+  --r-sm: 5px;
+  --r-md: 10px;
+
+  --paper: oklch(0.975 0.008 75);
+  --surface: oklch(0.996 0.003 75);
+  --surface-sunk: oklch(0.948 0.010 72);
+  --ink: oklch(0.28 0.017 60);
+  --ink-soft: oklch(0.47 0.014 62);
+  --ink-faint: oklch(0.60 0.012 65);
+  --rule: oklch(0.875 0.012 72);
+  --rule-strong: oklch(0.755 0.018 68);
+
+  --seal: oklch(0.53 0.155 30);
+  --seal-deep: oklch(0.43 0.135 30);
+  --seal-wash: oklch(0.945 0.032 45);
+
+  --moss: oklch(0.52 0.10 155);
+  --moss-wash: oklch(0.94 0.028 155);
+  --ochre: oklch(0.60 0.11 72);
+  --ochre-wash: oklch(0.95 0.035 75);
+  --crimson: oklch(0.55 0.17 22);
+  --crimson-wash: oklch(0.95 0.030 22);
+
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur: 180ms;
+}
+
+[data-theme="blue"] {
+  --paper: oklch(0.972 0.012 248);
+  --surface: oklch(0.997 0.004 248);
+  --surface-sunk: oklch(0.941 0.018 248);
+  --ink: oklch(0.27 0.035 255);
+  --ink-soft: oklch(0.46 0.030 255);
+  --ink-faint: oklch(0.60 0.022 255);
+  --rule: oklch(0.875 0.020 248);
+  --rule-strong: oklch(0.755 0.035 248);
+  --seal: oklch(0.52 0.145 255);
+  --seal-deep: oklch(0.42 0.125 255);
+  --seal-wash: oklch(0.945 0.032 255);
+}
+
+[data-theme="green"] {
+  --paper: oklch(0.972 0.010 165);
+  --surface: oklch(0.996 0.003 165);
+  --surface-sunk: oklch(0.941 0.016 165);
+  --ink: oklch(0.28 0.028 165);
+  --ink-soft: oklch(0.47 0.022 165);
+  --ink-faint: oklch(0.60 0.018 165);
+  --rule: oklch(0.875 0.016 165);
+  --rule-strong: oklch(0.755 0.028 165);
+  --seal: oklch(0.50 0.105 165);
+  --seal-deep: oklch(0.40 0.090 165);
+  --seal-wash: oklch(0.940 0.030 165);
+}
+
+[data-theme="violet"] {
+  --paper: oklch(0.974 0.010 305);
+  --surface: oklch(0.996 0.003 305);
+  --surface-sunk: oklch(0.943 0.016 305);
+  --ink: oklch(0.28 0.030 305);
+  --ink-soft: oklch(0.47 0.025 305);
+  --ink-faint: oklch(0.60 0.020 305);
+  --rule: oklch(0.878 0.016 305);
+  --rule-strong: oklch(0.758 0.030 305);
+  --seal: oklch(0.52 0.140 305);
+  --seal-deep: oklch(0.42 0.120 305);
+  --seal-wash: oklch(0.945 0.030 305);
+}
+
+[data-theme="graphite"] {
+  --paper: oklch(0.968 0.004 260);
+  --surface: oklch(0.995 0.002 260);
+  --surface-sunk: oklch(0.936 0.006 260);
+  --ink: oklch(0.27 0.012 260);
+  --ink-soft: oklch(0.45 0.010 260);
+  --ink-faint: oklch(0.59 0.008 260);
+  --rule: oklch(0.872 0.006 260);
+  --rule-strong: oklch(0.752 0.010 260);
+  --seal: oklch(0.48 0.060 260);
+  --seal-deep: oklch(0.38 0.050 260);
+  --seal-wash: oklch(0.940 0.014 260);
+}
+
+/* ---- 基础重置 ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--t-base) / 1.6 var(--font-body);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--seal-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--seal-wash); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citation Snap · B 柔纸分组</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* ============ B · 柔纸分组「卡片台」 ============ */
+  html, body { width: 480px; min-width: 480px; max-width: 480px; }
+  body { font-size: 15px; }
+  .app { width: 480px; padding: 0 24px 16px; }
+
+  /* ---- 页眉：无线 ---- */
+  .hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 18px 0 14px;
+  }
+  .mark {
+    font-family: var(--font-display); font-size: 19px; font-weight: 600;
+    letter-spacing: -0.03em; line-height: 1.1; color: var(--seal-deep);
+  }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm);
+    background: transparent; color: var(--ink-soft);
+    transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+  .icon-btn:hover { color: var(--seal); background: var(--surface-sunk); }
+
+  /* ---- 卡片 ---- */
+  .card {
+    width: 100%; padding: 20px; background: var(--surface);
+    border: 1px solid var(--rule); border-radius: var(--r-md);
+  }
+  .card + .card { margin-top: 20px; }
+  [data-theme="graphite"] .card { border-color: var(--rule-strong); }
+
+  /* ---- 卡头：模块名（左）+ 24px 光晕灯（右） ---- */
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    height: 24px;
+  }
+  .card-head--meta { margin-bottom: 8px; }
+  .card-head--cite { margin-bottom: 12px; }
+  .card-name {
+    margin: 0; font-family: var(--font-body); font-size: 13px; font-weight: 700;
+    line-height: 1; letter-spacing: .02em; color: var(--ink-soft);
+  }
+  .light {
+    position: relative; flex: none;
+    display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+    margin: -4px 0; border: 0; background: transparent; border-radius: 50%;
+  }
+  .light .ring {
+    display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--rule);
+    transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .light .core {
+    width: 12px; height: 12px; border-radius: 50%; background: var(--tier);
+    box-shadow: 0 0 0 6px var(--tier-wash);
+  }
+  .light:hover .ring, .light:focus-visible .ring { box-shadow: 0 0 0 1px var(--seal); transform: scale(1.06); }
+  .light[aria-expanded="true"] .ring { box-shadow: 0 0 0 2px var(--tier); }
+
+  /* ---- 置信度面板 ---- */
+  .panel {
+    position: relative; width: 100%; margin: 0 0 12px; padding: 12px;
+    background: var(--surface-sunk); border-left: 2px solid var(--tier);
+    border-radius: var(--r-sm);
+    animation: pfade var(--dur) var(--ease) both;
+  }
+  .panel[hidden] { display: none; }
+  @keyframes pfade { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+  .panel-head { display: flex; align-items: center; gap: 8px; }
+  .panel-val {
+    font: 600 22px/1 var(--font-mono); font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  .panel-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--tier); }
+  .panel-tier { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1; color: var(--ink); }
+  .panel-kv { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; align-items: baseline; margin-top: 8px; }
+  .panel-k { font-size: 11px; line-height: 1.5; letter-spacing: .04em; color: var(--ink-soft); }
+  .panel-v { font: 12px/1.5 var(--font-mono); color: var(--ink); overflow-wrap: anywhere; }
+
+  /* ---- 8 个字段行（卡内）：76 / 值 / 30 三列 ---- */
+  /* 值的排版基准 = 引文预览 = 引文槽（14px / 1.6），提到 .app 上两卡共用 */
+  .app { --v-fs: 14px; --v-lh: 1.6; }
+  .row {
+    padding: 10px 0; min-height: 44px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rows > .row:first-child { border-top: 1px solid var(--rule); }
+  .rows > .row:last-child { border-bottom: 0; }
+  /* 单个字段 = 标签 / 值 / 复制按钮 三列 */
+  .fg {
+    display: grid; grid-template-columns: 76px minmax(0, 1fr) 30px;
+    column-gap: 12px; align-items: start;
+  }
+  /* 合并行：两个字段组左右各占一半（年代 + 卷 / 期 + 页码） */
+  .row--pair {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; align-items: center;
+  }
+  /* 标签列固定宽度：卷 / 期 是单字，但必须与年代 / 页码两个双字标签占同宽，
+     两行合并行的值才会落在同一条竖线上（auto 会让单字标签把值整体左移）。
+     en 的 Volume 实测 46.5px，中文最长 25px，所以按语种给两个值。 */
+  .rows { --pair-lab: 34px; }
+  html[lang="en"] .rows { --pair-lab: 50px; }
+  .row--pair .fg {
+    grid-template-columns: var(--pair-lab) minmax(0, 1fr);
+    column-gap: 6px; align-items: center;
+  }
+  .row--pair .lab { white-space: nowrap; }
+  .row--pair .val { font-variant-numeric: tabular-nums; }
+  /* 标签行高 = 值首行的行框高，直接基线对齐，不留魔法 padding */
+  .lab {
+    font-size: 12px; line-height: calc(var(--v-fs) * var(--v-lh));
+    letter-spacing: .04em; color: var(--ink-faint);
+  }
+
+  /* 8 个值：一律 14px / 1.6 / 正文族 / 400 / --ink —— 不加粗、字号取引文预览 */
+  .val {
+    grid-column: 2; min-width: 0;
+    font-family: var(--font-body); font-size: var(--v-fs); font-weight: 400;
+    line-height: var(--v-lh); color: var(--ink); overflow-wrap: anywhere;
+  }
+  .val--empty { color: var(--ink-faint); }
+
+  /* ---- 可拖拽只读框的共用行为（元数据 4 框 + 引文槽） ----
+     默认不出手柄（常显斜纹在矮框上形同噪点）；hover / 键盘聚焦时竖直出柄；
+     mousedown 期间用 .is-dragging 兜底 —— 实测矮框上仅靠 :hover，
+     拖到第 2 步指针一落到框外，hover 丢失、手柄消失、拖拽就被打断 */
+  .ta-auto { resize: none; overflow: hidden; }
+  .ta-auto:hover, .ta-auto.is-dragging, .ta-auto:focus-visible { resize: vertical; }
+  .ta-auto::placeholder { color: var(--ink-faint); opacity: 1; }
+
+  /* 4 个元数据框：无边框、无底色，默认 auto 高度 */
+  .val--ta {
+    display: block; width: 100%; margin: 0; padding: 0;
+    border: 0; background: transparent;
+    /* 四项显式声明：textarea 会落到 UA 的 monospace 默认值，不能靠继承 */
+    font-family: var(--font-body); font-size: var(--v-fs); font-weight: 400;
+    line-height: var(--v-lh);
+    min-height: calc(var(--v-fs) * var(--v-lh));
+  }
+
+  .copy {
+    grid-column: 3; justify-self: end; align-self: center; margin-top: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; padding: 0;
+    border: 1px solid var(--rule); border-radius: var(--r-sm);
+    background: var(--surface); color: var(--ink-faint);
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+  .copy:hover:not(:disabled) { color: var(--seal); border-color: var(--seal); }
+  .copy:disabled { opacity: .45; cursor: not-allowed; }
+  .copy.is-done { color: var(--moss); border-color: var(--moss); }
+  /* 卡头右侧的复制按钮：与第 1 卡右侧的置信度小灯同一位置（head 是 flex，
+     要撤掉行内 .copy 的栅格定位与上偏） */
+  .copy--head { grid-column: auto; justify-self: auto; align-self: center; margin: 0; }
+
+  /* ---- 悬停提示：浅色小片 ---- */
+  /* 两个触发器都贴卡片右缘 435，提示向左弹出才不会顶出 480 视口；
+     不画箭头、不加引导句，只把 aria-label 的内容显示出来 */
+  .tip { position: relative; }
+  .tip::after, .ft-actions::after {
+    content: attr(data-tip);
+    position: absolute; top: 50%; right: calc(100% + 8px);
+    transform: translateY(-50%) translateX(2px);
+    padding: 4px 8px; border-radius: var(--r-sm);
+    background: var(--surface); color: var(--ink-soft);
+    border: 1px solid var(--rule);
+    box-shadow: 0 2px 8px rgb(0 0 0 / .07);
+    font-family: var(--font-body); font-size: 12px; font-weight: 400;
+    line-height: 1.4; letter-spacing: .01em; white-space: nowrap;
+    opacity: 0; visibility: hidden; pointer-events: none; z-index: 6;
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .ft-actions:has(#help:hover, #help:focus-visible)::after { content: attr(data-tip-help); }
+  .ft-actions:has(#feedback:hover, #feedback:focus-visible)::after { content: attr(data-tip-feedback); }
+  .tip:hover::after, .tip:focus-visible::after,
+  .ft-actions:has(.icon-btn:hover)::after,
+  .ft-actions:has(.icon-btn:focus-visible)::after {
+    opacity: 1; visibility: visible; transform: translateY(-50%) translateX(0);
+  }
+  /* 详情已展开时不必再提示，避免提示压住刚打开的面板 */
+  .light[aria-expanded="true"]::after { opacity: 0; visibility: hidden; }
+  /* 页脚的两颗图标只隔 2px：提示挂在按钮上会压住邻居，向上弹又只剩 29px 空带，
+     所以挂在图标组（.ft-actions）左侧统一弹出，:has() 决定显示哪条文案 */
+  .ft-actions { position: relative; }
+  .copy.is-fail { color: var(--crimson); border-color: var(--crimson); }
+
+  /* ---- 格式：原生下拉（沿用 C 的下拉规格，圆角改 --r-sm 贴合卡片语言） ---- */
+  .fmt-select {
+    width: 100%; min-width: 0; min-height: 36px; padding: 0 8px;
+    border: 1px solid var(--rule); border-radius: var(--r-sm);
+    background: var(--surface-sunk); color: var(--ink);
+    font-size: 13px; color-scheme: light;
+  }
+
+  /* ---- 引文槽（卡内间距统一 12px） ---- */
+  /* 引文是「输出槽」：下沉底色 + 左侧 2px --seal 竖线 + 内边距 12px，
+     与元数据的透明字段框区分；同时它也是一个可拖拽调高的只读 textarea，
+     去掉 3 行 clamp，默认展示全文 */
+  .cite-slot {
+    display: block; width: 100%; margin: 12px 0 0; padding: 12px;
+    border: 0; border-left: 2px solid var(--seal); border-radius: var(--r-sm);
+    background: var(--surface-sunk); color: var(--ink);
+    font-family: var(--font-body); font-size: var(--v-fs); font-weight: 400;
+    line-height: var(--v-lh);
+    white-space: pre-wrap; overflow-wrap: anywhere;
+    min-height: calc(var(--v-fs) * var(--v-lh) + 24px);
+  }
+
+  /* ---- 页脚 ---- */
+  .ft {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule);
+  }
+  .ver { font: 12px/1 var(--font-mono); color: var(--ink-faint); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .ft-actions { display: flex; gap: 2px; }
+  .ft-actions .icon-btn { width: 24px; height: 24px; }
+
+  .sr {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  /* ---- 触屏 ---- */
+  @media (pointer: coarse) {
+    .card-head { height: 44px; }
+    .light { width: 44px; height: 44px; margin: 0; }
+    .row { min-height: 44px; }
+    .fg { grid-template-columns: 76px minmax(0, 1fr) 44px; }
+    .row--pair { gap: 16px; }
+    .copy { width: 44px; height: 44px; margin-top: 0; }
+    .ta-auto, .ta-auto:hover, .ta-auto.is-dragging, .ta-auto:focus-visible { resize: none; }
+    .tip::after, .ft-actions::after { display: none; }
+    .fmt-select { min-height: 44px; }
+    .copy--head { margin: 0; }
+    .icon-btn { width: 44px; height: 44px; }
+    .ft-actions .icon-btn { width: 44px; height: 44px; }
+  }
+
+  /* 触屏（真机 / 移动外壳）：宽度交还浏览器外壳给定的视口。
+     桌面鼠标环境不命中，480px 桌面渲染逐像素不变。 */
+  @media (pointer: coarse) and (hover: none) {
+    html, body { width: 100%; min-width: 0; max-width: 100%; }
+    .app { width: 100%; }
+  }
+
+  /* ---- 窄屏手机：与真实 popup 相同的 is-phone 类判据 ----
+     合并的两行还原成四条单列，解决 320px 下页码竖排 / 年份断字。
+     特异度 (0,2,1) 稳定压过触屏块里的 .fg / .lab / .mark。 */
+  html.is-phone .app { padding-left: 12px; padding-right: 12px; }
+  html.is-phone .card { padding: 12px; }
+  html.is-phone .card + .card { margin-top: 12px; }
+  html.is-phone .hd { padding: 12px 0 10px; }
+  html.is-phone .mark { font-size: 17px; }
+  html.is-phone .fg { grid-template-columns: 56px minmax(0, 1fr) 44px; column-gap: 8px; }
+  html.is-phone .row--pair { grid-template-columns: 1fr 1fr; gap: 8px; }
+  html.is-phone .row--pair .fg { grid-template-columns: 34px minmax(0, 1fr); column-gap: 5px; }
+  /* 单列后 -10px 会让上下两颗 44px 按钮相交 12px；-3px 留 2px 空隙 */
+  html.is-phone .row--pair .copy { width: 44px; height: 44px; margin: -3px 0; }
+  html.is-phone .lab { font-size: 12px; }
+  html.is-phone #preview { max-height: 38vh; overflow-y: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel { animation: none; }
+    .light .ring, .copy, .fmt-select, .icon-btn { transition: none; }
+    .tip::after, .ft-actions::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="hd">
+    <span class="mark">Citation Snap 引文速取</span>
+    <button class="icon-btn tip" type="button" id="settings" aria-label="设置">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+        <path d="M2.2 5.2h7.2M12.4 5.2h1.4M2.2 10.8h3.2M8.4 10.8h5.4"/>
+        <circle cx="11" cy="5.2" r="1.6"/><circle cx="6.2" cy="10.8" r="1.6"/>
+      </svg>
+    </button>
+  </header>
+
+  <section class="card" aria-labelledby="mod-meta">
+    <div class="card-head card-head--meta">
+      <h2 class="card-name" id="mod-meta">元数据</h2>
+      <button class="light tip" type="button" id="light" aria-expanded="false" aria-controls="panel" aria-label="置信度 0.87，完整，可直接使用。展开详情">
+        <span class="ring"><span class="core"></span></span>
+      </button>
+    </div>
+    <div class="panel" id="panel" role="region" aria-label="置信度详情" hidden></div>
+
+    <div class="rows" id="rows">
+      <div class="row">
+        <div class="fg" data-key="doi">
+          <span class="lab" id="lab-doi" data-lab>DOI</span>
+          <textarea class="val val--ta ta-auto" rows="1" data-val readonly spellcheck="false" aria-labelledby="lab-doi">10.1021/acs.jmedchem.6c02786</textarea>
+          <button class="copy" type="button" data-copy aria-label="复制 DOI">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+              <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="fg" data-key="title">
+          <span class="lab" id="lab-title" data-lab>标题</span>
+          <textarea class="val val--ta ta-auto" rows="1" data-val readonly spellcheck="false" aria-labelledby="lab-title">Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist</textarea>
+          <button class="copy" type="button" data-copy aria-label="复制 标题">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+              <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="fg" data-key="authors">
+          <span class="lab" id="lab-authors" data-lab>作者</span>
+          <textarea class="val val--ta ta-auto" rows="1" data-val readonly spellcheck="false" aria-labelledby="lab-authors">He, Zhiyu; Zeng, Fengmei; Wen, Chutong; Chen, Zhe; Huang, Junlin; Wu, Li 等</textarea>
+          <button class="copy" type="button" data-copy aria-label="复制 作者">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+              <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="fg" data-key="journal">
+          <span class="lab" id="lab-journal" data-lab>期刊</span>
+          <textarea class="val val--ta ta-auto" rows="1" data-val readonly spellcheck="false" aria-labelledby="lab-journal">Journal of Medicinal Chemistry</textarea>
+          <button class="copy" type="button" data-copy aria-label="复制 期刊">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+              <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="row row--pair">
+        <div class="fg" data-key="year">
+          <span class="lab" data-lab>年代</span>
+          <span class="val" data-val>2026</span>
+        </div>
+        <div class="fg" data-key="volume">
+          <span class="lab" data-lab>卷</span>
+          <span class="val" data-val>69</span>
+        </div>
+      </div>
+      <div class="row row--pair">
+        <div class="fg" data-key="issue">
+          <span class="lab" data-lab>期</span>
+          <span class="val" data-val>12</span>
+        </div>
+        <div class="fg" data-key="pages">
+          <span class="lab" data-lab>页码</span>
+          <span class="val" data-val>8231–8245</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="mod-cite">
+    <div class="card-head card-head--cite">
+      <h2 class="card-name" id="mod-cite">引文</h2>
+      <button class="copy copy--head tip" type="button" id="cta" aria-label="复制引文">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+          <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+        </svg>
+      </button>
+    </div>
+
+    <select class="fmt-select" id="fmt" aria-label="引文格式"></select>
+
+    <textarea class="ta-auto cite-slot" id="preview" rows="1" readonly spellcheck="false" aria-label="引文预览" placeholder="—"></textarea>
+  </section>
+
+  <footer class="ft">
+    <span class="ver">v1.4.0</span>
+    <div class="ft-actions">
+      <button class="icon-btn" type="button" id="help" aria-label="帮助">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="6"/><path d="M6.3 6.3a1.75 1.75 0 1 1 2.35 1.65c-.45.19-.7.55-.7 1.03v.3"/><circle cx="8" cy="11.5" r=".7" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <button class="icon-btn" type="button" id="feedback" aria-label="反馈">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.5 9.4a1.5 1.5 0 0 1-1.5 1.5H6.2L3.4 13v-2.1h-.1a1.5 1.5 0 0 1-1.5-1.5V4.4a1.5 1.5 0 0 1 1.5-1.5h7.7a1.5 1.5 0 0 1 1.5 1.5Z"/>
+          <path d="M5.2 6.4h5.4M5.2 8.6h3.4"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <span class="sr" id="live" role="status" aria-live="polite"></span>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var P = new URLSearchParams(location.search);
+  var theme = P.get("theme") || "classic";
+  var lang = P.get("lang") === "zh" ? "zh" : "en";   /* 英文版：默认 en，可用 ?lang=zh 切回 */
+  var emptyMode = P.get("empty") === "1";
+  var openInit = P.get("panel") === "open";
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+
+  function syncPhoneClass() {
+    var touchOnly = !!(window.matchMedia &&
+      window.matchMedia("(pointer: coarse) and (hover: none)").matches);
+    var on = touchOnly && window.innerWidth <= 469;
+    document.documentElement.classList.toggle("is-phone", on);
+    return on;
+  }
+  syncPhoneClass();
+
+  var T = {
+    zh: {
+      labels: { doi: "DOI", title: "标题", authors: "作者", journal: "期刊", year: "年代", volume: "卷", issue: "期", pages: "页码" },
+      groups: { general: "通用", chemistry: "化学", life: "生命科学·综合", medicine: "医学" },
+      mod: { meta: "元数据", cite: "引文" },
+      copyOf: function (l) { return "复制 " + l; },
+      tiers: { H: "完整", M: "可用", L: "部分", N: "未识别" },
+      rule: "规则", layers: "命中层", details: "置信度详情",
+      manual: "需人工核对",
+      light: function (v, t) { return "置信度 " + v + "，" + t + "，可直接使用。展开详情"; },
+      tip: function (v, t) { return "置信度 " + v + " · " + t; },
+      copy: "复制引文", copied: "已复制", settings: "设置", help: "帮助", feedback: "反馈",
+      fmtLabel: "引文格式", previewLabel: "引文预览"
+    },
+    en: {
+      labels: { doi: "DOI", title: "Title", authors: "Authors", journal: "Journal", year: "Year", volume: "Volume", issue: "Issue", pages: "Pages" },
+      groups: { general: "General", chemistry: "Chemistry", life: "Life Sciences & General", medicine: "Medicine" },
+      mod: { meta: "Metadata", cite: "Citation" },
+      copyOf: function (l) { return "Copy " + l; },
+      tiers: { H: "Complete", M: "Usable", L: "Partial", N: "Unrecognized" },
+      rule: "Rule", layers: "Layers", details: "Confidence details",
+      manual: "Manual check required",
+      light: function (v, t) { return "Confidence " + v + ", " + t + ", Ready to use. Show details"; },
+      tip: function (v, t) { return "Confidence " + v + " · " + t; },
+      copy: "Copy citation", copied: "Copied", settings: "Settings", help: "Help", feedback: "Feedback",
+      fmtLabel: "Citation format", previewLabel: "Citation preview"
+    }
+  }[lang];
+
+  var DOI = "10.1021/acs.jmedchem.6c02786";
+  var TITLE = "Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist";
+  var AUTHORS = "He, Zhiyu; Zeng, Fengmei; Wen, Chutong; Chen, Zhe; Huang, Junlin; Wu, Li";
+  var JOURNAL = "Journal of Medicinal Chemistry";
+  var CONF = { value: 0.87, ruleId: "acs", hits: ["site-rule", "highwire", "jsonld"] };
+
+  var FORMATS = [
+    { id: "gbt", group: "general", label: "GB/T 7714-2015",
+      text: "HE Z, ZENG F, WEN C, et al. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist[J]. Journal of Medicinal Chemistry, 2026, 69(12): 8231-8245. DOI: 10.1021/acs.jmedchem.6c02786." },
+    { id: "apa", group: "general", label: "APA 7th",
+      text: "He, Z., Zeng, F., Wen, C., Chen, Z., Huang, J., & Wu, L. (2026). Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. Journal of Medicinal Chemistry, 69(12), 8231\u20138245. https://doi.org/10.1021/acs.jmedchem.6c02786" },
+    { id: "ris", group: "general", label: "RIS（导入 EndNote / Zotero）", labelEn: "RIS (EndNote / Zotero)",
+      text: "TY  - JOUR\nAU  - He, Zhiyu\nTI  - Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist\nJO  - Journal of Medicinal Chemistry\nPY  - 2026\nVL  - 69\nIS  - 12\nSP  - 8231\nEP  - 8245\nDO  - 10.1021/acs.jmedchem.6c02786\nER  -" },
+    { id: "bibtex", group: "general", label: "BibTeX",
+      text: "@article{he2026discovery,\n  title   = {Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist},\n  author  = {He, Zhiyu and Zeng, Fengmei and Wen, Chutong and Chen, Zhe and Huang, Junlin and Wu, Li},\n  journal = {Journal of Medicinal Chemistry},\n  year    = {2026}, volume = {69}, number = {12}, pages = {8231--8245},\n  doi     = {10.1021/acs.jmedchem.6c02786}\n}" },
+    { id: "compact", group: "general", label: "紧凑单行", labelEn: "Compact one-line",
+      text: "He Z, Zeng F, Wen C, et al. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J Med Chem. 2026;69(12):8231-8245. doi:10.1021/acs.jmedchem.6c02786" },
+    { id: "acs", group: "chemistry", label: "ACS（JACS 等，ACS Guide 2026）", labelEn: "ACS (JACS, ACS Guide 2026)",
+      text: "(1) He, Z.; Zeng, F.; Wen, C.; Chen, Z.; Huang, J.; Wu, L.; et al. Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist. J. Med. Chem. 2026, 69 (12), 8231\u20138245. DOI: 10.1021/acs.jmedchem.6c02786." },
+    { id: "angew", group: "chemistry", label: "Angewandte Chemie Int. Ed.",
+      text: "He, Z.; Zeng, F.; Wen, C.; Chen, Z.; Huang, J.; Wu, L. Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist. Angew. Chem. Int. Ed. 2026, 69, 8231\u20138245. DOI: 10.1021/acs.jmedchem.6c02786." },
+    { id: "rsc", group: "chemistry", label: "RSC（Chem. Commun. 等）", labelEn: "RSC (Chem. Commun., etc.)",
+      text: "He, Z.; Zeng, F.; Wen, C.; Chen, Z.; Huang, J.; Wu, L. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J. Med. Chem. 2026, 69, 8231\u20138245. https://doi.org/10.1021/acs.jmedchem.6c02786" },
+    { id: "nature", group: "life", label: "Nature / Nature 系列", labelEn: "Nature / Nature journals",
+      text: "He, Z., Zeng, F., Wen, C., Chen, Z., Huang, J. & Wu, L. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J. Med. Chem. 69, 8231\u20138245 (2026)." },
+    { id: "science", group: "life", label: "Science",
+      text: "He, Z. et al. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J. Med. Chem. 69, 8231\u20138245 (2026)." },
+    { id: "cell", group: "life", label: "Cell / Cell Press",
+      text: "He, Z., Zeng, F., Wen, C., Chen, Z., Huang, J. & Wu, L. Discovery and pharmacological characterization of YS2025655. J. Med. Chem. 69, 8231\u20138245 (2026)." },
+    { id: "pnas", group: "life", label: "PNAS",
+      text: "He Z, Zeng F, Wen C, Chen Z, Huang J, Wu L. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J Med Chem. 2026;69(12):8231\u20138245." },
+    { id: "vancouver", group: "medicine", label: "Vancouver / ICMJE（生物医学）", labelEn: "Vancouver / ICMJE (biomedical)",
+      text: "He Z, Zeng F, Wen C, Chen Z, Huang J, Wu L. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J Med Chem. 2026;69(12):8231-8245. doi:10.1021/acs.jmedchem.6c02786" }
+  ];
+  /* 英文版：格式名里的中文括注换成英文 */
+  if (lang === "en") FORMATS.forEach(function (f) { if (f.labelEn) f.label = f.labelEn; });
+
+
+  var GROUP_ORDER = ["general", "chemistry", "life", "medicine"];
+  var current = "acs";
+
+  var app = document.getElementById("app");
+  var live = document.getElementById("live");
+  var panel = document.getElementById("panel");
+  var lightBtn = document.getElementById("light");
+  var preview = document.getElementById("preview");
+  var sel = document.getElementById("fmt");
+
+  function tierOf(value, hasAny) {
+    if (!hasAny) return "N";
+    if (value >= 0.85) return "H";
+    if (value >= 0.60) return "M";
+    if (value >= 0.30) return "L";
+    return "N";
+  }
+  function tierColor(t) {
+    return t === "H" ? "var(--moss)" : t === "M" ? "var(--ochre)" : t === "L" ? "var(--crimson)" : "var(--ink-faint)";
+  }
+  function tierWash(t) {
+    return t === "H" ? "var(--moss-wash)" : t === "M" ? "var(--ochre-wash)" : t === "L" ? "var(--crimson-wash)" : "var(--surface-sunk)";
+  }
+
+  var WARN = '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink-soft);flex:none"><path d="M6 1.7 11 10.3H1z"/><path d="M6 4.6v2.6"/><path d="M6 9.1v.05"/></svg>';
+
+  var tier = tierOf(CONF.value, true);
+  app.style.setProperty("--tier", tierColor(tier));
+  app.style.setProperty("--tier-wash", tierWash(tier));
+
+  /* ---------- 字段 ---------- */
+  var values = {
+    doi: DOI, title: TITLE, journal: JOURNAL, year: "2026",
+    authors: AUTHORS + (lang === "zh" ? " 等" : " et al."),
+    volume: "69", issue: "12", pages: "8231\u20138245"
+  };
+  if (emptyMode) { values.volume = ""; values.issue = ""; values.pages = ""; }
+
+  /* 所有可拖拽只读框（元数据 4 框 + 引文槽）：默认高度 = scrollHeight */
+  var tas = Array.prototype.slice.call(document.querySelectorAll(".ta-auto"));
+
+  function autosize(el) {
+    if (el.dataset.userResized === "1") return;
+    el.style.height = "auto";
+    el.style.height = el.scrollHeight + "px";
+  }
+  function autosizeAll() {
+    for (var i = 0; i < tas.length; i++) autosize(tas[i]);
+  }
+  /* 内容变了（切格式 / 切语言）时：用户拖过的高度只要还装得下新内容就保留；
+     装不下就只能放弃用户高度、重新贴合全文 —— 既不会裁字，也不会留下死白 */
+  function ensureFit(el) {
+    if (el.dataset.userResized === "1") {
+      if (el.scrollHeight <= el.clientHeight) return;
+      delete el.dataset.userResized;
+    }
+    autosize(el);
+  }
+
+  /* 字段 = .fg（合并行里一行有两个），逐字段填标签 / 值 / 复制按钮 */
+  Array.prototype.forEach.call(document.querySelectorAll("#rows [data-key]"), function (fg) {
+    var key = fg.dataset.key;
+    var val = fg.querySelector("[data-val]");
+    var cp = fg.querySelector("[data-copy]");
+    fg.querySelector("[data-lab]").textContent = T.labels[key];
+    var v = values[key];
+    if (val.tagName === "TEXTAREA") {
+      val.value = v || "";
+      val.placeholder = "\u2014";
+      val.classList.toggle("val--empty", !v);
+    } else {
+      val.textContent = v || "\u2014";
+      val.classList.toggle("val--empty", !v);
+    }
+    cp.setAttribute("aria-label", T.copyOf(T.labels[key]));
+    cp.dataset.value = v;
+    if (!v) cp.disabled = true;
+  });
+
+  document.getElementById("mod-meta").textContent = T.mod.meta;
+  document.getElementById("mod-cite").textContent = T.mod.cite;
+  document.getElementById("settings").setAttribute("aria-label", T.settings);
+  document.getElementById("settings").setAttribute("data-tip", T.settings);
+  document.getElementById("help").setAttribute("aria-label", T.help);
+
+  document.getElementById("feedback").setAttribute("aria-label", T.feedback);
+  var ftActs = document.querySelector(".ft-actions");
+  ftActs.setAttribute("data-tip-help", T.help);
+  ftActs.setAttribute("data-tip-feedback", T.feedback);
+
+  var ctaBtn = document.getElementById("cta");
+  ctaBtn.setAttribute("aria-label", T.copy);
+  ctaBtn.setAttribute("data-tip", T.copy);
+  lightBtn.setAttribute("aria-label", T.light(CONF.value.toFixed(2), T.tiers[tier]));
+  lightBtn.setAttribute("data-tip", T.tip(CONF.value.toFixed(2), T.tiers[tier]));
+  panel.setAttribute("aria-label", T.details);
+  sel.setAttribute("aria-label", T.fmtLabel);
+  preview.setAttribute("aria-label", T.previewLabel);
+
+  /* 首帧 + 字体就绪后各量一次，避免字体回退导致高度偏差 */
+  autosizeAll();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { autosizeAll(); reportHeight(); });
+  }
+  setTimeout(function () { autosizeAll(); reportHeight(); }, 0);
+
+  /* 用户拖过 resize 手柄后打标记，不再回弹。
+     mousedown 期间挂 .is-dragging 保证手柄不会中途消失（见 .ta-auto 注释）。 */
+  var downTa = null;
+  document.addEventListener("mousedown", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "TEXTAREA" && t.classList.contains("ta-auto")) {
+      t.classList.add("is-dragging");
+      downTa = { el: t, h: t.offsetHeight };
+    } else {
+      downTa = null;
+    }
+  });
+  function endResize() {
+    if (!downTa) return;
+    var el = downTa.el;
+    el.classList.remove("is-dragging");
+    if (Math.abs(el.offsetHeight - downTa.h) > 1) {
+      el.dataset.userResized = "1";
+      setTimeout(reportHeight, 0);
+    }
+    downTa = null;
+  }
+  document.addEventListener("mouseup", endResize);
+  window.addEventListener("pointerup", endResize);
+
+  /* ---------- 复制 ---------- */
+  var ICON_COPY = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/><path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>';
+  var ICON_DONE = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 8.6l3.1 3.1 6.1-6.7"/></svg>';
+  var ICON_FAIL = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.2v6.2"/><circle cx="8" cy="12.4" r=".85" fill="currentColor" stroke="none"/></svg>';
+
+  function flash(btn, ok) {
+    if (btn.dataset.busy) return;
+    btn.dataset.busy = "1";
+    btn.innerHTML = ok ? ICON_DONE : ICON_FAIL;
+    btn.classList.add(ok ? "is-done" : "is-fail");
+    live.textContent = T.copied;
+    setTimeout(function () {
+      btn.innerHTML = ICON_COPY;
+      btn.classList.remove("is-done", "is-fail");
+      delete btn.dataset.busy;
+    }, 800);
+  }
+  function copyText(text, btn) {
+    var done = function () { flash(btn, true); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+    else done();
+  }
+
+  document.getElementById("rows").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-copy]");
+    if (!btn || btn.disabled) return;
+    copyText(btn.dataset.value || "", btn);
+  });
+
+  /* ---------- 面板 ---------- */
+  function buildPanel() {
+    panel.innerHTML = "";
+    var head = document.createElement("div");
+    head.className = "panel-head";
+    var num = document.createElement("span");
+    num.className = "panel-val";
+    num.textContent = CONF.value.toFixed(2);
+    var dot = document.createElement("span");
+    dot.className = "panel-dot";
+    dot.setAttribute("aria-hidden", "true");
+    var tierEl = document.createElement("span");
+    tierEl.className = "panel-tier";
+    if (tier === "L" || tier === "N") tierEl.innerHTML = WARN;
+    var txt = document.createElement("span");
+    txt.textContent = T.tiers[tier];
+    tierEl.appendChild(txt);
+    if (tier === "L" || tier === "N") {
+      var warnSr = document.createElement("span");
+      warnSr.className = "sr";
+      warnSr.textContent = T.manual;
+      tierEl.appendChild(warnSr);
+    }
+    head.appendChild(num); head.appendChild(dot); head.appendChild(tierEl);
+    panel.appendChild(head);
+
+    function kv(k, v) {
+      var g = document.createElement("div");
+      g.className = "panel-kv";
+      var kk = document.createElement("span");
+      kk.className = "panel-k";
+      kk.textContent = k;
+      var vv = document.createElement("span");
+      vv.className = "panel-v";
+      vv.textContent = v;
+      g.appendChild(kk); g.appendChild(vv);
+      panel.appendChild(g);
+    }
+    kv(T.rule, CONF.ruleId);
+    kv(T.layers, CONF.hits.join(" \u2192 "));
+  }
+  function openPanel() {
+    buildPanel();
+    panel.hidden = false;
+    lightBtn.setAttribute("aria-expanded", "true");
+    setTimeout(reportHeight, 0);
+  }
+  function closePanel() {
+    panel.hidden = true;
+    panel.innerHTML = "";
+    lightBtn.setAttribute("aria-expanded", "false");
+    setTimeout(reportHeight, 0);
+  }
+  lightBtn.addEventListener("click", function () {
+    if (lightBtn.getAttribute("aria-expanded") === "true") closePanel(); else openPanel();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lightBtn.getAttribute("aria-expanded") === "true") closePanel();
+  });
+
+  /* ---------- 格式：原生下拉，13 项 + optgroup 4 组 ---------- */
+  GROUP_ORDER.forEach(function (g) {
+    var items = FORMATS.filter(function (f) { return f.group === g; });
+    if (!items.length) return;
+    var og = document.createElement("optgroup");
+    og.label = T.groups[g];
+    items.forEach(function (f) {
+      var o = document.createElement("option");
+      o.value = f.id;
+      o.textContent = f.label;
+      o.title = f.label;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+
+  function fmtById(id) {
+    for (var i = 0; i < FORMATS.length; i++) if (FORMATS[i].id === id) return FORMATS[i];
+    return FORMATS[0];
+  }
+
+  function applyFormat(id) {
+    var f = fmtById(id);
+    current = f.id;
+    sel.value = f.id;
+    preview.value = f.text;
+    /* 闭合态 select 与选中 option 的 title 均为 label 全文 */
+    sel.title = f.label;
+    var opt = sel.options[sel.selectedIndex];
+    if (opt) opt.title = f.label;
+    live.textContent = f.label;
+    /* 换格式 = 换内容：引文槽重新贴合新全文（被拖过的只增不减） */
+    ensureFit(preview);
+    setTimeout(reportHeight, 0);
+  }
+
+  sel.addEventListener("change", function () { applyFormat(sel.value); });
+  applyFormat(current);
+
+  document.getElementById("cta").addEventListener("click", function () {
+    copyText(preview.value, this);
+  });
+
+  /* ---------- 供对比页测量高度 ---------- */
+  function reportHeight() {
+    if (window.parent === window) return;
+    var app = document.getElementById("app");
+    var h = Math.ceil(app.getBoundingClientRect().bottom + (window.pageYOffset || 0)) + 2;
+    window.parent.postMessage({ cs: "height", k: "b", h: h }, "*");
+  }
+  window.addEventListener("load", reportHeight);
+  window.addEventListener("resize", function () {
+    syncPhoneClass();
+    autosizeAll();
+    reportHeight();
+  });
+
+  if (openInit) openPanel();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="classic">
+<head>
+<meta charset="utf-8">
+<title>Citation Snap · C 密排数据</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* ============ C · 密排数据「检视台」 ============ */
+  html, body { width: 480px; min-width: 480px; max-width: 480px; }
+  body { font-size: 14px; }
+  .app { width: 480px; padding: 0 24px 12px; }
+
+  /* ---- 页眉压到 36px ---- */
+  .hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    height: 36px; border-bottom: 1px solid var(--rule-strong);
+  }
+  .mark {
+    font-family: var(--font-display); font-size: 17px; font-weight: 600;
+    letter-spacing: -0.03em; line-height: 1; color: var(--seal-deep);
+  }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-sm);
+    background: transparent; color: var(--ink-soft);
+    transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+  .icon-btn:hover { color: var(--seal); background: var(--surface-sunk); }
+
+  /* ---- 段头栏：24px 数据槽 ---- */
+  .bar {
+    display: flex; align-items: center; gap: 8px;
+    height: 24px; margin: 8px 0; padding: 0 2px 0 8px;
+    background: var(--surface-sunk);
+  }
+  .bar .no {
+    font: 600 11px/1 var(--font-mono); letter-spacing: .08em;
+    color: var(--ink-soft); font-variant-numeric: tabular-nums;
+  }
+  .bar .meta {
+    margin-left: auto; font: 11px/1 var(--font-mono); letter-spacing: .02em;
+    color: var(--ink-faint); font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- 信号格灯：3 根竖条 ---- */
+  .light {
+    display: grid; place-items: center; width: 28px; height: 24px; padding: 0;
+    border: 0; background: transparent;
+  }
+  .sigbox {
+    display: flex; align-items: flex-end; gap: 2px; height: 12px; padding: 0 3px;
+    box-shadow: 0 0 0 1px var(--rule);
+    transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .sigbox i { display: block; width: 3px; background: var(--rule-strong); border-radius: 1px; }
+  .sigbox i:nth-child(1) { height: 6px; }
+  .sigbox i:nth-child(2) { height: 9px; }
+  .sigbox i:nth-child(3) { height: 12px; }
+  .sigbox i.on { background: var(--tier); }
+  .light:hover .sigbox, .light:focus-visible .sigbox { box-shadow: 0 0 0 1px var(--seal); transform: scale(1.06); }
+  .light[aria-expanded="true"] .sigbox { box-shadow: 0 0 0 2px var(--tier); }
+
+  /* ---- 置信度面板 ---- */
+  .panel {
+    position: relative; margin: 0 0 8px; padding: 12px;
+    background: var(--surface-sunk); border-left: 2px solid var(--tier);
+    border-radius: var(--r-sm);
+    animation: pfade var(--dur) var(--ease) both;
+  }
+  .panel[hidden] { display: none; }
+  @keyframes pfade { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+  .panel-head { display: flex; align-items: center; gap: 8px; }
+  .panel-val {
+    font: 600 22px/1 var(--font-mono); font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  .panel-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--tier); }
+  .panel-tier { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1; color: var(--ink); }
+  .panel-kv { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; align-items: baseline; margin-top: 8px; }
+  .panel-k { font-size: 11px; line-height: 1.5; letter-spacing: .04em; color: var(--ink-soft); }
+  .panel-v { font: 12px/1.5 var(--font-mono); color: var(--ink); overflow-wrap: anywhere; }
+
+  /* ---- 8 行：连续标签脊 ---- */
+  .rows { display: block; }
+  .row {
+    display: grid; grid-template-columns: 72px minmax(0, 1fr) 24px;
+    column-gap: 10px; align-items: stretch; min-height: 36px;
+  }
+  .lab {
+    display: flex; align-items: center; min-height: 36px; padding: 0 6px 0 8px;
+    background: var(--surface-sunk); border-right: 1px solid var(--rule);
+    font-size: 11px; line-height: 1.2; letter-spacing: .08em; color: var(--ink-soft);
+  }
+  .lab--latin { font-family: var(--font-mono); letter-spacing: .06em; }
+  [data-theme="graphite"] .lab { border-right-color: var(--rule-strong); }
+  .val {
+    display: flex; align-items: center; min-width: 0; padding-right: 8px;
+    font-size: 14px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere;
+  }
+  .val--empty { color: var(--ink-faint); }
+  .val--mono { font-family: var(--font-mono); font-size: 13px; letter-spacing: -0.01em; }
+  .val--num {
+    font-family: var(--font-mono); font-size: 15px; justify-content: flex-end;
+    font-variant-numeric: tabular-nums;
+  }
+  .val--title {
+    font-size: 17px; font-weight: 600; line-height: 1.4; padding-top: 6px; padding-bottom: 6px;
+  }
+  .val--title > span {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    overflow: hidden; overflow-wrap: anywhere;
+  }
+  .val--authors { font-size: 15px; line-height: 1.5; padding-top: 8px; padding-bottom: 8px; }
+
+  .copy {
+    grid-column: 3; justify-self: end; align-self: center;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; padding: 0; border: 0; border-radius: 3px;
+    background: transparent; color: var(--ink-faint);
+    transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+  .copy:hover:not(:disabled) { color: var(--seal); background: var(--surface-sunk); }
+  .copy:disabled { opacity: .45; cursor: not-allowed; }
+  .copy.is-done { color: var(--moss); }
+  .copy.is-fail { color: var(--crimson); }
+
+  /* ---- 格式：原生 select ---- */
+  .fmtrow { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .fmt-select {
+    flex: 1; min-width: 0; min-height: 36px; padding: 0 8px;
+    border: 1px solid var(--rule); border-radius: 3px;
+    background: var(--surface-sunk); color: var(--ink); font-size: 13px;
+    color-scheme: light;
+  }
+  .cnt { font: 11px/1 var(--font-mono); color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+  /* ---- 预览数据槽 ---- */
+  .preview {
+    margin: 10px 0 0; padding: 10px 12px; background: var(--surface-sunk);
+    border-radius: 3px;
+  }
+  .preview > span {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    font: 13px/1.55 var(--font-mono); color: var(--ink);
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+
+  .cta {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 36px; margin-top: 12px; padding: 0 16px;
+    border: 1px solid var(--seal); border-radius: var(--r-sm);
+    background: var(--seal); color: var(--paper);
+    font-size: 13px; font-weight: 600; letter-spacing: .02em;
+    transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .cta:hover { background: var(--seal-deep); border-color: var(--seal-deep); }
+
+  /* ---- 页脚 ---- */
+  .ft {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule);
+  }
+  .ver { font: 11px/1 var(--font-mono); color: var(--ink-faint); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .ft-actions { display: flex; gap: 2px; }
+  .ft-actions .icon-btn { width: 22px; height: 22px; }
+
+  .sr {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  /* ---- 触屏 ---- */
+  @media (pointer: coarse) {
+    .hd { height: 44px; }
+    .icon-btn { width: 44px; height: 44px; }
+    .bar { height: 44px; }
+    .light { width: 44px; height: 44px; }
+    .row { grid-template-columns: 72px minmax(0, 1fr) 44px; min-height: 44px; }
+    .val { padding-right: 12px; }
+    .lab { min-height: 44px; }
+    .copy { width: 44px; height: 44px; }
+    .fmt-select { min-height: 44px; }
+    .cta { min-height: 44px; }
+    .ft-actions .icon-btn { width: 44px; height: 44px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel { animation: none; }
+    .sigbox, .copy, .cta, .icon-btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="hd">
+    <span class="mark">Citation Snap</span>
+    <button class="icon-btn" type="button" id="settings" aria-label="设置">
+      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+        <path d="M2.2 5.2h7.2M12.4 5.2h1.4M2.2 10.8h3.2M8.4 10.8h5.4"/>
+        <circle cx="11" cy="5.2" r="1.6"/><circle cx="6.2" cy="10.8" r="1.6"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="bar">
+    <span class="no" aria-hidden="true">01</span>
+    <span class="meta">pubs.acs.org · 8</span>
+    <button class="light" type="button" id="light" aria-expanded="false" aria-controls="panel" aria-label="置信度 0.87，完整，可直接使用。展开详情">
+      <span class="sigbox"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+  <div class="panel" id="panel" role="region" aria-label="置信度详情" hidden></div>
+
+  <div class="rows" id="rows">
+    <div class="row" data-key="doi">
+      <span class="lab" data-lab>DOI</span>
+      <span class="val val--mono" data-val>10.1021/acs.jmedchem.6c02786</span>
+      <button class="copy" type="button" data-copy aria-label="复制 DOI">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+          <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="row" data-key="title">
+      <span class="lab" data-lab>标题</span>
+      <span class="val val--title" data-val><span>Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist</span></span>
+      <button class="copy" type="button" data-copy aria-label="复制 标题">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+          <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="row" data-key="authors">
+      <span class="lab" data-lab>作者</span>
+      <span class="val val--authors" data-val>He, Zhiyu; Zeng, Fengmei; Wen, Chutong; Chen, Zhe; Huang, Junlin; Wu, Li 等</span>
+      <button class="copy" type="button" data-copy aria-label="复制 作者">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+          <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="row" data-key="journal">
+      <span class="lab" data-lab>期刊</span>
+      <span class="val" data-val>Journal of Medicinal Chemistry</span>
+      <button class="copy" type="button" data-copy aria-label="复制 期刊">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+          <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="row" data-key="year">
+      <span class="lab" data-lab>年代</span>
+      <span class="val val--num" data-val>2026</span>
+      <button class="copy" type="button" data-copy aria-label="复制 年代">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+          <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="row" data-key="volume">
+      <span class="lab" data-lab>卷</span>
+      <span class="val val--num" data-val>69</span>
+      <button class="copy" type="button" data-copy aria-label="复制 卷">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+          <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="row" data-key="issue">
+      <span class="lab" data-lab>期</span>
+      <span class="val val--num" data-val>12</span>
+      <button class="copy" type="button" data-copy aria-label="复制 期">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+          <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="row" data-key="pages">
+      <span class="lab" data-lab>页码</span>
+      <span class="val val--num" data-val>8231–8245</span>
+      <button class="copy" type="button" data-copy aria-label="复制 页码">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/>
+          <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="bar">
+    <span class="no" aria-hidden="true">02</span>
+  </div>
+
+  <div class="fmtrow">
+    <select class="fmt-select" id="fmt" aria-label="引文格式"></select>
+    <span class="cnt" id="cnt">13</span>
+  </div>
+
+  <p class="preview"><span id="preview"></span></p>
+  <button class="cta" type="button" id="cta">复制引文</button>
+
+  <footer class="ft">
+    <span class="ver">v1.4.0</span>
+    <div class="ft-actions">
+      <button class="icon-btn" type="button" id="help" aria-label="帮助">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="6"/><path d="M6.3 6.3a1.75 1.75 0 1 1 2.35 1.65c-.45.19-.7.55-.7 1.03v.3"/><circle cx="8" cy="11.5" r=".7" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <button class="icon-btn" type="button" id="feedback" aria-label="反馈">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.5 9.4a1.5 1.5 0 0 1-1.5 1.5H6.2L3.4 13v-2.1h-.1a1.5 1.5 0 0 1-1.5-1.5V4.4a1.5 1.5 0 0 1 1.5-1.5h7.7a1.5 1.5 0 0 1 1.5 1.5Z"/>
+          <path d="M5.2 6.4h5.4M5.2 8.6h3.4"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <span class="sr" id="live" role="status" aria-live="polite"></span>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var P = new URLSearchParams(location.search);
+  var theme = P.get("theme") || "classic";
+  var lang = P.get("lang") === "en" ? "en" : "zh";
+  var emptyMode = P.get("empty") === "1";
+  var openInit = P.get("panel") === "open";
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+
+  var T = {
+    zh: {
+      labels: { doi: "DOI", title: "标题", authors: "作者", journal: "期刊", year: "年代", volume: "卷", issue: "期", pages: "页码" },
+      groups: { general: "通用", chemistry: "化学", life: "生命科学·综合", medicine: "医学" },
+      copyOf: function (l) { return "复制 " + l; },
+      tiers: { H: "完整", M: "可用", L: "部分", N: "未识别" },
+      rule: "规则", layers: "命中层", details: "置信度详情",
+      manual: "需人工核对",
+      light: function (v, t) { return "置信度 " + v + "，" + t + "，可直接使用。展开详情"; },
+      copy: "复制引文", copied: "已复制", settings: "设置", help: "帮助", feedback: "反馈",
+      fmtLabel: "引文格式"
+    },
+    en: {
+      labels: { doi: "DOI", title: "Title", authors: "Authors", journal: "Journal", year: "Year", volume: "Volume", issue: "Issue", pages: "Pages" },
+      groups: { general: "General", chemistry: "Chemistry", life: "Life Sciences & General", medicine: "Medicine" },
+      copyOf: function (l) { return "Copy " + l; },
+      tiers: { H: "Complete", M: "Usable", L: "Partial", N: "Unrecognized" },
+      rule: "Rule", layers: "Layers", details: "Confidence details",
+      manual: "Manual check required",
+      light: function (v, t) { return "Confidence " + v + ", " + t + ", Ready to use. Show details"; },
+      copy: "Copy citation", copied: "Copied", settings: "Settings", help: "Help", feedback: "Feedback",
+      fmtLabel: "Citation format"
+    }
+  }[lang];
+
+  var DOI = "10.1021/acs.jmedchem.6c02786";
+  var TITLE = "Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist";
+  var AUTHORS = "He, Zhiyu; Zeng, Fengmei; Wen, Chutong; Chen, Zhe; Huang, Junlin; Wu, Li";
+  var JOURNAL = "Journal of Medicinal Chemistry";
+  var CONF = { value: 0.87, ruleId: "acs", hits: ["site-rule", "highwire", "jsonld"] };
+
+  var FORMATS = [
+    { id: "gbt", group: "general", label: "GB/T 7714-2015",
+      text: "HE Z, ZENG F, WEN C, et al. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist[J]. Journal of Medicinal Chemistry, 2026, 69(12): 8231-8245. DOI: 10.1021/acs.jmedchem.6c02786." },
+    { id: "apa", group: "general", label: "APA 7th",
+      text: "He, Z., Zeng, F., Wen, C., Chen, Z., Huang, J., & Wu, L. (2026). Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. Journal of Medicinal Chemistry, 69(12), 8231\u20138245. https://doi.org/10.1021/acs.jmedchem.6c02786" },
+    { id: "ris", group: "general", label: "RIS（导入 EndNote / Zotero）",
+      text: "TY  - JOUR\nAU  - He, Zhiyu\nTI  - Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist\nJO  - Journal of Medicinal Chemistry\nPY  - 2026\nVL  - 69\nIS  - 12\nSP  - 8231\nEP  - 8245\nDO  - 10.1021/acs.jmedchem.6c02786\nER  -" },
+    { id: "bibtex", group: "general", label: "BibTeX",
+      text: "@article{he2026discovery,\n  title   = {Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist},\n  author  = {He, Zhiyu and Zeng, Fengmei and Wen, Chutong and Chen, Zhe and Huang, Junlin and Wu, Li},\n  journal = {Journal of Medicinal Chemistry},\n  year    = {2026}, volume = {69}, number = {12}, pages = {8231--8245},\n  doi     = {10.1021/acs.jmedchem.6c02786}\n}" },
+    { id: "compact", group: "general", label: "紧凑单行",
+      text: "He Z, Zeng F, Wen C, et al. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J Med Chem. 2026;69(12):8231-8245. doi:10.1021/acs.jmedchem.6c02786" },
+    { id: "acs", group: "chemistry", label: "ACS（JACS 等，ACS Guide 2026）",
+      text: "(1) He, Z.; Zeng, F.; Wen, C.; Chen, Z.; Huang, J.; Wu, L.; et al. Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist. J. Med. Chem. 2026, 69 (12), 8231\u20138245. DOI: 10.1021/acs.jmedchem.6c02786." },
+    { id: "angew", group: "chemistry", label: "Angewandte Chemie Int. Ed.",
+      text: "He, Z.; Zeng, F.; Wen, C.; Chen, Z.; Huang, J.; Wu, L. Discovery and Pharmacological Characterization of YS2025655, a Potent and Orally Bioavailable TASK-3 Potassium Channel Agonist. Angew. Chem. Int. Ed. 2026, 69, 8231\u20138245. DOI: 10.1021/acs.jmedchem.6c02786." },
+    { id: "rsc", group: "chemistry", label: "RSC（Chem. Commun. 等）",
+      text: "He, Z.; Zeng, F.; Wen, C.; Chen, Z.; Huang, J.; Wu, L. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J. Med. Chem. 2026, 69, 8231\u20138245. https://doi.org/10.1021/acs.jmedchem.6c02786" },
+    { id: "nature", group: "life", label: "Nature / Nature 系列",
+      text: "He, Z., Zeng, F., Wen, C., Chen, Z., Huang, J. & Wu, L. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J. Med. Chem. 69, 8231\u20138245 (2026)." },
+    { id: "science", group: "life", label: "Science",
+      text: "He, Z. et al. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J. Med. Chem. 69, 8231\u20138245 (2026)." },
+    { id: "cell", group: "life", label: "Cell / Cell Press",
+      text: "He, Z., Zeng, F., Wen, C., Chen, Z., Huang, J. & Wu, L. Discovery and pharmacological characterization of YS2025655. J. Med. Chem. 69, 8231\u20138245 (2026)." },
+    { id: "pnas", group: "life", label: "PNAS",
+      text: "He Z, Zeng F, Wen C, Chen Z, Huang J, Wu L. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J Med Chem. 2026;69(12):8231\u20138245." },
+    { id: "vancouver", group: "medicine", label: "Vancouver / ICMJE（生物医学）",
+      text: "He Z, Zeng F, Wen C, Chen Z, Huang J, Wu L. Discovery and pharmacological characterization of YS2025655, a potent and orally bioavailable TASK-3 potassium channel agonist. J Med Chem. 2026;69(12):8231-8245. doi:10.1021/acs.jmedchem.6c02786" }
+  ];
+
+  var GROUP_ORDER = ["general", "chemistry", "life", "medicine"];
+  var current = "acs";
+
+  var app = document.getElementById("app");
+  var live = document.getElementById("live");
+  var panel = document.getElementById("panel");
+  var lightBtn = document.getElementById("light");
+  var sig = lightBtn.querySelector(".sigbox");
+  var preview = document.getElementById("preview");
+  var sel = document.getElementById("fmt");
+
+  function tierOf(value, hasAny) {
+    if (!hasAny) return "N";
+    if (value >= 0.85) return "H";
+    if (value >= 0.60) return "M";
+    if (value >= 0.30) return "L";
+    return "N";
+  }
+  function tierColor(t) {
+    return t === "H" ? "var(--moss)" : t === "M" ? "var(--ochre)" : t === "L" ? "var(--crimson)" : "var(--ink-faint)";
+  }
+
+  var WARN = '<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink-soft);flex:none"><path d="M6 1.7 11 10.3H1z"/><path d="M6 4.6v2.6"/><path d="M6 9.1v.05"/></svg>';
+
+  var tier = tierOf(CONF.value, true);
+  app.style.setProperty("--tier", tierColor(tier));
+  var litCount = { H: 3, M: 2, L: 1, N: 0 }[tier];
+  Array.prototype.forEach.call(sig.children, function (bar, i) {
+    if (i < litCount) bar.classList.add("on");
+  });
+
+  /* ---------- 字段 ---------- */
+  var values = {
+    doi: DOI, title: TITLE, journal: JOURNAL, year: "2026",
+    authors: AUTHORS + (lang === "zh" ? " 等" : " et al."),
+    volume: "69", issue: "12", pages: "8231\u20138245"
+  };
+  if (emptyMode) { values.volume = ""; values.issue = ""; values.pages = ""; }
+
+  Array.prototype.forEach.call(document.querySelectorAll("#rows .row"), function (row) {
+    var key = row.dataset.key;
+    var lab = row.querySelector("[data-lab]");
+    var val = row.querySelector("[data-val]");
+    var cp = row.querySelector("[data-copy]");
+    var text = T.labels[key];
+    lab.textContent = text;
+    /* mono 只用于纯拉丁/数字内容；含中文的标签回落正文族 */
+    lab.classList.toggle("lab--latin", /^[\x20-\x7E]+$/.test(text));
+    var v = values[key];
+    if (key === "title") {
+      var span = val.querySelector("span");
+      span.textContent = v || "\u2014";
+      val.classList.toggle("val--empty", !v);
+    } else {
+      val.textContent = v || "\u2014";
+      val.classList.toggle("val--empty", !v);
+    }
+    cp.setAttribute("aria-label", T.copyOf(text));
+    cp.dataset.value = v;
+    if (!v) cp.disabled = true;
+  });
+
+  document.getElementById("settings").setAttribute("aria-label", T.settings);
+  document.getElementById("help").setAttribute("aria-label", T.help);
+  document.getElementById("feedback").setAttribute("aria-label", T.feedback);
+  document.getElementById("cta").textContent = T.copy;
+  lightBtn.setAttribute("aria-label", T.light(CONF.value.toFixed(2), T.tiers[tier]));
+  panel.setAttribute("aria-label", T.details);
+  sel.setAttribute("aria-label", T.fmtLabel);
+
+  /* ---------- 复制 ---------- */
+  var ICON_COPY = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.6" y="5.6" width="8" height="8" rx="1.6"/><path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>';
+  var ICON_DONE = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 8.6l3.1 3.1 6.1-6.7"/></svg>';
+  var ICON_FAIL = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.2v6.2"/><circle cx="8" cy="12.4" r=".85" fill="currentColor" stroke="none"/></svg>';
+
+  function flash(btn, ok) {
+    if (btn.dataset.busy) return;
+    btn.dataset.busy = "1";
+    btn.innerHTML = ok ? ICON_DONE : ICON_FAIL;
+    btn.classList.add(ok ? "is-done" : "is-fail");
+    live.textContent = T.copied;
+    setTimeout(function () {
+      btn.innerHTML = ICON_COPY;
+      btn.classList.remove("is-done", "is-fail");
+      delete btn.dataset.busy;
+    }, 800);
+  }
+  function copyText(text, btn) {
+    var done = function () { flash(btn, true); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+    else done();
+  }
+
+  document.getElementById("rows").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-copy]");
+    if (!btn || btn.disabled) return;
+    copyText(btn.dataset.value || "", btn);
+  });
+
+  /* ---------- 面板 ---------- */
+  function buildPanel() {
+    panel.innerHTML = "";
+    var head = document.createElement("div");
+    head.className = "panel-head";
+    var num = document.createElement("span");
+    num.className = "panel-val";
+    num.textContent = CONF.value.toFixed(2);
+    var dot = document.createElement("span");
+    dot.className = "panel-dot";
+    dot.setAttribute("aria-hidden", "true");
+    var tierEl = document.createElement("span");
+    tierEl.className = "panel-tier";
+    if (tier === "L" || tier === "N") tierEl.innerHTML = WARN;
+    var txt = document.createElement("span");
+    txt.textContent = T.tiers[tier];
+    tierEl.appendChild(txt);
+    if (tier === "L" || tier === "N") {
+      var warnSr = document.createElement("span");
+      warnSr.className = "sr";
+      warnSr.textContent = T.manual;
+      tierEl.appendChild(warnSr);
+    }
+    head.appendChild(num); head.appendChild(dot); head.appendChild(tierEl);
+    panel.appendChild(head);
+
+    function kv(k, v) {
+      var g = document.createElement("div");
+      g.className = "panel-kv";
+      var kk = document.createElement("span");
+      kk.className = "panel-k";
+      kk.textContent = k;
+      var vv = document.createElement("span");
+      vv.className = "panel-v";
+      vv.textContent = v;
+      g.appendChild(kk); g.appendChild(vv);
+      panel.appendChild(g);
+    }
+    kv(T.rule, CONF.ruleId);
+    kv(T.layers, CONF.hits.join(" \u2192 "));
+  }
+  function openPanel() {
+    buildPanel();
+    panel.hidden = false;
+    lightBtn.setAttribute("aria-expanded", "true");
+    setTimeout(reportHeight, 0);
+  }
+  function closePanel() {
+    panel.hidden = true;
+    panel.innerHTML = "";
+    lightBtn.setAttribute("aria-expanded", "false");
+    setTimeout(reportHeight, 0);
+  }
+  lightBtn.addEventListener("click", function () {
+    if (lightBtn.getAttribute("aria-expanded") === "true") closePanel(); else openPanel();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lightBtn.getAttribute("aria-expanded") === "true") closePanel();
+  });
+
+  /* ---------- 格式：原生 select，全量 13 项 + optgroup ---------- */
+  GROUP_ORDER.forEach(function (g) {
+    var items = FORMATS.filter(function (f) { return f.group === g; });
+    if (!items.length) return;
+    var og = document.createElement("optgroup");
+    og.label = T.groups[g];
+    items.forEach(function (f) {
+      var o = document.createElement("option");
+      o.value = f.id;
+      o.textContent = f.label;
+      o.title = f.label;
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+
+  function applyFormat(id) {
+    current = id;
+    var f = null;
+    for (var i = 0; i < FORMATS.length; i++) if (FORMATS[i].id === id) f = FORMATS[i];
+    if (!f) f = FORMATS[0];
+    preview.textContent = f.text;
+    sel.value = f.id;
+    /* 闭合态 select 与选中项的 title 均为 label 全文 */
+    sel.title = f.label;
+    var opt = sel.options[sel.selectedIndex];
+    if (opt) opt.title = f.label;
+    live.textContent = f.label;
+  }
+
+  sel.addEventListener("change", function () { applyFormat(sel.value); });
+  applyFormat(current);
+
+  document.getElementById("cta").addEventListener("click", function () {
+    copyText(preview.textContent, this);
+  });
+
+  /* ---------- 供对比页测量高度 ---------- */
+  function reportHeight() {
+    if (window.parent === window) return;
+    var app = document.getElementById("app");
+    var h = Math.ceil(app.getBoundingClientRect().bottom + (window.pageYOffset || 0)) + 2;
+    window.parent.postMessage({ cs: "height", k: "c", h: h }, "*");
+  }
+  window.addEventListener("load", reportHeight);
+  window.addEventListener("resize", reportHeight);
+
+  if (openInit) openPanel();
+})();
+</script>
+</body>
+</html>

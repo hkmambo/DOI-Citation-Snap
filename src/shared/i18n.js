@@ -2,7 +2,8 @@
  *
  * 职责边界：
  *   - 只保存语言包、检测浏览器语言、解析偏好、查表替换；
- *   - 静态文案通过 data-i18n* 属性写入 textContent / placeholder / title，不拼接 HTML 字符串；
+ *   - 静态文案通过 data-i18n* 属性写入 textContent / placeholder / title / aria-label，
+ *     不拼接 HTML 字符串；
  *   - 不读取页面内容、不联网、不依赖 chrome.i18n（后者无法覆盖用户选择）。
  *
  * 跟随系统判定：navigator.languages[0] || navigator.language，
@@ -18,7 +19,7 @@
 
   var MESSAGES = {
     zh: {
-      extName: 'DOI引文速取',
+      extName: 'Citation Snap 引文速取',
       brandSub: 'Citation Snap · 论文元数据提取',
       settings: '设置',
       loading: '正在读取当前页面…',
@@ -31,6 +32,8 @@
       publicationInfo: '出版信息',
       doiOpen: '在 doi.org 打开 ↗',
       checkUpdate: '检查更新',
+      menuCopyDoi: '复制本页论文 DOI',
+      menuCopyCitation: '复制本页论文引文',
 
       confidence: '置信度 {label} ({value})',
       ruleLabel: '规则 {rule}',
@@ -49,6 +52,33 @@
       diff: '差异：{items}',
       builtinFormat: '内置格式 · {group}',
 
+      /* ---- 弹窗「卡片台」：模块名 / 8 个字段 / 置信度灯与面板 ---- */
+      modMeta: '元数据',
+      modCite: '引文',
+      journalLabel: '期刊',
+      yearLabel: '年代',
+      volumeLabel: '卷',
+      issueLabel: '期',
+      pagesLabel: '页码',
+      copyField: '复制 {label}',
+      copyFieldOk: '已复制 {label}',
+      openDoi: '在 doi.org 打开',
+      fmtLabel: '引文格式',
+      previewLabel: '引文预览',
+      confDetails: '置信度详情',
+      /* ruleLabel / layers 是「标签 + 值」整句，面板两列布局需要拆开的纯标签 */
+      ruleKey: '规则',
+      layersKey: '命中层',
+      tipConfidence: '置信度 {value} · {tier}',
+      lightOpen: '置信度 {value}，{tier}。展开详情',
+      manualCheck: '需人工核对',
+      /* 置信度档位名（10-model.js 以中文给出，这里只做界面层映射） */
+      tierFull: '完整',
+      tierUsable: '可用',
+      tierPartial: '部分',
+      tierFragment: '片段',
+      tierNone: '未识别',
+
       updateSection: '版本更新',
       newVersion: '新版本',
       currentVersion: '当前 v{version}',
@@ -65,8 +95,9 @@
       checkFailed: '检查失败',
       ignoredVersion: '已忽略版本 {v}',
 
+      settingsDocTitle: 'Citation Snap 引文速取 · 设置',
       settingsTitle: '设置与站点规则',
-      settingsSub: 'Citation Snap · 设置仅存本地与同步存储，不上传页面内容',
+      settingsSub: 'Citation Snap 引文速取 · 设置仅存本地与同步存储，不上传页面内容',
       navGeneral: '基本设置',
       navUpdate: '版本更新',
       navCsl: '引文样式',
@@ -193,7 +224,7 @@
     },
 
     en: {
-      extName: 'DOI Citation Copier',
+      extName: 'Citation Snap 引文速取',
       brandSub: 'Citation Snap · Paper metadata extractor',
       settings: 'Settings',
       loading: 'Reading the current page…',
@@ -206,6 +237,8 @@
       publicationInfo: 'Publication',
       doiOpen: 'Open at doi.org ↗',
       checkUpdate: 'Check for updates',
+      menuCopyDoi: 'Copy paper DOI (this page)',
+      menuCopyCitation: 'Copy paper citation (this page)',
 
       confidence: 'Confidence {label} ({value})',
       ruleLabel: 'Rule {rule}',
@@ -224,6 +257,31 @@
       diff: 'Differences: {items}',
       builtinFormat: 'Built-in · {group}',
 
+      /* ---- Popup "desk" layout: module names / 8 fields / confidence lamp ---- */
+      modMeta: 'Metadata',
+      modCite: 'Citation',
+      journalLabel: 'Journal',
+      yearLabel: 'Year',
+      volumeLabel: 'Volume',
+      issueLabel: 'Issue',
+      pagesLabel: 'Pages',
+      copyField: 'Copy {label}',
+      copyFieldOk: '{label} copied',
+      openDoi: 'Open at doi.org',
+      fmtLabel: 'Citation format',
+      previewLabel: 'Citation preview',
+      confDetails: 'Confidence details',
+      ruleKey: 'Rule',
+      layersKey: 'Layers',
+      tipConfidence: 'Confidence {value} · {tier}',
+      lightOpen: 'Confidence {value}, {tier}. Show details',
+      manualCheck: 'Manual check required',
+      tierFull: 'Complete',
+      tierUsable: 'Usable',
+      tierPartial: 'Partial',
+      tierFragment: 'Fragment',
+      tierNone: 'Unrecognized',
+
       updateSection: 'Update',
       newVersion: 'New version',
       currentVersion: 'Current v{version}',
@@ -240,8 +298,9 @@
       checkFailed: 'Check failed',
       ignoredVersion: 'Ignored version {v}',
 
+      settingsDocTitle: 'Citation Snap 引文速取 · Settings',
       settingsTitle: 'Settings & site rules',
-      settingsSub: 'Citation Snap · Settings stay local/synced; page content is never uploaded',
+      settingsSub: 'Citation Snap 引文速取 · Settings stay local/synced; page content is never uploaded',
       navGeneral: 'General',
       navUpdate: 'Update',
       navCsl: 'Styles',
@@ -431,7 +490,7 @@
   function getLocale() { return current; }
   function t(key, vars) { return translate(current, key, vars); }
 
-  /* 静态文案：只写 textContent / placeholder / title，绝不拼 HTML。 */
+  /* 静态文案：只写 textContent / placeholder / title / aria-label，绝不拼 HTML。 */
   function applyStatic(doc, locale) {
     var d = doc || (typeof document !== 'undefined' ? document : null);
     if (!d) return 0;
@@ -444,9 +503,21 @@
         count++;
       }
     }
+    /* aria-label 不是可赋值的同名属性（nodes[i].ariaLabel 无效），必须走 setAttribute。
+       这里只统计真正实现了 setAttribute 的节点：applyStatic 可能拿到最小测试桩，
+       桩上的缺失方法应当安静跳过，而不是让计数口径失真。 */
+    function fillAttr(attr, name) {
+      var nodes = d.querySelectorAll('[' + attr + ']');
+      for (var i = 0; i < nodes.length; i++) {
+        if (typeof nodes[i].setAttribute !== 'function') continue;
+        nodes[i].setAttribute(name, translate(loc, nodes[i].getAttribute(attr)));
+        count++;
+      }
+    }
     fill('data-i18n', 'textContent');
     fill('data-i18n-placeholder', 'placeholder');
     fill('data-i18n-title', 'title');
+    fillAttr('data-i18n-aria', 'aria-label');
     if (d.documentElement) d.documentElement.lang = loc === 'zh' ? 'zh-CN' : 'en';
     return count;
   }

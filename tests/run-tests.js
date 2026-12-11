@@ -670,6 +670,12 @@ function finish() {
   eq(I.formatLabel('紧凑单行'), 'Compact one-line', '格式标签英文化');
   ok(I.warningText('所选 CSL 样式已不存在，已回落到 GB/T 7714；请在设置页重新导入。').indexOf('fell back') !== -1,
     'CSL 回落警告英文化');
+  eq(Object.keys(I.MESSAGES.zh).sort().join(','), Object.keys(I.MESSAGES.en).sort().join(','),
+    '中英语言包键集合一致（无漏译）');
+  eq(I.translate('zh', 'menuCopyDoi'), '复制本页论文 DOI', '右键菜单 DOI 文案（中文）');
+  eq(I.translate('en', 'menuCopyDoi'), 'Copy paper DOI (this page)', '右键菜单 DOI 文案（英文）');
+  eq(I.translate('zh', 'menuCopyCitation'), '复制本页论文引文', '右键菜单引文案（中文）');
+  eq(I.translate('en', 'menuCopyCitation'), 'Copy paper citation (this page)', '右键菜单引文案（英文）');
   I.setLocale('zh');
   eq(I.t('copy'), '复制', '切回中文后 t() 跟随');
   eq(I.groupLabel('化学'), '化学', '中文模式分组名保持原样');

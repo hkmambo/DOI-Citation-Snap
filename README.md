@@ -2,7 +2,7 @@
 
 基于 **Manifest V3** 的 Chromium（Chrome / Edge）扩展：在期刊论文页一键提取 DOI 与引文元数据，复制 DOI 或规范化引文文本。面向生物医药 / 化学领域，内置 Nature、Science、Cell、ACS、Springer、Wiley、Elsevier(ScienceDirect) 等站点规则、**13 种引文格式**（含 Nature / Science / Cell / ACS / Angewandte / RSC / PNAS / Vancouver），并支持**导入 CSL 样式文件**扩展任意期刊格式与**可配置站点规则**。
 
-> 交付状态：可直接「加载已解压的扩展程序」运行（当前 **v1.3.2**，含全新界面、中英文界面语言、五种浅色配色、仓库与安装包改名后的版本检测适配，以及桌面弹窗宽度修复、设置页版本号动态读取与版本检测后台命名空间修复）；Node 验证用例 **300/300 通过**，项目静态自检 **128/128 通过**，真实 Chrome DOM 烟测 **12/12 通过**，真实 Nature Chemistry 页面逐层诊断通过。发布到商店属于对外动作，仅提供方案（见 `STORE_REVIEW.md`），需人工确认后执行。
+> 交付状态：可直接「加载已解压的扩展程序」运行（当前 **v1.4.0**，本地预览版，未发布；相对线上 v1.3.2 的增量是一组代码审查修复：右键菜单国际化、离屏文档并发锁、清单空值兜底、后台检测收尾窗口。功能层面沿用全新界面、中英文界面语言、五种浅色配色、仓库与安装包改名后的版本检测适配、桌面弹窗宽度修复、设置页版本号动态读取与版本检测后台命名空间修复）；Node 验证用例 **305/305 通过**，项目静态自检 **138/138 通过**，后台运行时 **9/9 通过**，真实 Chrome DOM 烟测 **12/12 通过**，真实 Nature Chemistry 页面逐层诊断通过。发布到商店属于对外动作，仅提供方案（见 `STORE_REVIEW.md`），需人工确认后执行。
 
 
 
@@ -51,7 +51,7 @@
 | `assets/icon{16,32,48,128}.png` | 扩展图标 |
 | `DOI-Citation-Snap_v1.3.2.zip` | v1.3.2 可直接加载的分发包（命名规则 `DOI-Citation-Snap_v<版本号>.zip`，仓库根目录同步提供） |
 | `scripts/{make_icons.py,build_live_fixture.py,build_author_fixture.js}` | 图标生成；真实页面 HTML → 结构化快照夹具（DOI / 作者两例） |
-| `tests/{run-tests.js,fixtures.js,html-scanner.js,check-project.js,repro-nature.js,browser-smoke.js}` | 验证用例、项目自检、逐层诊断、真实 Chrome DOM 烟测 |
+| `tests/{run-tests.js,fixtures.js,html-scanner.js,check-project.js,background-runtime.js,repro-nature.js,browser-smoke.js}` | 验证用例、项目自检、后台运行时模拟、逐层诊断、真实 Chrome DOM 烟测 |
 | `tests/csl/*.csl` | 11 个官方 CSL 样式夹具（10 独立 + 1 依赖），用于引擎离线回归 |
 | `tests/live/nature-s41557-026-02249-9.json` | 2026-11-27 真实 Nature Chemistry 页面快照（DOI 线上缺陷回归夹具） |
 | `tests/live/springer-nature-s41586-026-11141-y.json` | 2026-12-07 真实 Springer Nature 页面快照（作者 ORCID / `na1` 清洗回归夹具） |
@@ -250,13 +250,14 @@
 ## 8. 验证用例
 
 ```bash
-node tests/run-tests.js        # 300 项：13 个出版社夹具 + 两个真实页面回归 + 作者清洗 + 13 种格式 + 官方 CSL 样式 + 规则/样式存储 + 版本检测（含新仓库/包名）+ 中英文界面 + 五色主题
-node tests/check-project.js    # 128 项：清单、文件引用、CSP、权限最小化、CSL / 更新链路、UI / i18n / 主题链路、弹窗宽度防自锁、设置页版本号、后台命名空间、JS 语法
+node tests/run-tests.js        # 305 项：13 个出版社夹具 + 两个真实页面回归 + 作者清洗 + 13 种格式 + 官方 CSL 样式 + 规则/样式存储 + 版本检测（含新仓库/包名）+ 中英文界面（含右键菜单文案）+ 五色主题
+node tests/check-project.js    # 138 项：清单、文件引用、CSP、权限最小化、CSL / 更新链路、UI / i18n / 主题链路、弹窗宽度防自锁、设置页版本号、后台命名空间、菜单国际化、离屏并发锁、清单兜底、JS 语法
+node tests/background-runtime.js  # 9 项：Node + vm 模拟 MV3 后台，验证菜单跟随语言、语言变化即时重建、并发复制只建一次离屏文档、清单缺失仍能启动
 node tests/repro-nature.js     # 真实 Nature 页面逐层诊断（含 v1.0.0 缺陷对照）
 node tests/browser-smoke.js    # 真实 Chrome headless DOM 烟测 12 项（无 Chrome 则自动 SKIP）
 ```
 
-已执行结果（v1.3.2）：`run-tests.js` 通过 300 / 失败 0；`check-project.js` 通过 128 / 失败 0；`repro-nature.js` 输出 DOI `10.1038/s41557-026-02249-9`、置信度 1.00；`browser-smoke.js` 通过 12 / 失败 0。界面另在 190–1280px 九档桌面首帧视口（含 190px 窄首帧回归）、320–414px 四档触屏视口、五种配色与中英文模式下完成浏览器几何与渲染核对（桌面恒为 480px、触屏贴合视口、无横向溢出、点击目标与对比度达标）。
+已执行结果（本机源码，含待发布的审查修复）：`run-tests.js` 通过 305 / 失败 0；`check-project.js` 通过 138 / 失败 0；`background-runtime.js` 通过 9 / 失败 0；`repro-nature.js` 输出 DOI `10.1038/s41557-026-02249-9`、置信度 1.00；`browser-smoke.js` 通过 12 / 失败 0。界面另在 190–1280px 九档桌面首帧视口（含 190px 窄首帧回归）、320–414px 四档触屏视口、五种配色与中英文模式下完成浏览器几何与渲染核对（桌面恒为 480px、触屏贴合视口、无横向溢出、点击目标与对比度达标）。
 
 `tests/html-scanner.js` 用轻量 HTML 扫描器构造与生产环境同形状的纯 JSON 快照，因此无需 jsdom。**真实页面回归夹具**由 `scripts/build_live_fixture.py` 从 curl 保存的原始 HTML 生成（`tests/live/nature-s41557-026-02249-9.json`），保留 196 个 meta、150 个链接与 110 条参考文献锚文本污染，可在 Node 端离线复现线上问题。**作者清洗夹具**由 `scripts/build_author_fixture.js` 从 2026-12-07 抓取的 Springer Nature 页面生成（`tests/live/springer-nature-s41586-026-11141-y.json`），同时保留修复后规则命中的 12 条 `data-test="author-name"` 锚文本与旧规则命中的 13 段整段 `li` 脏文本（含 ORCID、`na1`、单位上标），分别验证规则层与通用清洗层。`tests/browser-smoke.js` 用该夹具的 meta 加 Nature 参考文献 DOM 结构重建页面，内联内容脚本后调用本机 Chrome `--headless --dump-dom`，验证 `querySelectorAll` / `closest` / 参考文献剔除 / `cloneNode` 等真实 DOM 行为，并额外验证 **CSL 校验与渲染、内置 Nature / ACS 格式**在真实浏览器内可用；无需 Playwright 或联网。**扩展安装后的端到端人工烟测仍需执行**（清单见 `STORE_REVIEW.md` 第 6 节）。
 
@@ -330,7 +331,7 @@ node tests/browser-smoke.js    # 真实 Chrome headless DOM 烟测 12 项（无 
 | 站点规则（`50-site-rules.js`） | nature / springer 的 `authors` 选择器由 `ul.c-article-author-list li` 改为 `a[data-test='author-name']` 优先，`meta[name='citation_author']` 兜底 | 直接命中纯姓名锚文本，不再读到 ORCID / 脚注 |
 | 通用清洗（`20-normalize.js`） | 新增 `cleanAuthorName()`：删 ORCID 标记与 URL、`naN` 脚注、单位上标编号、尾随 `, & …`、省略号占位；保留连字符姓名与中文姓名 | 任何站点规则读到整段文本时也能兜底，无需逐站改规则 |
 
-两条路径都有真实页面回归断言：新规则命中 12 位作者、旧规则整段 `li` 文本同样还原为 12 位作者，且所有姓名不含 `ORCID` / `naN` / 数字 / `&`。测试数由 213 增至 **227**。此修复作为补丁版本 **v1.1.1** 发布，未新增任何权限；v1.2.0 加入版本检测后总数增至 **252**，加入中英文界面后增至 **279**，加入五种配色后增至 **294**，改名与安装包规则后增至 **300**。
+两条路径都有真实页面回归断言：新规则命中 12 位作者、旧规则整段 `li` 文本同样还原为 12 位作者，且所有姓名不含 `ORCID` / `naN` / 数字 / `&`。测试数由 213 增至 **227**。此修复作为补丁版本 **v1.1.1** 发布，未新增任何权限；v1.2.0 加入版本检测后总数增至 **252**，加入中英文界面后增至 **279**，加入五种配色后增至 **294**，改名与安装包规则后增至 **300**，代码审查修复（菜单国际化 / 离屏并发锁 / 清单兜底）后增至 **305**。
 
 ---
 
@@ -369,7 +370,7 @@ node tests/browser-smoke.js    # 真实 Chrome headless DOM 烟测 12 项（无 
 ## 11. 仓库与第三方许可
 
 - **项目中文名**：**DOI引文速取**（扩展名、文档与仓库描述统一使用）。GitHub 仓库名只允许 ASCII，因此仓库网址为 <https://github.com/hkmambo/DOI-Citation-Snap>；旧地址 `hkmambo/doi-citation-copier` 由 GitHub 自动重定向。
-- **源码仓库**：<https://github.com/hkmambo/DOI-Citation-Snap>，包含 v1.3.2 完整源码、测试、文档、图标及根目录的 `DOI-Citation-Snap_v1.3.2.zip` 分发包。克隆后可直接执行第 8 节的四套验证用例。
+- **源码仓库**：<https://github.com/hkmambo/DOI-Citation-Snap>，包含 v1.3.2 完整源码、测试、文档、图标及根目录的 `DOI-Citation-Snap_v1.3.2.zip` 分发包。克隆后可直接执行第 8 节的五套验证用例。
 - **项目许可**：**MIT**（见仓库根目录 `LICENSE`，Copyright (c) 2026 hkmambo）。MIT 授予源码与文档的复用、修改与再分发权利；`tests/csl/*.csl` 等第三方夹具按下列 CC BY-SA 条款单独处理，不在 MIT 授权范围内。
 - **第三方 CSL 样式夹具**：`tests/csl/*.csl` 共 11 个文件来自官方仓库 <https://github.com/citation-style-language/styles>，按 **CC BY-SA** 许可提供，**仅用于本地回归测试**，不参与扩展运行时、不随 Chrome Web Store 分发包发布；版权归各自作者与 CSL 项目所有。
 - **图标**：`assets/icon{16,32,48,128}.png` 由 `scripts/make_icons.py`（纯标准库）生成并随仓库提供。

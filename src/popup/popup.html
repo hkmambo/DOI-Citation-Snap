@@ -3,73 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="extName">DOI引文速取</title>
+  <title data-i18n="extName">Citation Snap 引文速取</title>
   <link rel="stylesheet" href="../shared/ui.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="ui-mark" aria-hidden="true">DOI</div>
-        <div class="brand-text">
-          <h1 data-i18n="extName">引文速取</h1>
-          <p data-i18n="brandSub">Citation Snap · 论文元数据提取</p>
-        </div>
-      </div>
-      <button id="btnOptions" class="ui-btn ui-btn--quiet" data-i18n="settings">设置</button>
+  <!-- 图标雪碧：全部图标集中在 <symbol> 里，按 <use href="#i-*"> 引用。
+       JS 改状态时只换 use 的 href，不拼 innerHTML，也不重复 9 份复制图标。 -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-copy" viewBox="0 0 16 16">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5.6" y="5.6" width="8" height="8" rx="1.6"></rect>
+          <path d="M10.4 5.6V3.6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path>
+        </g>
+      </symbol>
+      <symbol id="i-done" viewBox="0 0 16 16">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.4 8.6l3.1 3.1 6.1-6.7"></path>
+        </g>
+      </symbol>
+      <symbol id="i-fail" viewBox="0 0 16 16">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3.2v6.2"></path>
+          <circle cx="8" cy="12.4" r=".85" fill="currentColor" stroke="none"></circle>
+        </g>
+      </symbol>
+      <symbol id="i-warn" viewBox="0 0 12 12">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 1.7 11 10.3H1z"></path>
+          <path d="M6 4.6v2.6"></path>
+          <path d="M6 9.1v.05"></path>
+        </g>
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 16 16">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M2.2 5.2h7.2M12.4 5.2h1.4M2.2 10.8h3.2M8.4 10.8h5.4"></path>
+          <circle cx="11" cy="5.2" r="1.6"></circle>
+          <circle cx="6.2" cy="10.8" r="1.6"></circle>
+        </g>
+      </symbol>
+      <symbol id="i-open" viewBox="0 0 16 16">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.6 3.6H4.2A1.4 1.4 0 0 0 2.8 5v6.8a1.4 1.4 0 0 0 1.4 1.4H11a1.4 1.4 0 0 0 1.4-1.4V9.4"></path>
+          <path d="M9.4 2.8h3.8v3.8"></path>
+          <path d="M13.2 2.8 7.6 8.4"></path>
+        </g>
+      </symbol>
+      <symbol id="i-update" viewBox="0 0 16 16">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12.9 8a4.9 4.9 0 1 1-1.5-3.5"></path>
+          <path d="M13.3 2.7v3.1H10.2"></path>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="hd">
+      <span class="mark" data-i18n="extName">Citation Snap 引文速取</span>
+      <button id="btnOptions" class="icon-btn tip" type="button" data-i18n-aria="settings"
+              aria-label="设置" data-tip="设置">
+        <svg class="ic" aria-hidden="true"><use href="#i-settings"></use></svg>
+      </button>
     </header>
 
     <div id="msg" class="msg" role="status" aria-live="polite" data-i18n="loading">正在读取当前页面…</div>
 
     <main id="card" hidden>
-      <section class="ui-section" data-module="metadata">
-        <div class="ui-section-head">
-          <span class="ui-section-no">01</span>
-          <h2 class="ui-section-title" data-i18n="metaSection">识别结果</h2>
+      <section class="card" aria-labelledby="mod-meta">
+        <div class="card-head card-head--meta">
+          <h2 class="card-name" id="mod-meta" data-i18n="modMeta">元数据</h2>
+          <button id="light" class="light tip" type="button" aria-expanded="false"
+                  aria-controls="confPanel" aria-label="置信度" data-tip="置信度">
+            <span class="ring"><span class="core"></span></span>
+          </button>
         </div>
 
-        <div class="doi-band">
-          <span class="doi-key" data-i18n="doi">DOI</span>
-          <code id="doi" title=""></code>
-          <button id="btnCopyDoi" class="ui-btn ui-btn--primary" data-i18n="copy">复制</button>
+        <div id="confPanel" class="panel" role="region" data-i18n-aria="confDetails"
+             aria-label="置信度详情" hidden></div>
+
+        <div class="rows" id="rows">
+          <div class="row">
+            <div class="fg">
+              <span class="lab" id="lab-doi" data-i18n="doi">DOI</span>
+              <textarea id="doi" class="val val--ta ta-auto" rows="1" readonly spellcheck="false"
+                        aria-labelledby="lab-doi"></textarea>
+              <button id="btnCopyDoi" class="copy" type="button" data-copy data-key="doi" aria-label="复制 DOI">
+                <svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="fg">
+              <span class="lab" id="lab-title" data-i18n="titleLabel">标题</span>
+              <textarea id="fTitle" class="val val--ta ta-auto" rows="1" readonly spellcheck="false"
+                        aria-labelledby="lab-title"></textarea>
+              <button class="copy" type="button" data-copy data-key="title" aria-label="复制 标题">
+                <svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="fg">
+              <span class="lab" id="lab-authors" data-i18n="authorsLabel">作者</span>
+              <textarea id="fAuthors" class="val val--ta ta-auto" rows="1" readonly spellcheck="false"
+                        aria-labelledby="lab-authors"></textarea>
+              <button class="copy" type="button" data-copy data-key="authors" aria-label="复制 作者">
+                <svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="fg">
+              <span class="lab" id="lab-journal" data-i18n="journalLabel">期刊</span>
+              <textarea id="fJournal" class="val val--ta ta-auto" rows="1" readonly spellcheck="false"
+                        aria-labelledby="lab-journal"></textarea>
+              <button class="copy" type="button" data-copy data-key="journal" aria-label="复制 期刊">
+                <svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>
+              </button>
+            </div>
+          </div>
+          <div class="row row--pair">
+            <div class="fg">
+              <span class="lab" id="lab-year" data-i18n="yearLabel">年代</span>
+              <span id="fYear" class="val" aria-labelledby="lab-year"></span>
+            </div>
+            <div class="fg">
+              <span class="lab" id="lab-volume" data-i18n="volumeLabel">卷</span>
+              <span id="fVolume" class="val" aria-labelledby="lab-volume"></span>
+            </div>
+          </div>
+          <div class="row row--pair">
+            <div class="fg">
+              <span class="lab" id="lab-issue" data-i18n="issueLabel">期</span>
+              <span id="fIssue" class="val" aria-labelledby="lab-issue"></span>
+            </div>
+            <div class="fg">
+              <span class="lab" id="lab-pages" data-i18n="pagesLabel">页码</span>
+              <span id="fPages" class="val" aria-labelledby="lab-pages"></span>
+            </div>
+          </div>
         </div>
 
-        <dl class="ui-def main-fields">
-          <div class="ui-def-row"><dt data-i18n="titleLabel">标题</dt><dd id="fTitle"></dd></div>
-          <div class="ui-def-row"><dt data-i18n="authorsLabel">作者</dt><dd id="fAuthors"></dd></div>
-        </dl>
-
-        <div class="publine" aria-label="Publication">
-          <span id="fJournal" class="publine-journal"></span>
-          <span class="publine-sep">·</span>
-          <span id="fYear"></span>
-          <span class="publine-sep">·</span>
-          <span id="fVolume"></span><span class="publine-punctuation">(</span><span id="fIssue"></span><span class="publine-punctuation">)</span><span class="publine-sep">:</span><span id="fPages"></span>
-        </div>
-
-        <p id="evidence" class="evidence"></p>
+        <!-- 置信度的完整一句话摘要：视觉上已收进置信度面板，这条保留给读屏 -->
+        <p id="evidence" class="sr"></p>
       </section>
 
-      <section class="ui-section" data-module="citation">
-        <div class="ui-section-head">
-          <span class="ui-section-no">02</span>
-          <h2 class="ui-section-title" data-i18n="citationSection">生成引文</h2>
+      <section class="card" aria-labelledby="mod-cite">
+        <div class="card-head card-head--cite">
+          <h2 class="card-name" id="mod-cite" data-i18n="modCite">引文</h2>
+          <button id="btnCopyCitation" class="copy copy--head tip" type="button"
+                  data-i18n-aria="copyCitation" aria-label="复制引文" data-tip="复制引文">
+            <svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>
+          </button>
         </div>
 
-        <div class="sel-row">
-          <label class="ui-label" for="fmt" data-i18n="format">格式</label>
-          <select id="fmt" class="ui-field"></select>
-        </div>
-        <textarea id="preview" class="preview" readonly spellcheck="false" data-i18n-title="copyCitation" aria-label="Citation preview"></textarea>
+        <select id="fmt" class="fmt-select" data-i18n-aria="fmtLabel" aria-label="引文格式"></select>
         <div id="fmtHint" class="fmt-hint" hidden></div>
-        <button id="btnCopyCitation" class="ui-btn ui-btn--primary ui-btn--block" data-i18n="copyCitation">复制规范化引文</button>
+        <textarea id="preview" class="ta-auto cite-slot" rows="1" readonly spellcheck="false"
+                  data-i18n-aria="previewLabel" aria-label="引文预览" placeholder="—"></textarea>
       </section>
 
-      <section id="updatePanel" class="ui-section update-panel" data-module="update" hidden>
-        <div class="ui-section-head">
-          <span class="ui-section-no">03</span>
-          <h2 class="ui-section-title" data-i18n="updateSection">版本更新</h2>
+      <section id="updatePanel" class="card update-panel" hidden>
+        <div class="card-head card-head--meta">
+          <h2 class="card-name" data-i18n="updateSection">版本更新</h2>
           <span class="ui-tag ui-tag--seal" data-i18n="newVersion">新版本</span>
         </div>
         <p class="update-headline"><strong id="updateVersion"></strong><span id="updateCurrent" class="update-current"></span></p>
@@ -90,12 +188,21 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <span class="footer-links">
-        <a href="#" id="linkDoi" data-i18n="doiOpen">在 doi.org 打开 ↗</a>
-        <button id="btnCheckUpdate" class="ui-btn ui-btn--quiet" data-i18n="checkUpdate">检查更新</button>
+    <footer class="ft">
+      <span class="ft-meta">
+        <span id="host" class="host"></span>
+        <span class="ft-dot" aria-hidden="true">·</span>
+        <span id="ver" class="ver"></span>
       </span>
-      <span id="host" class="host"></span>
+      <div class="ft-actions">
+        <a id="linkDoi" class="icon-btn" href="#" data-i18n-aria="openDoi" aria-label="在 doi.org 打开" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-open"></use></svg>
+        </a>
+        <button id="btnCheckUpdate" class="icon-btn" type="button" data-i18n-aria="checkUpdate"
+                aria-label="检查更新">
+          <svg class="ic" aria-hidden="true"><use href="#i-update"></use></svg>
+        </button>
+      </div>
     </footer>
   </div>
 
